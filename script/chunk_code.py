@@ -1,0 +1,72 @@
+"""
+Phase 2: parse a Python file with the ast module and extract every
+top-level function, class, and method as a self-contained "chunk" —
+name, type, line range, and source text — to use as retrieval units later.
+"""
+
+import ast
+from dataclasses import dataclass
+
+FILE_PATH = "target_repos/click/src/click/utils.py"
+
+
+@dataclass
+class Chunk:
+    name: str
+    type: str  # "function", "class", or "method"
+    lineno: int
+    end_lineno: int
+    source: str
+
+
+def extract_chunks(source: str) -> list[Chunk]:
+    tree = ast.parse(source)
+    chunks = []
+
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            chunks.append(
+                Chunk(
+                    name=node.name,
+                    type="function",
+                    lineno=node.lineno,
+                    end_lineno=node.end_lineno,
+                    source=ast.get_source_segment(source, node),
+                )
+            )
+        elif isinstance(node, ast.ClassDef):
+            chunks.append(
+                Chunk(
+                    name=node.name,
+                    type="class",
+                    lineno=node.lineno,
+                    end_lineno=node.end_lineno,
+                    source=ast.get_source_segment(source, node),
+                )
+            )
+            for sub in node.body:
+                if isinstance(sub, ast.FunctionDef):
+                    chunks.append(
+                        Chunk(
+                            name=f"{node.name}.{sub.name}",
+                            type="method",
+                            lineno=sub.lineno,
+                            end_lineno=sub.end_lineno,
+                            source=ast.get_source_segment(source, sub),
+                        )
+                    )
+
+    return chunks
+
+
+if __name__ == "__main__":
+    with open(FILE_PATH, "r") as f:
+        source = f.read()
+
+    chunks = extract_chunks(source)
+
+    for chunk in chunks:
+        print(f"{chunk.type}: {chunk.name} (lines {chunk.lineno}-{chunk.end_lineno})")
+        print("-" * 40)
+        print(chunk.source)
+        print()

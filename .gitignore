@@ -1,3 +1,4 @@
 target_repos/
 .env
 .venv/
+__pycache__/
