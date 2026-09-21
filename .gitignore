@@ -2,3 +2,4 @@ target_repos/
 .env
 .venv/
 __pycache__/
+chroma_store/

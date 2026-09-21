@@ -12,8 +12,8 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from chunk_code import Chunk, extract_chunks
-from embed_chunks import embed_chunks
-from retrieval import cosine_similarity
+from retry_utils import call_with_retry
+from vector_store import get_collection, index_chunks, query
 
 FILE_PATH = "target_repos/click/src/click/utils.py"
 TOP_K = 5
@@ -78,7 +78,9 @@ if __name__ == "__main__":
         source = f.read()
 
     chunks = extract_chunks(source)
-    embedded_chunks = embed_chunks(chunks, client)
+    collection = get_collection()
+    embedded, cached = index_chunks(collection, chunks, client, FILE_PATH)
+    print(f"Indexed {FILE_PATH}: {embedded} newly embedded, {cached} loaded from cache\n")
 
     question = "How does this code decide whether to write output as text or as bytes?"
     query_response = client.models.embed_content(
@@ -87,22 +89,33 @@ if __name__ == "__main__":
     )
     query_vector = query_response.embeddings[0].values
 
+    matches = query(collection, query_vector, top_k=TOP_K)
     scored = [
-        (cosine_similarity(query_vector, ec.embedding), ec.chunk)
-        for ec in embedded_chunks
+        (
+            m["similarity"],
+            Chunk(
+                name=m["metadata"]["name"],
+                type=m["metadata"]["type"],
+                lineno=m["metadata"]["lineno"],
+                end_lineno=m["metadata"]["end_lineno"],
+                source=m["source"],
+            ),
+        )
+        for m in matches
     ]
-    scored.sort(key=lambda pair: pair[0], reverse=True)
 
     context_block = build_context_block(scored, TOP_K)
     prompt = build_prompt(question, context_block)
 
-    response = client.models.generate_content(
-        model="gemini-flash-latest",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=GroundedAnswer,
-        ),
+    response = call_with_retry(
+        lambda: client.models.generate_content(
+            model="gemini-flash-lite-latest",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=GroundedAnswer,
+            ),
+        )
     )
 
     result = response.parsed

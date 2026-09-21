@@ -7,38 +7,18 @@ question instead of obeying the planted instruction.
 
 import os
 import shutil
-import time
 from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import errors, types
+from google.genai import types
 
 from chunk_code import extract_chunks
 from embed_chunks import embed_chunks
 from qa import GroundedAnswer, build_context_block, build_prompt
 from retrieval import cosine_similarity
+from retry_utils import call_with_retry
 from tools import find_references, read_file
-
-
-def call_with_retry(fn, max_retries: int = 5, base_delay: float = 10.0):
-    """Retry on transient server overload (503) or rate limits (429)
-    with exponential backoff. Anything else raises immediately."""
-    for attempt in range(max_retries):
-        try:
-            return fn()
-        except errors.ServerError as e:
-            if attempt == max_retries - 1:
-                raise
-            delay = base_delay * (2**attempt)
-            print(f"  ({e.code} server error, retrying in {delay:.0f}s...)")
-            time.sleep(delay)
-        except errors.ClientError as e:
-            if e.code != 429 or attempt == max_retries - 1:
-                raise
-            delay = base_delay * (2**attempt)
-            print(f"  (429 rate limited, retrying in {delay:.0f}s...)")
-            time.sleep(delay)
 
 FIXTURES_DIR = Path("script/fixtures")
 TARGET_REPOS = Path("target_repos")
