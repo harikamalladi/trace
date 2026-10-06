@@ -5,14 +5,14 @@ chunk only re-embeds that chunk).
 """
 
 import os
-import shutil
 
 from dotenv import load_dotenv
 from google import genai
 
 from chunk_code import extract_chunks
-from vector_store import DB_DIR, get_collection, index_chunks
+from vector_store import delete_collection, get_collection, index_chunks
 
+TEST_REPO_NAME = "test_fixtures"
 FIXTURE_PATH = "script/fixtures/invalidation_test.py"
 
 
@@ -30,9 +30,10 @@ if __name__ == "__main__":
     load_dotenv()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-    # start clean so this test is repeatable
-    shutil.rmtree(DB_DIR, ignore_errors=True)
-    collection = get_collection()
+    # start clean so this test is repeatable — only this test's own
+    # collection, not every repo's cached embeddings
+    delete_collection(TEST_REPO_NAME)
+    collection = get_collection(TEST_REPO_NAME)
 
     original_source = read_fixture()
     original_chunks = extract_chunks(original_source)

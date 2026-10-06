@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from tools import find_references, read_file
+from tools import find_references, read_file, set_sandbox_root
 
 QUESTION = "What functions elsewhere in the codebase call make_str, and what are they using it for?"
 
@@ -20,6 +20,8 @@ QUESTION = "What functions elsewhere in the codebase call make_str, and what are
 if __name__ == "__main__":
     load_dotenv()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+    set_sandbox_root("target_repos/click")
 
     response = client.models.generate_content(
         model="gemini-3.6-flash",

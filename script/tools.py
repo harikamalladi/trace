@@ -10,6 +10,15 @@ from pathlib import Path
 ROOT_DIR = Path("target_repos").resolve()
 
 
+def set_sandbox_root(path: str) -> None:
+    """Narrow the tools' sandbox boundary to one specific repo. Called by
+    our own code before handing the tools to the model — never exposed
+    to the model as a tool argument, since the model should never be
+    able to move its own fence."""
+    global ROOT_DIR
+    ROOT_DIR = Path(path).resolve()
+
+
 def read_file(path: str) -> str:
     """Read the full contents of a file inside the target repository.
 

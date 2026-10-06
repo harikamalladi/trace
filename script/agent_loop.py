@@ -12,7 +12,7 @@ from google import genai
 from google.genai import types
 
 from retry_utils import call_with_retry
-from tools import find_references, read_file
+from tools import find_references, read_file, set_sandbox_root
 
 TOOLS = {"read_file": read_file, "find_references": find_references}
 MAX_STEPS = 6
@@ -63,6 +63,8 @@ def run_agent(client: genai.Client, question: str) -> str:
 if __name__ == "__main__":
     load_dotenv()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+    set_sandbox_root("target_repos/click")
 
     question = "What functions elsewhere in the codebase call make_str, and what are they using it for?"
     answer = run_agent(client, question)

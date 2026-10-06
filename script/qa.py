@@ -16,6 +16,7 @@ from hybrid_retrieval import bm25_ranked_ids, build_bm25_index, hybrid_search
 from retry_utils import call_with_retry
 from vector_store import get_collection, index_chunks, query
 
+REPO_NAME = "click"
 FILE_PATH = "target_repos/click/src/click/utils.py"
 TOP_K = 5
 CANDIDATE_POOL = 20  # how many each method contributes before fusion narrows to TOP_K
@@ -44,11 +45,11 @@ class GroundedAnswer(BaseModel):
     )
 
 
-def build_context_block(scored_chunks: list[tuple[float, Chunk]], top_k: int) -> str:
+def build_context_block(scored_chunks: list[tuple[float, Chunk]], top_k: int, file_path: str) -> str:
     blocks = []
     for score, chunk in scored_chunks[:top_k]:
         blocks.append(
-            f"### {chunk.name} ({chunk.type}) — {FILE_PATH}, lines {chunk.lineno}-{chunk.end_lineno}\n"
+            f"### {chunk.name} ({chunk.type}) — {file_path}, lines {chunk.lineno}-{chunk.end_lineno}\n"
             f"```python\n{chunk.source}\n```"
         )
     return "\n\n".join(blocks)
@@ -80,7 +81,7 @@ if __name__ == "__main__":
         source = f.read()
 
     chunks = extract_chunks(source)
-    collection = get_collection()
+    collection = get_collection(REPO_NAME)
     embedded, cached = index_chunks(collection, chunks, client, FILE_PATH)
     print(f"Indexed {FILE_PATH}: {embedded} newly embedded, {cached} loaded from cache\n")
 
@@ -99,7 +100,7 @@ if __name__ == "__main__":
 
     scored = hybrid_search(semantic_ids, bm25_ids, chunks, top_k=TOP_K)
 
-    context_block = build_context_block(scored, TOP_K)
+    context_block = build_context_block(scored, TOP_K, FILE_PATH)
     prompt = build_prompt(question, context_block)
 
     response = call_with_retry(

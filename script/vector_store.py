@@ -13,15 +13,28 @@ from chunk_code import Chunk
 from embed_chunks import embed_chunks
 
 DB_DIR = "chroma_store"
-COLLECTION_NAME = "code_chunks"
 
 
-def get_collection():
+def get_collection(repo_name: str):
+    """One Chroma collection per repo — stronger isolation than filtering
+    a shared collection by metadata (Phase 9's file_path filter): two
+    repos' chunks are never even stored in the same place, so cross-repo
+    leakage isn't possible by construction."""
     client = chromadb.PersistentClient(path=DB_DIR)
     return client.get_or_create_collection(
-        name=COLLECTION_NAME,
+        name=f"code_chunks_{repo_name}",
         metadata={"hnsw:space": "cosine"},
     )
+
+
+def delete_collection(repo_name: str) -> None:
+    """Delete one repo's collection, leaving every other repo's cached
+    embeddings untouched."""
+    client = chromadb.PersistentClient(path=DB_DIR)
+    try:
+        client.delete_collection(name=f"code_chunks_{repo_name}")
+    except chromadb.errors.NotFoundError:
+        pass  # already doesn't exist
 
 
 def chunk_id(chunk: Chunk) -> str:
