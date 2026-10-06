@@ -62,14 +62,25 @@ def index_chunks(collection, chunks: list[Chunk], genai_client, file_path: str) 
     return len(missing), len(chunks) - len(missing)
 
 
-def query(collection, query_embedding: list[float], top_k: int = 5) -> list[dict]:
-    results = collection.query(query_embeddings=[query_embedding], n_results=top_k)
+def query(
+    collection,
+    query_embedding: list[float],
+    top_k: int = 5,
+    file_path: str | None = None,
+) -> list[dict]:
+    """Semantic search over the collection. Pass file_path to scope
+    results to one file — without it, the query runs over every file
+    ever indexed into this collection, which can leak unrelated chunks
+    from other files into the results."""
+    where = {"file": file_path} if file_path else None
+    results = collection.query(query_embeddings=[query_embedding], n_results=top_k, where=where)
 
     matches = []
     for i in range(len(results["ids"][0])):
         distance = results["distances"][0][i]
         matches.append(
             {
+                "id": results["ids"][0][i],
                 "similarity": 1 - distance,  # cosine distance -> similarity
                 "metadata": results["metadatas"][0][i],
                 "source": results["documents"][0][i],

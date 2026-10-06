@@ -12,11 +12,13 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from chunk_code import Chunk, extract_chunks
+from hybrid_retrieval import bm25_ranked_ids, build_bm25_index, hybrid_search
 from retry_utils import call_with_retry
 from vector_store import get_collection, index_chunks, query
 
 FILE_PATH = "target_repos/click/src/click/utils.py"
 TOP_K = 5
+CANDIDATE_POOL = 20  # how many each method contributes before fusion narrows to TOP_K
 
 
 class Citation(BaseModel):
@@ -89,20 +91,13 @@ if __name__ == "__main__":
     )
     query_vector = query_response.embeddings[0].values
 
-    matches = query(collection, query_vector, top_k=TOP_K)
-    scored = [
-        (
-            m["similarity"],
-            Chunk(
-                name=m["metadata"]["name"],
-                type=m["metadata"]["type"],
-                lineno=m["metadata"]["lineno"],
-                end_lineno=m["metadata"]["end_lineno"],
-                source=m["source"],
-            ),
-        )
-        for m in matches
-    ]
+    matches = query(collection, query_vector, top_k=CANDIDATE_POOL, file_path=FILE_PATH)
+    semantic_ids = [m["id"] for m in matches]
+
+    bm25_index = build_bm25_index(chunks)
+    bm25_ids = bm25_ranked_ids(bm25_index, chunks, question, top_k=CANDIDATE_POOL)
+
+    scored = hybrid_search(semantic_ids, bm25_ids, chunks, top_k=TOP_K)
 
     context_block = build_context_block(scored, TOP_K)
     prompt = build_prompt(question, context_block)
