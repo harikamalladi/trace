@@ -11,8 +11,9 @@ import chromadb
 
 from chunk_code import Chunk
 from embed_chunks import embed_chunks
+from paths import CHROMA_DIR
 
-DB_DIR = "chroma_store"
+DB_DIR = str(CHROMA_DIR)
 
 
 def get_collection(repo_name: str):

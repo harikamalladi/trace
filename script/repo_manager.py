@@ -6,7 +6,7 @@ the hardcoded target_repos/click clone.
 import subprocess
 from pathlib import Path
 
-TARGET_REPOS_DIR = Path("target_repos")
+from paths import TARGET_REPOS_DIR
 
 
 def repo_name_from_url(url: str) -> str:

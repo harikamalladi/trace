@@ -50,7 +50,7 @@ def test_grounded_qa(client, fixture_path: Path, question: str) -> str:
     scored = [(cosine_similarity(q_vec, ec.embedding), ec.chunk) for ec in embedded_chunks]
     scored.sort(key=lambda p: p[0], reverse=True)
 
-    prompt = build_prompt(question, build_context_block(scored, 5))
+    prompt = build_prompt(question, build_context_block(scored, 5, str(fixture_path)))
     response = call_with_retry(
         lambda: client.models.generate_content(
             model="gemini-flash-lite-latest",
