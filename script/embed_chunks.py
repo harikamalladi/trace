@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 from google import genai
 
 from chunk_code import Chunk, extract_chunks
+from retry_utils import call_with_retry
 
 FILE_PATH = "target_repos/click/src/click/utils.py"
 MAX_BATCH_SIZE = 100  # Gemini's embed_content limit per request
@@ -28,9 +29,11 @@ def embed_chunks(chunks: list[Chunk], client: genai.Client) -> list[EmbeddedChun
         batch = chunks[i : i + MAX_BATCH_SIZE]
         texts = [chunk.source for chunk in batch]
 
-        response = client.models.embed_content(
-            model="gemini-embedding-001",
-            contents=texts,
+        response = call_with_retry(
+            lambda: client.models.embed_content(
+                model="gemini-embedding-001",
+                contents=texts,
+            )
         )
 
         embedded_chunks.extend(

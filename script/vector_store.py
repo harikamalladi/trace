@@ -48,6 +48,9 @@ def chunk_id(chunk: Chunk) -> str:
 def index_chunks(collection, chunks: list[Chunk], genai_client, file_path: str) -> tuple[int, int]:
     """Embed and store only chunks not already in the collection.
     Returns (embedded_count, cached_count)."""
+    if not chunks:
+        return 0, 0
+
     ids = [chunk_id(c) for c in chunks]
     existing_ids = set(collection.get(ids=ids)["ids"])
 

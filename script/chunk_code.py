@@ -17,9 +17,10 @@ class Chunk:
     lineno: int
     end_lineno: int
     source: str
+    file: str = ""  # which file this chunk came from; "" when not yet known
 
 
-def extract_chunks(source: str) -> list[Chunk]:
+def extract_chunks(source: str, file_path: str = "") -> list[Chunk]:
     tree = ast.parse(source)
     chunks = []
 
@@ -32,6 +33,7 @@ def extract_chunks(source: str) -> list[Chunk]:
                     lineno=node.lineno,
                     end_lineno=node.end_lineno,
                     source=ast.get_source_segment(source, node),
+                    file=file_path,
                 )
             )
         elif isinstance(node, ast.ClassDef):
@@ -42,6 +44,7 @@ def extract_chunks(source: str) -> list[Chunk]:
                     lineno=node.lineno,
                     end_lineno=node.end_lineno,
                     source=ast.get_source_segment(source, node),
+                    file=file_path,
                 )
             )
             for sub in node.body:
@@ -53,6 +56,7 @@ def extract_chunks(source: str) -> list[Chunk]:
                             lineno=sub.lineno,
                             end_lineno=sub.end_lineno,
                             source=ast.get_source_segment(source, sub),
+                            file=file_path,
                         )
                     )
 

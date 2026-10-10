@@ -1,0 +1,143 @@
+"""
+Phase 13: index an entire repo, not just one named file the caller
+already knows about. Walks a bounded set of .py files, chunks each one,
+and embeds/stores everything into one repo-scoped Chroma collection —
+the piece that makes "ask anything about this repo" possible.
+"""
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Optional
+
+from chunk_code import Chunk, extract_chunks
+from vector_store import index_chunks
+
+MAX_INDEX_FILES = 40
+MAX_INDEX_BYTES = 2_000_000  # ~2MB total source, keeps one "add repo" well
+# under Gemini's free-tier embed_content rate limit even with many chunks/file
+SKIP_DIRS = {
+    "tests", "test", "docs", "examples", "build", "dist",
+    ".git", "__pycache__", "venv", ".venv", "node_modules",
+}
+
+
+@dataclass
+class IndexProgress:
+    repo_name: str
+    status: str  # "indexing" | "done"
+    files_total: int
+    files_done: int
+    chunks_embedded: int
+    chunks_cached: int
+    current_file: Optional[str] = None
+
+
+def discover_files(
+    repo_path: Path,
+    max_files: int = MAX_INDEX_FILES,
+    max_bytes: int = MAX_INDEX_BYTES,
+) -> list[Path]:
+    """Find up to max_files .py files under repo_path, skipping common
+    non-source directories, stopping once the total size cap is hit.
+    Sorted for determinism — repeated runs pick the same files, which
+    keeps caching (Phase 7) effective instead of indexing a random
+    subset each time."""
+    candidates = sorted(
+        p
+        for p in repo_path.rglob("*.py")
+        if not any(part in SKIP_DIRS for part in p.relative_to(repo_path).parts)
+    )
+
+    selected = []
+    total_bytes = 0
+    for path in candidates:
+        if len(selected) >= max_files:
+            break
+        size = path.stat().st_size
+        if selected and total_bytes + size > max_bytes:
+            break
+        selected.append(path)
+        total_bytes += size
+
+    return selected
+
+
+def index_repo(
+    repo_path: Path,
+    repo_name: str,
+    client,
+    collection,
+    progress_cb: Optional[Callable[[IndexProgress], None]] = None,
+) -> tuple[list[Chunk], IndexProgress]:
+    """Chunk + embed + store every discovered file into the given
+    (already repo-scoped) Chroma collection. Returns the full flat list
+    of Chunks across every indexed file — needed later to build a BM25
+    index over the whole repo, not just one file — plus the final
+    progress summary."""
+    files = discover_files(repo_path)
+    all_chunks: list[Chunk] = []
+
+    progress = IndexProgress(
+        repo_name=repo_name,
+        status="indexing",
+        files_total=len(files),
+        files_done=0,
+        chunks_embedded=0,
+        chunks_cached=0,
+    )
+
+    for file_path in files:
+        progress.current_file = str(file_path)
+        if progress_cb:
+            progress_cb(progress)
+
+        try:
+            source = file_path.read_text()
+        except (UnicodeDecodeError, OSError):
+            progress.files_done += 1
+            continue
+
+        file_chunks = extract_chunks(source, file_path=str(file_path))
+        embedded, cached = index_chunks(collection, file_chunks, client, str(file_path))
+
+        all_chunks.extend(file_chunks)
+        progress.chunks_embedded += embedded
+        progress.chunks_cached += cached
+        progress.files_done += 1
+
+        if progress_cb:
+            progress_cb(progress)
+
+    progress.status = "done"
+    progress.current_file = None
+    if progress_cb:
+        progress_cb(progress)
+
+    return all_chunks, progress
+
+
+if __name__ == "__main__":
+    import os
+
+    from dotenv import load_dotenv
+    from google import genai
+
+    from paths import TARGET_REPOS_DIR
+    from vector_store import get_collection
+
+    load_dotenv()
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+    repo_name = "markupsafe"
+    repo_path = TARGET_REPOS_DIR / repo_name
+    collection = get_collection(repo_name)
+
+    def print_progress(p: IndexProgress) -> None:
+        current = p.current_file or "(done)"
+        print(f"[{p.files_done}/{p.files_total}] {current} "
+              f"— embedded={p.chunks_embedded}, cached={p.chunks_cached}")
+
+    chunks, final = index_repo(repo_path, repo_name, client, collection, progress_cb=print_progress)
+
+    print(f"\nTotal chunks across repo: {len(chunks)}")
+    print(f"Files touched: {len({c.file for c in chunks})}")
