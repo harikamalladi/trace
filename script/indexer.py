@@ -24,12 +24,13 @@ SKIP_DIRS = {
 @dataclass
 class IndexProgress:
     repo_name: str
-    status: str  # "indexing" | "done"
+    status: str  # "cloning" | "indexing" | "done" | "error"
     files_total: int
     files_done: int
     chunks_embedded: int
     chunks_cached: int
     current_file: Optional[str] = None
+    error: Optional[str] = None
 
 
 def discover_files(

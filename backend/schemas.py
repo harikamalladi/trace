@@ -1,0 +1,41 @@
+"""
+Phase 15: request/response models for the HTTP boundary. EngineAnswer
+(script.answer_engine) and CaseStep (script.agent_loop) are already
+Pydantic models and get reused directly as response shapes elsewhere —
+these are just the request bodies and the few response shapes that
+don't already exist inside the engine itself.
+"""
+
+from typing import Optional
+
+from pydantic import BaseModel
+
+
+class AddRepoRequest(BaseModel):
+    repo_url: str
+
+
+class AddRepoResponse(BaseModel):
+    repo_name: str
+    status: str
+
+
+class AskRequest(BaseModel):
+    question: str
+
+
+class RepoStatusResponse(BaseModel):
+    repo_name: str
+    status: str
+    files_total: int
+    files_done: int
+    chunks_embedded: int
+    chunks_cached: int
+    current_file: Optional[str] = None
+    error: Optional[str] = None
+
+
+class FileContentResponse(BaseModel):
+    path: str
+    content: str
+    total_lines: int
