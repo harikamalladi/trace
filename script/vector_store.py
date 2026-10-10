@@ -47,14 +47,33 @@ def chunk_id(chunk: Chunk) -> str:
 
 def index_chunks(collection, chunks: list[Chunk], genai_client, file_path: str) -> tuple[int, int]:
     """Embed and store only chunks not already in the collection.
-    Returns (embedded_count, cached_count)."""
+    Returns (embedded_count, cached_count).
+
+    Chunk identity is content-only (chunk_id hashes just the source
+    text), which is usually what we want — but real codebases do
+    contain genuinely different functions with byte-for-byte identical
+    source (e.g. a one-line __repr__/__getattr__ delegation stub
+    repeated across several classes; confirmed in click's own codebase
+    while testing this). Those collapse to the same id and share one
+    embedding — correct for retrieval (identical text embeds
+    identically), but it means a citation to that shared entry can only
+    name ONE of the real locations, not all of them. We dedupe by id
+    here (keeping the first occurrence) so indexing doesn't crash on
+    literal duplicate ids; this known ambiguity is left as-is rather
+    than solved, same spirit as the citation-precision limitation
+    documented back in Phase 4."""
     if not chunks:
         return 0, 0
 
-    ids = [chunk_id(c) for c in chunks]
+    first_by_id: dict[str, Chunk] = {}
+    for c in chunks:
+        cid = chunk_id(c)
+        first_by_id.setdefault(cid, c)
+
+    ids = list(first_by_id.keys())
     existing_ids = set(collection.get(ids=ids)["ids"])
 
-    missing = [(id_, c) for id_, c in zip(ids, chunks) if id_ not in existing_ids]
+    missing = [(id_, c) for id_, c in first_by_id.items() if id_ not in existing_ids]
 
     if missing:
         missing_chunks = [c for _, c in missing]
@@ -76,7 +95,7 @@ def index_chunks(collection, chunks: list[Chunk], genai_client, file_path: str) 
             ],
         )
 
-    return len(missing), len(chunks) - len(missing)
+    return len(missing), len(first_by_id) - len(missing)
 
 
 def query(

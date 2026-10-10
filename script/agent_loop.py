@@ -3,31 +3,57 @@ Phase 10: a manual ReAct-style agent loop (reason -> act -> observe,
 repeated), instead of relying on the SDK's hidden automatic looping from
 Phase 5. We turn automatic function calling off and drive each step
 ourselves, so every reasoning/action step is visible and controllable.
+
+Phase 14: run_agent_capture() is the same loop, but captures each step
+as structured data (CaseStep) instead of printing it, and accumulates
+every tool's raw result as "evidence" — so a later call can quote
+exactly what was found rather than trusting the agent's own paraphrase.
+run_agent() is now a thin wrapper around it for existing CLI use.
 """
 
 import os
+from typing import Callable, Optional
 
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from pydantic import BaseModel
 
 from retry_utils import call_with_retry
 from tools import find_references, read_file, set_sandbox_root
 
-TOOLS = {"read_file": read_file, "find_references": find_references}
 MAX_STEPS = 6
 MODEL = "gemini-flash-lite-latest"
 
 
-def run_agent(client: genai.Client, question: str) -> str:
-    contents = [types.Content(role="user", parts=[types.Part.from_text(text=question)])]
+class CaseStep(BaseModel):
+    tool_name: str
+    args: dict
+    result_summary: str  # short preview — the full result lives in `evidence`
 
+
+def run_agent_capture(
+    client: genai.Client,
+    question: str,
+    tools: tuple,
+    on_step: Optional[Callable[[CaseStep], None]] = None,
+    max_steps: int = MAX_STEPS,
+) -> tuple[str, list[str], list[CaseStep]]:
+    """Returns (final_text, evidence, steps). `tools` is a (read_file,
+    find_references) pair — bound closures from tools.make_tools() for
+    server use, or the module-level functions for CLI use."""
+    tool_fns = {fn.__name__: fn for fn in tools}
+
+    contents = [types.Content(role="user", parts=[types.Part.from_text(text=question)])]
     config = types.GenerateContentConfig(
-        tools=[read_file, find_references],
+        tools=list(tools),
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
     )
 
-    for step in range(1, MAX_STEPS + 1):
+    evidence: list[str] = []
+    steps: list[CaseStep] = []
+
+    for _ in range(max_steps):
         response = call_with_retry(
             lambda: client.models.generate_content(model=MODEL, contents=contents, config=config)
         )
@@ -38,26 +64,47 @@ def run_agent(client: genai.Client, question: str) -> str:
         function_calls = [p.function_call for p in model_turn.parts if p.function_call]
 
         if not function_calls:
-            return response.text
-
-        print(f"--- step {step}: model requested {len(function_calls)} tool call(s) ---")
+            return response.text, evidence, steps
 
         response_parts = []
         for fc in function_calls:
             args = dict(fc.args)
-            print(f"  {fc.name}({args})")
             try:
-                result = TOOLS[fc.name](**args)
+                result = tool_fns[fc.name](**args)
                 func_response = {"result": result}
+                result_str = str(result)
+                evidence.append(f"{fc.name}({args}) -> {result_str}")
+                summary = result_str[:200]
             except Exception as e:
                 func_response = {"error": str(e)}
-                print(f"    -> error: {e}")
+                result_str = f"ERROR: {e}"
+                evidence.append(f"{fc.name}({args}) -> {result_str}")
+                summary = result_str
+
+            step = CaseStep(tool_name=fc.name, args=args, result_summary=summary)
+            steps.append(step)
+            if on_step:
+                on_step(step)
 
             response_parts.append(types.Part.from_function_response(name=fc.name, response=func_response))
 
         contents.append(types.Content(role="user", parts=response_parts))
 
-    return "(gave up after max steps without a final answer)"
+    return "(gave up after max steps without a final answer)", evidence, steps
+
+
+def run_agent(client: genai.Client, question: str) -> str:
+    def print_step(step: CaseStep) -> None:
+        print(f"  {step.tool_name}({step.args}) -> {step.result_summary}")
+
+    text, _evidence, steps = run_agent_capture(
+        client, question, (read_file, find_references), on_step=print_step
+    )
+
+    if steps:
+        print(f"--- {len(steps)} tool call(s) made ---")
+
+    return text
 
 
 if __name__ == "__main__":

@@ -12,12 +12,30 @@ from rank_bm25 import BM25Okapi
 from chunk_code import Chunk
 from vector_store import chunk_id
 
+# Common English words that carry no real search signal but are still
+# frequent enough to create noise matches — found this the hard way:
+# across a whole repo, BM25's length normalization gave short, unrelated
+# functions a higher score than a long, genuinely correct one (click's
+# own echo()), purely because both happened to contain words like "the"
+# or "do" and short documents get a disproportionate boost for any
+# match. Filtering these out applies to both the corpus and the query,
+# since BM25 needs the same vocabulary treatment on both sides.
+STOPWORDS = {
+    "a", "an", "the", "is", "are", "was", "were", "be", "been", "being",
+    "do", "does", "did", "doing", "what", "how", "why", "when", "where",
+    "who", "which", "this", "that", "these", "those", "it", "its", "of",
+    "in", "on", "at", "to", "for", "with", "and", "or", "but", "not",
+    "have", "has", "had", "will", "would", "should", "can", "could", "so",
+}
+
 
 def tokenize(text: str) -> list[str]:
-    """Lowercase + split on non-word characters. \\w includes underscore,
-    so snake_case identifiers like find_references stay as one token —
-    matches our chunks' naming style and preserves exact symbol matches."""
-    return re.findall(r"\w+", text.lower())
+    """Lowercase + split on non-word characters, dropping stopwords.
+    \\w includes underscore, so snake_case identifiers like
+    find_references stay as one token — matches our chunks' naming
+    style and preserves exact symbol matches."""
+    words = re.findall(r"\w+", text.lower())
+    return [w for w in words if w not in STOPWORDS]
 
 
 def build_bm25_index(chunks: list[Chunk]) -> BM25Okapi:

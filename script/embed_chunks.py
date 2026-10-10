@@ -13,7 +13,31 @@ from chunk_code import Chunk, extract_chunks
 from retry_utils import call_with_retry
 
 FILE_PATH = "target_repos/click/src/click/utils.py"
-MAX_BATCH_SIZE = 100  # Gemini's embed_content limit per request
+MAX_BATCH_ITEMS = 100  # Gemini's documented hard limit on items per request
+MAX_BATCH_CHARS = 40_000  # a separate, undocumented per-call text-volume limit
+# found by testing: a 100-item/145K-char batch of real click code 429'd
+# immediately (even with no other recent calls), but a 20-item/47K-char
+# batch succeeded — so batching has to respect total text size, not just
+# item count, or a handful of large functions can blow the limit well
+# under 100 items.
+
+
+def _batches(chunks: list[Chunk], max_items: int, max_chars: int):
+    batch: list[Chunk] = []
+    batch_chars = 0
+
+    for chunk in chunks:
+        chunk_len = len(chunk.source)
+        if batch and (len(batch) >= max_items or batch_chars + chunk_len > max_chars):
+            yield batch
+            batch = []
+            batch_chars = 0
+
+        batch.append(chunk)
+        batch_chars += chunk_len
+
+    if batch:
+        yield batch
 
 
 @dataclass
@@ -25,8 +49,7 @@ class EmbeddedChunk:
 def embed_chunks(chunks: list[Chunk], client: genai.Client) -> list[EmbeddedChunk]:
     embedded_chunks = []
 
-    for i in range(0, len(chunks), MAX_BATCH_SIZE):
-        batch = chunks[i : i + MAX_BATCH_SIZE]
+    for batch in _batches(chunks, MAX_BATCH_ITEMS, MAX_BATCH_CHARS):
         texts = [chunk.source for chunk in batch]
 
         response = call_with_retry(
