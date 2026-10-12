@@ -1,0 +1,63 @@
+.repo-switcher {
+  position: relative;
+}
+
+.repo-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.repo-button .chev {
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.repo-button .chev-open {
+  transform: rotate(180deg);
+}
+
+.repo-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(30, 24, 12, 0.18);
+  min-width: 200px;
+  padding: 6px;
+  z-index: 20;
+}
+
+.repo-menu button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-align: left;
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.repo-menu button:hover {
+  background: var(--accent-soft);
+}
+
+.repo-menu button.active {
+  color: var(--accent);
+}

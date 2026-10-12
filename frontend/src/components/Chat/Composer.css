@@ -1,0 +1,55 @@
+.composer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  padding: 16px 24px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.composer-inner {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 10px 10px 16px;
+}
+
+.composer-inner textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+  max-height: 140px;
+  padding: 4px 0;
+}
+
+.composer-inner textarea::placeholder {
+  color: var(--muted);
+}
+
+.composer-send {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent-fill);
+  color: var(--accent-on-fill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.composer-send:hover {
+  opacity: 0.88;
+}

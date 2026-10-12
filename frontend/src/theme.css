@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #f7f3ea;
+  --surface: #fcfaf4;
+  --surface-raised: #ffffff;
+  --ink: #1f1b14;
+  --muted: #6b6456;
+  --border: #e4dcc8;
+  --accent: #b5700f;
+  --accent-fill: #d98e2b;
+  --accent-on-fill: #1f1b14;
+  --accent-soft: rgba(181, 112, 15, 0.12);
+  --code-bg: #fcfaf4;
+  --shadow: 0 1px 2px rgba(60, 48, 24, 0.06);
+
+  --font-display: 'Libre Caslon Display', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15130f;
+    --surface: #1e1b16;
+    --surface-raised: #221f18;
+    --ink: #ede7dc;
+    --muted: #8a8375;
+    --border: #332e26;
+    --accent: #e3a54a;
+    --accent-fill: #d98e2b;
+    --accent-on-fill: #15130f;
+    --accent-soft: rgba(217, 142, 43, 0.16);
+    --code-bg: #1b1812;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
