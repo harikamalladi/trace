@@ -61,3 +61,46 @@
 .repo-menu button.active {
   color: var(--accent);
 }
+
+.repo-add-trigger {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 !important;
+  color: var(--accent) !important;
+}
+
+.repo-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.repo-add-form input {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.repo-add-form input:focus {
+  outline: 1px solid var(--accent);
+}
+
+.repo-add-form button[type="submit"] {
+  background: var(--accent-fill);
+  color: var(--accent-on-fill);
+  border-radius: 5px;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.repo-add-error {
+  font-size: 11px;
+  color: #c0392b;
+}

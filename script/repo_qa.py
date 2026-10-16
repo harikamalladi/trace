@@ -52,6 +52,7 @@ def build_prompt_multi(question: str, context_block: str) -> str:
 
 For every distinct claim you make, cite it separately:
 - chunk_name must be exactly the function/method name shown in the "###" heading below — nothing else appended.
+- file must be the exact file path shown in that same "###" heading, copied verbatim — this matters especially here since chunks come from different files.
 - The line range must be the smallest span of lines that actually supports that one claim, not the entire function.
 - The range must include the line where the described action actually executes, not just the condition or comment leading up to it.
 - If two claims are supported by different lines (even across different files), give two separate citations.

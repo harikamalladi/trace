@@ -53,3 +53,9 @@
 .composer-send:hover {
   opacity: 0.88;
 }
+
+.composer-inner textarea:disabled,
+.composer-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

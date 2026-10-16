@@ -1,29 +1,87 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TopBar from "./components/TopBar/TopBar";
 import ChatThread from "./components/Chat/ChatThread";
 import CodePanel from "./components/CodePanel/CodePanel";
-import { mockRepos, mockTurns, mockFile } from "./mock/mockData";
+import { listRepos, addRepo, askQuestion, getFile } from "./api/client";
+import { useRepoStatus } from "./hooks/useRepoStatus";
 import "./App.css";
 
-export default function App() {
-  const [repos] = useState(mockRepos);
-  const [selectedRepo, setSelectedRepo] = useState(mockRepos[0].repo_name);
-  const [turns, setTurns] = useState(mockTurns);
-  const [isCodePanelOpen, setIsCodePanelOpen] = useState(true);
-  const [highlightRange, setHighlightRange] = useState([
-    mockTurns[0].citations[0].lineno,
-    mockTurns[0].citations[0].end_lineno,
-  ]);
+function fileContentToLines(content) {
+  return content.split("\n").map((text, i) => [i + 1, text]);
+}
 
-  function handleCitationClick(citation) {
-    setHighlightRange([citation.lineno, citation.end_lineno]);
-    setIsCodePanelOpen(true);
+function statusText(status) {
+  if (!status) return "no repo selected";
+  if (status.status === "cloning") return "cloning…";
+  if (status.status === "error") return `indexing failed: ${status.error}`;
+  if (status.status === "indexing") {
+    return `indexing… ${status.files_done}/${status.files_total} files`;
+  }
+  return `${status.chunks_embedded + status.chunks_cached} chunks indexed · ${status.files_total} files`;
+}
+
+export default function App() {
+  const [repos, setRepos] = useState([]);
+  const [selectedRepo, setSelectedRepo] = useState(null);
+  const [chatsByRepo, setChatsByRepo] = useState({});
+  const [isCodePanelOpen, setIsCodePanelOpen] = useState(false);
+  const [currentFile, setCurrentFile] = useState(null);
+  const [highlightRange, setHighlightRange] = useState(null);
+
+  const status = useRepoStatus(selectedRepo);
+  const turns = chatsByRepo[selectedRepo] || [];
+  const isReady = status?.status === "done";
+
+  useEffect(() => {
+    refreshRepos();
+  }, []);
+
+  async function refreshRepos() {
+    const data = await listRepos();
+    setRepos(data);
+    if (!selectedRepo && data.length > 0) {
+      setSelectedRepo(data[0].repo_name);
+    }
   }
 
-  function handleAsk(question) {
-    // Phase 16: visual-only — no backend wired up yet (that's Phase 17),
-    // so a new question is just added to the thread with no answer yet.
-    setTurns((prev) => [...prev, { question, answer: "", citations: [], path: "fast", case_notes: [] }]);
+  async function handleAddRepo(repoUrl) {
+    const { repo_name } = await addRepo(repoUrl);
+    await refreshRepos();
+    setSelectedRepo(repo_name);
+  }
+
+  async function handleCitationClick(citation) {
+    try {
+      const file = await getFile(selectedRepo, citation.file);
+      setCurrentFile({ path: file.path, lines: fileContentToLines(file.content) });
+      setHighlightRange([citation.lineno, citation.end_lineno]);
+      setIsCodePanelOpen(true);
+    } catch (e) {
+      console.error("Could not load file for citation:", e);
+    }
+  }
+
+  function updateTurn(repoName, index, patch) {
+    setChatsByRepo((prev) => {
+      const next = [...(prev[repoName] || [])];
+      next[index] = { ...next[index], ...patch };
+      return { ...prev, [repoName]: next };
+    });
+  }
+
+  async function handleAsk(question) {
+    const repoName = selectedRepo;
+    const placeholder = { question, answer: "", citations: [], path: "fast", case_notes: [], loading: true };
+
+    setChatsByRepo((prev) => ({ ...prev, [repoName]: [...(prev[repoName] || []), placeholder] }));
+    const index = (chatsByRepo[repoName] || []).length;
+
+    try {
+      const result = await askQuestion(repoName, question);
+      updateTurn(repoName, index, { ...result, loading: false });
+    } catch (e) {
+      updateTurn(repoName, index, { answer: `Something went wrong: ${e.message}`, loading: false });
+    }
   }
 
   return (
@@ -32,17 +90,30 @@ export default function App() {
         repos={repos}
         selectedRepo={selectedRepo}
         onSelectRepo={setSelectedRepo}
-        statusText="189 chunks indexed · 2 files · hybrid retrieval"
+        onAddRepo={handleAddRepo}
+        statusText={statusText(status)}
       />
       <div className="body">
-        <ChatThread turns={turns} onCitationClick={handleCitationClick} onAsk={handleAsk} repoName={selectedRepo} />
-        <CodePanel
-          file={mockFile}
-          highlightRange={highlightRange}
-          isOpen={isCodePanelOpen}
-          onClose={() => setIsCodePanelOpen(false)}
-          onReopen={() => setIsCodePanelOpen(true)}
-        />
+        {selectedRepo ? (
+          <ChatThread
+            turns={turns}
+            onCitationClick={handleCitationClick}
+            onAsk={handleAsk}
+            repoName={selectedRepo}
+            disabled={!isReady}
+          />
+        ) : (
+          <div className="empty-state">Add a GitHub repo above to start asking questions about it.</div>
+        )}
+        {currentFile && (
+          <CodePanel
+            file={currentFile}
+            highlightRange={highlightRange}
+            isOpen={isCodePanelOpen}
+            onClose={() => setIsCodePanelOpen(false)}
+            onReopen={() => setIsCodePanelOpen(true)}
+          />
+        )}
       </div>
     </div>
   );

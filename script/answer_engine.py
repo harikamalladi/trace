@@ -46,7 +46,9 @@ def escalated_path(
 
     format_prompt = f"""You investigated a codebase and gathered findings below. Turn them into a
 final answer with citations, using ONLY the evidence actually shown here — never invent a
-file, function name, or line number that doesn't appear in it.
+file, function name, or line number that doesn't appear in it. Every citation must include
+the exact file path that evidence came from (visible in the read_file/find_references
+results below), not just the function name and line range.
 
 Question: {question}
 

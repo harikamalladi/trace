@@ -47,5 +47,5 @@ if __name__ == "__main__":
         print(f"  answer: {result.answer}")
         print("  citations:")
         for c in result.citations:
-            print(f"    {c.chunk_name} (lines {c.lineno}-{c.end_lineno})")
+            print(f"    {c.chunk_name} ({c.file}, lines {c.lineno}-{c.end_lineno})")
         print()

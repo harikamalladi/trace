@@ -1,7 +1,7 @@
 import RepoSwitcher from "./RepoSwitcher";
 import "./TopBar.css";
 
-export default function TopBar({ repos, selectedRepo, onSelectRepo, statusText }) {
+export default function TopBar({ repos, selectedRepo, onSelectRepo, onAddRepo, statusText }) {
   return (
     <div className="topbar">
       <div className="wordmark-block">
@@ -26,7 +26,7 @@ export default function TopBar({ repos, selectedRepo, onSelectRepo, statusText }
           {statusText}
         </div>
       </div>
-      <RepoSwitcher repos={repos} selectedRepo={selectedRepo} onSelectRepo={onSelectRepo} />
+      <RepoSwitcher repos={repos} selectedRepo={selectedRepo} onSelectRepo={onSelectRepo} onAddRepo={onAddRepo} />
     </div>
   );
 }

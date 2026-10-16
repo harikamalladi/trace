@@ -53,6 +53,7 @@ export default function Turn({ turn, onCitationClick }) {
     return (
       <div className="turn">
         <div className="turn-question">{turn.question}</div>
+        {turn.loading && <div className="turn-thinking">Thinking…</div>}
       </div>
     );
   }

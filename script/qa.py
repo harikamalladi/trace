@@ -27,6 +27,10 @@ class Citation(BaseModel):
         description="The exact function or method name only — e.g. 'echo' or "
         "'ClassName.method_name'. No file paths, no line numbers, no extra text."
     )
+    file: str = Field(
+        description="The exact file path this evidence came from, copied verbatim "
+        "from the context provided — never shortened, guessed, or invented."
+    )
     lineno: int = Field(
         description="Start line of the SMALLEST line range that directly supports "
         "this one specific claim — not the whole function's range."
@@ -60,6 +64,7 @@ def build_prompt(question: str, context_block: str) -> str:
 
 For every distinct claim you make, cite it separately:
 - chunk_name must be exactly the function/method name shown in the "###" heading below — nothing else appended.
+- file must be the exact file path shown in that same "###" heading, copied verbatim.
 - The line range must be the smallest span of lines that actually supports that one claim, not the entire function.
 - The range must include the line where the described action actually executes (e.g. the write/return/assignment itself), not just the condition or comment that leads up to it.
 - If two claims are supported by different lines, give two separate citations, even if they're in the same function.
@@ -120,4 +125,4 @@ if __name__ == "__main__":
     print(f"Answer: {result.answer}\n")
     print("Citations:")
     for c in result.citations:
-        print(f"  {c.chunk_name} (lines {c.lineno}-{c.end_lineno})")
+        print(f"  {c.chunk_name} ({c.file}, lines {c.lineno}-{c.end_lineno})")

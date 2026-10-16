@@ -3,7 +3,7 @@ import Turn from "./Turn";
 import Composer from "./Composer";
 import "./ChatThread.css";
 
-export default function ChatThread({ turns, onCitationClick, onAsk, repoName }) {
+export default function ChatThread({ turns, onCitationClick, onAsk, repoName, disabled }) {
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function ChatThread({ turns, onCitationClick, onAsk, repoName }) 
           ))}
         </div>
       </div>
-      <Composer onSubmit={onAsk} repoName={repoName} />
+      <Composer onSubmit={onAsk} repoName={repoName} disabled={disabled} />
     </div>
   );
 }

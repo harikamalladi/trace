@@ -11,3 +11,15 @@
   min-height: 0;
   position: relative;
 }
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 17px;
+  text-align: center;
+  padding: 24px;
+}
