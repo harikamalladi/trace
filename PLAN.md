@@ -21,6 +21,7 @@ Each phase below ends in a commit and a short code walkthrough.
 - `eval/questions.json`: 30 questions, 10 per repo. Each has the gold file, the gold line range and a short reference answer.
 - A mix of easy lookups, "who calls X" questions (should escalate) and questions that cover several files.
 - Claude drafts them from the real code; I review every one. Then they're frozen.
+- **Frozen on 2026-12-26** after review. Any later fix gets recorded in DECISIONS.md.
 
 ## Phase 4: `eval.py`
 - The engine can run in different modes: retrieval = semantic / bm25 / hybrid; escalation = never / auto / always.
