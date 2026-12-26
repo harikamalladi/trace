@@ -10,6 +10,9 @@ repo (delete chroma_store/), since the stored vectors came from the old one.
 
 ANSWER_MODEL = "gemini-flash-lite-latest"  # answers, the agent loop, formatting
 EMBED_MODEL = "gemini-embedding-001"  # chunks and questions
-# Grades answers in eval/eval.py. A stronger model than the one being graded,
-# so the system isn't marking its own homework with the same brain.
-JUDGE_MODEL = "gemini-flash-latest"
+
+# Grades answers in eval/eval.py. Ideally a stronger model than the one being
+# graded, but gemini-flash-latest was overloaded (constant 503s) on the free
+# tier, so the judge is the same model; the hand spot-check guards against it
+# being lenient on its own answers. See DECISIONS.md.
+JUDGE_MODEL = "gemini-flash-lite-latest"

@@ -258,6 +258,7 @@ def run_answer(config: str, q: dict, idx, raw_client) -> dict:
         **score_spans(spans, q),
         "judge": verdict.verdict,
         "judge_reason": verdict.reason,
+        "judge_model": JUDGE_MODEL,
         "escalated": path == "escalated",
         "fast_said_sufficient": sufficient,
         "latency_s": round(latency, 2),
@@ -323,6 +324,9 @@ def run(config: str, limit: int | None) -> None:
     todo = [q for q in questions if q["id"] not in results]
     print(f"{config}: {len(results)} already done, {len(todo)} to run")
 
+    if config in ANSWER_CONFIGS:
+        rejudge_stale(config, results, raw_client)
+
     indexes = {}
     vec_cache = load_vec_cache()
 
@@ -362,6 +366,29 @@ def run(config: str, limit: int | None) -> None:
         print(line)
 
     print(f"done: {len(results)} results in {results_path(config).relative_to(PROJECT_ROOT)}")
+
+
+def rejudge_stale(config: str, results: dict, raw_client) -> None:
+    """If JUDGE_MODEL changed since an answer was graded, grade the saved
+    answer again with the current judge, so every row of the table is graded
+    by the same model. Trace itself is not re-run: its answer is kept as is."""
+    questions = {q["id"]: q for q in load_questions()}
+    stale = [k for k, r in results.items()
+             if "error" not in r and r.get("judge_model", "gemini-flash-latest") != JUDGE_MODEL]
+    if not stale:
+        return
+    print(f"  re-judging {len(stale)} saved answers with {JUDGE_MODEL}")
+    client = CountingClient(raw_client, CallStats())
+    for qid in stale:
+        try:
+            verdict = judge(client, questions[qid], results[qid]["answer"])
+        except (errors.ClientError, errors.ServerError) as e:
+            print(f"\nSTOPPED re-judging {qid}: Gemini API error {e.code}: {e}\nRe-run to resume.")
+            sys.exit(1)
+        old = results[qid]["judge"]
+        results[qid].update(judge=verdict.verdict, judge_reason=verdict.reason, judge_model=JUDGE_MODEL)
+        save_json(results_path(config), {"config": config, "results": results})
+        print(f"  {qid}: judge {old} -> {verdict.verdict}")
 
 
 def pct(values: list[bool]) -> str:
