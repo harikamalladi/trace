@@ -15,8 +15,11 @@ from vector_store import index_chunks
 MAX_INDEX_FILES = 40
 MAX_INDEX_BYTES = 2_000_000  # ~2MB total source, keeps one "add repo" well
 # under Gemini's free-tier embed_content rate limit even with many chunks/file
+# docs_src: FastAPI keeps ~500 tutorial snippets there. Sorted
+# alphabetically it comes before fastapi/, so it used to fill the whole
+# 40-file budget and the real library never got indexed.
 SKIP_DIRS = {
-    "tests", "test", "docs", "examples", "build", "dist",
+    "tests", "test", "docs", "docs_src", "examples", "build", "dist",
     ".git", "__pycache__", "venv", ".venv", "node_modules",
 }
 
