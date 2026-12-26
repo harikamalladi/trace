@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from dotenv import load_dotenv
 from google import genai
 
+from config import EMBED_MODEL
 from chunk_code import Chunk, extract_chunks
 from retry_utils import call_with_retry
 
@@ -54,7 +55,7 @@ def embed_chunks(chunks: list[Chunk], client: genai.Client) -> list[EmbeddedChun
 
         response = call_with_retry(
             lambda: client.models.embed_content(
-                model="gemini-embedding-001",
+                model=EMBED_MODEL,
                 contents=texts,
             )
         )

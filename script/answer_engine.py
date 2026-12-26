@@ -15,13 +15,13 @@ from typing import Callable, Literal, Optional
 from google.genai import types
 from pydantic import BaseModel
 
+from config import ANSWER_MODEL
 from agent_loop import CaseStep, run_agent_capture
 from qa import Citation, GroundedAnswer
 from repo_qa import fast_path
 from retry_utils import call_with_retry
 from tools import make_tools
 
-MODEL = "gemini-flash-lite-latest"
 
 
 class EngineAnswer(BaseModel):
@@ -61,7 +61,7 @@ Raw evidence gathered during the investigation:
 
     response = call_with_retry(
         lambda: client.models.generate_content(
-            model=MODEL,
+            model=ANSWER_MODEL,
             contents=format_prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",

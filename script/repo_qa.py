@@ -10,6 +10,7 @@ escalate to the tool-digging agent.
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from config import ANSWER_MODEL, EMBED_MODEL
 from chunk_code import Chunk
 from hybrid_retrieval import bm25_ranked_ids, hybrid_search
 from qa import Citation
@@ -18,7 +19,6 @@ from vector_store import query
 
 CANDIDATE_POOL = 20
 TOP_K = 5
-MODEL = "gemini-flash-lite-latest"
 
 
 class FastPathAnswer(BaseModel):
@@ -68,7 +68,7 @@ Question: {question}
 
 def fast_path(client, repo_index, question: str) -> FastPathAnswer:
     q_resp = call_with_retry(
-        lambda: client.models.embed_content(model="gemini-embedding-001", contents=question)
+        lambda: client.models.embed_content(model=EMBED_MODEL, contents=question)
     )
     q_vec = q_resp.embeddings[0].values
 
@@ -83,7 +83,7 @@ def fast_path(client, repo_index, question: str) -> FastPathAnswer:
 
     response = call_with_retry(
         lambda: client.models.generate_content(
-            model=MODEL,
+            model=ANSWER_MODEL,
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",

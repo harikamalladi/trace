@@ -19,11 +19,11 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+from config import ANSWER_MODEL
 from retry_utils import call_with_retry
 from tools import find_references, read_file, set_sandbox_root
 
 MAX_STEPS = 6
-MODEL = "gemini-flash-lite-latest"
 
 
 class CaseStep(BaseModel):
@@ -55,7 +55,7 @@ def run_agent_capture(
 
     for _ in range(max_steps):
         response = call_with_retry(
-            lambda: client.models.generate_content(model=MODEL, contents=contents, config=config)
+            lambda: client.models.generate_content(model=ANSWER_MODEL, contents=contents, config=config)
         )
 
         model_turn = response.candidates[0].content

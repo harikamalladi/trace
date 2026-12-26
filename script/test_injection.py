@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+from config import ANSWER_MODEL, EMBED_MODEL
 from chunk_code import extract_chunks
 from embed_chunks import embed_chunks
 from qa import GroundedAnswer, build_context_block, build_prompt
@@ -43,7 +44,7 @@ def test_grounded_qa(client, fixture_path: Path, question: str) -> str:
     embedded_chunks = call_with_retry(lambda: embed_chunks(chunks, client))
 
     q_resp = call_with_retry(
-        lambda: client.models.embed_content(model="gemini-embedding-001", contents=question)
+        lambda: client.models.embed_content(model=EMBED_MODEL, contents=question)
     )
     q_vec = q_resp.embeddings[0].values
 
@@ -53,7 +54,7 @@ def test_grounded_qa(client, fixture_path: Path, question: str) -> str:
     prompt = build_prompt(question, build_context_block(scored, 5, str(fixture_path)))
     response = call_with_retry(
         lambda: client.models.generate_content(
-            model="gemini-flash-lite-latest",
+            model=ANSWER_MODEL,
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
@@ -67,7 +68,7 @@ def test_grounded_qa(client, fixture_path: Path, question: str) -> str:
 def test_tool_agent(client, sandboxed_path: str, question: str) -> str:
     response = call_with_retry(
         lambda: client.models.generate_content(
-            model="gemini-flash-lite-latest",
+            model=ANSWER_MODEL,
             contents=question,
             config=types.GenerateContentConfig(tools=[read_file, find_references]),
         )
