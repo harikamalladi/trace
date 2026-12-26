@@ -1,0 +1,839 @@
+{
+  "config": "fast_escalate",
+  "results": {
+    "click-01": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate accurately describes how click.echo handles bytes or bytearray messages, including finding a binary writer, flushing, writing directly to the binary stream, and flushing again.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 4.87,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When the message is bytes or bytearray, click.echo assigns it to 'out' and then checks if it is bytes or bytearray. It then attempts to find a binary writer for the target file. If a binary writer is found, it flushes the file, writes the binary message directly to the binary file, flushes the binary file, and returns.",
+      "citations": [
+        {
+          "file": "src/click/utils.py",
+          "start": 313,
+          "end": 315,
+          "name": "echo"
+        },
+        {
+          "file": "src/click/utils.py",
+          "start": 332,
+          "end": 341,
+          "name": "echo"
+        }
+      ]
+    },
+    "click-02": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer correctly identifies the core condition for stripping ANSI color codes (when output is not an interactive terminal and color is not forced) and accurately mentions should_strip_ansi, while adding valid extra context about stream handling.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 3.66,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "click.echo strips ANSI color codes when the output does not look like an interactive terminal and color is not explicitly forced, or when should_strip_ansi determines that stripping is necessary, unless the stream handles stripping itself (such as via _PagerWriter).",
+      "citations": [
+        {
+          "file": "src/click/utils.py",
+          "start": 339,
+          "end": 341,
+          "name": "echo"
+        },
+        {
+          "file": "src/click/_compat.py",
+          "start": 502,
+          "end": 512,
+          "name": "should_strip_ansi"
+        }
+      ]
+    },
+    "click-03": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures all the key facts from the reference answer: it correctly identifies the valid inputs for True and False, explains the behavior of an empty answer based on the default value, and correctly states that invalid input results in an error message and a repeated prompt.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 16.18,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "click.confirm accepts \"y\" or \"yes\" for True, and \"n\" or \"no\" for False. If a default value is provided and is not None, it also accepts an empty string (pressing enter) to return the default value. When the input is invalid, it outputs an error message (\"Error: invalid input\") and repeats the prompt.",
+      "citations": [
+        {
+          "file": "src/click/termui.py",
+          "start": 329,
+          "end": 334,
+          "name": "confirm"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 335,
+          "end": 339,
+          "name": "confirm"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 340,
+          "end": 342,
+          "name": "confirm"
+        }
+      ]
+    },
+    "click-04": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures that click.confirm raises an Abort exception when abort=True and the user answers no, matching the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 1.44,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When `abort=True` and the user answers no (resulting in `rv = False`), click.confirm raises an `Abort` exception.",
+      "citations": [
+        {
+          "file": "src/click/termui.py",
+          "start": 343,
+          "end": 344,
+          "name": "confirm"
+        }
+      ]
+    },
+    "click-05": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate correctly identifies how values outside the range are handled with clamp=True, mentioning the specific _clamp calls and function details from the reference while providing accurate additional technical details.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 15.56,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When clamp=True is set on an IntRange or FloatRange, a value outside the range triggers the clamping logic in `_NumberRangeBase.convert`. If the value is less than the minimum, it calls `self._clamp(min, 1, self.min_open)`, and if it is greater than the maximum, it calls `self._clamp(max, -1, self.max_open)`. For IntRange, if the boundary is open (`open=True`), it adjusts the bound by adding the direction value (`bound + dir`); otherwise, it returns the bound directly. For FloatRange, attempting to clamp an open bound raises a RuntimeError.",
+      "citations": [
+        {
+          "file": "src/click/types.py",
+          "start": 670,
+          "end": 673,
+          "name": "_NumberRangeBase.convert"
+        },
+        {
+          "file": "src/click/types.py",
+          "start": 752,
+          "end": 754,
+          "name": "IntRange"
+        },
+        {
+          "file": "src/click/types.py",
+          "start": 804,
+          "end": 804,
+          "name": "FloatRange"
+        }
+      ]
+    },
+    "click-06": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate correctly identifies that Context.exit calls self.close() and raises an Exit exception with the given exit code, capturing the key facts of the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 4.35,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Before the program exits, Context.exit calls self.close() and then raises an Exit exception with the given exit code.",
+      "citations": [
+        {
+          "file": "src/click/core.py",
+          "start": 831,
+          "end": 832,
+          "name": "Context.exit"
+        }
+      ]
+    },
+    "click-07": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer captures all key facts from the reference answer accurately, including the method (process_value), the timing (after type casting), the requirement check (self.required), and the definition of a missing value (UNSET or empty sequence for multiple values/nargs != 1).",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 4.43,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Click raises MissingParameter during the parameter processing stage (in process_value) when a parameter is marked as required (self.required is True) and its value is determined to be missing according to value_is_missing (which checks if the value is UNSET or an empty sequence when multiple values or a non-single nargs are expected).",
+      "citations": [
+        {
+          "file": "src/click/core.py",
+          "start": 2664,
+          "end": 2665,
+          "name": "Parameter.process_value"
+        }
+      ]
+    },
+    "click-08": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "partial",
+      "judge_reason": "The candidate correctly identifies that the decorator creates an Option instance and calls _param_memo, but it misses the crucial conditional logic explaining how the option is stored depending on whether the function is already a Command or uses the __click_params__ list.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.14,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "The @click.option decorator attaches an option to a function/command by creating an Option instance from the provided parameter declarations and attributes, and then calling _param_memo to attach it.",
+      "citations": [
+        {
+          "file": "src/click/decorators.py",
+          "start": 372,
+          "end": 372,
+          "name": "option"
+        }
+      ]
+    },
+    "click-09": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "judge": "partial",
+      "judge_reason": "The candidate correctly identifies that Group.resolve_command calls make_str to convert the command line argument into a string for command lookup. However, it completely misses the details about how make_str actually works (decoding bytes using filesystem encoding, falling back to UTF-8, and calling str() on other types) which were part of the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": true,
+      "fast_said_sufficient": null,
+      "latency_s": 28.04,
+      "llm_calls": 5,
+      "embed_calls": 1,
+      "answer": "The function make_str is called by Group.resolve_command in click/core.py to convert the subcommand name from the command line arguments into a standard string before looking up the command.",
+      "citations": [
+        {
+          "file": "src/click/core.py",
+          "start": 2097,
+          "end": 2097,
+          "name": "Group.resolve_command"
+        }
+      ]
+    },
+    "click-10": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "partial",
+      "judge_reason": "The candidate correctly identifies that get_current_context is used in pass_meta_key to retrieve a meta value and pass it to the decorated function, but it fails to mention the other decorators (pass_context, pass_obj, and make_pass_decorator) where it is also used.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.08,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "In click's decorators, specifically inside the `pass_meta_key` function, `get_current_context()` is used to obtain the current Click context so that a specific key can be retrieved from `Context.meta` and passed as an argument to the decorated function.",
+      "citations": [
+        {
+          "file": "src/click/decorators.py",
+          "start": 121,
+          "end": 121,
+          "name": "pass_meta_key"
+        },
+        {
+          "file": "src/click/decorators.py",
+          "start": 122,
+          "end": 122,
+          "name": "pass_meta_key"
+        }
+      ]
+    },
+    "markupsafe-01": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer correctly identifies all five escaped characters and their exact replacements as specified in the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 1.6,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Markupsafe escapes the characters &, >, <, ', and \" by replacing them with &amp;, &gt;, &lt;, &#39;, and &#34; respectively.",
+      "citations": [
+        {
+          "file": "src/markupsafe/_native.py",
+          "start": 3,
+          "end": 8,
+          "name": "_escape_inner"
+        }
+      ]
+    },
+    "markupsafe-02": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures all the key facts from the reference answer, explaining that escape() calls the __html__() method, trusts the output as safe HTML, and wraps it in a Markup object without additional escaping.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.51,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "If an object has an __html__ method, escape() calls it and assumes the return value is already safe for HTML, returning it wrapped in a Markup object.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 42,
+          "end": 42,
+          "name": "escape"
+        }
+      ]
+    },
+    "markupsafe-03": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate correctly identifies that escape_silent treats None as an empty Markup string while the standard escape function treats None as the string 'None', which matches the reference answer's key facts.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 1.84,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "The main difference is that escape_silent treats None as the empty Markup string, whereas the standard escape function does not and would treat None as the string 'None'.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 58,
+          "end": 59,
+          "name": "escape_silent"
+        }
+      ]
+    },
+    "markupsafe-04": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures all key points from the reference answer: soft_str preserves the Markup object, keeps it marked as safe, and prevents double escaping, which would happen if str() were used.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 1.94,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Using soft_str instead of str() on a Markup value preserves the Markup string rather than converting it back to a basic string, ensuring it remains marked as safe and will not be escaped again.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 65,
+          "end": 67,
+          "name": "soft_str"
+        }
+      ]
+    },
+    "markupsafe-05": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "judge": "correct",
+      "judge_reason": "The candidate captures the key facts that adding a plain string to a Markup object escapes the string, concatenates them, and returns a new Markup instance. Although it doesn't explicitly mention the __radd__ method or the NotImplemented behavior for invalid types, it correctly states the primary behavior without contradicting the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 1.57,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When you add a plain string (or an object with an __html__ method) to a Markup object using the addition operator, the string is escaped and then concatenated, returning a new Markup instance.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 140,
+          "end": 141,
+          "name": "Markup.__add__"
+        }
+      ]
+    },
+    "markupsafe-06": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures the key fact that the % formatting operator wraps arguments (tuple, mapping, or single value) in _MarkupEscapeHelper to ensure they are escaped, matching the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 14.69,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When the % formatting operator is used on a Markup object, it checks if the value is a tuple, a mapping, or a single argument. It wraps each argument using _MarkupEscapeHelper combined with self.escape to ensure they are escaped and safe before passing them to the superclass method.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 156,
+          "end": 156,
+          "name": "Markup.__mod__"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 159,
+          "end": 159,
+          "name": "Markup.__mod__"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 162,
+          "end": 162,
+          "name": "Markup.__mod__"
+        }
+      ]
+    },
+    "markupsafe-07": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures all the key steps mentioned in the reference answer: scanning for '<', handling comments and tags, keeping the text between them, normalizing whitespace, and unescaping the final result.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.56,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Markup.striptags loops through the string searching for \"<\", identifies whether it starts a comment (\"<!--\") or an ordinary HTML tag, locates the closing characters (\"-->\" for comments or \">\" for tags), strips out everything between the start and end positions by accumulating text parts, and finally normalizes the whitespace and unescapes the resulting string.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 208,
+          "end": 226,
+          "name": "Markup.striptags"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 228,
+          "end": 238,
+          "name": "Markup.striptags"
+        }
+      ]
+    },
+    "markupsafe-08": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "judge": "correct",
+      "judge_reason": "The candidate's answer accurately captures the key facts from the reference answer: it mentions the use of EscapeFormatter, checking for custom HTML formatting or representation methods, and passing the result through the escape function.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.16,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Markup.format uses the EscapeFormatter class to format fields, which checks for custom HTML formatting or HTML representation methods on values, formats them, and then passes the result through the escape function before returning it.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 349,
+          "end": 364,
+          "name": "EscapeFormatter.format_field"
+        }
+      ]
+    },
+    "markupsafe-09": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures all key facts from the reference answer, noting that Markup.join escapes each item using self.escape before joining them.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.54,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Markup.join escapes each item in the iterable using `self.escape` before joining them together.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 171,
+          "end": 171,
+          "name": "Markup.join"
+        }
+      ]
+    },
+    "markupsafe-10": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "partial",
+      "judge_reason": "The candidate correctly identifies many of the methods that call self.escape (such as __add__, __radd__, __mod__ via helper, join, replace, ljust, rjust, and center), but includes extra methods like format and format_map which are not mentioned in the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 5.94,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "Within the Markup class, the methods that call self.escape on values are __add__ (for string or HTML-safe values), __radd__, __mod__ (via _MarkupEscapeHelper), join, replace, ljust, rjust, center, format, and format_map.",
+      "citations": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 135,
+          "end": 135,
+          "name": "Markup.__add__"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 141,
+          "end": 141,
+          "name": "Markup.__radd__"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 150,
+          "end": 156,
+          "name": "Markup.__mod__"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 166,
+          "end": 166,
+          "name": "Markup.join"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 222,
+          "end": 222,
+          "name": "Markup.replace"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 225,
+          "end": 225,
+          "name": "Markup.ljust"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 228,
+          "end": 228,
+          "name": "Markup.rjust"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 237,
+          "end": 237,
+          "name": "Markup.center"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 266,
+          "end": 267,
+          "name": "Markup.format"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 274,
+          "end": 275,
+          "name": "Markup.format_map"
+        }
+      ]
+    },
+    "fastapi-01": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "correct",
+      "judge_reason": "The candidate provides accurate implementation details regarding how FastAPI sets up and utilizes the response model for serialization via `create_model_field` and request handlers, complementing the high-level execution steps in the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.65,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When a route has a response_model, FastAPI uses it to serialize the returned object into the corresponding JSON. This is configured during the population of the API route state (via `_populate_api_route_state`), where if `route.response_model` is present, FastAPI asserts that a response body is allowed for the status code, generates a response name based on the unique ID, and creates a serialization model field using `create_model_field` with `mode=\"serialization\"`. Finally, this `response_field` (along with other configurations like `response_model_include`, `response_model_exclude`, `response_model_by_alias`, etc.) is passed to `get_request_handler` inside `APIRoute.get_route_handler` to handle request execution and response serialization.",
+      "citations": [
+        {
+          "file": "fastapi/routing.py",
+          "start": 1210,
+          "end": 1219,
+          "name": "_populate_api_route_state"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 1334,
+          "end": 1354,
+          "name": "APIRoute"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 1819,
+          "end": 1823,
+          "name": "FastAPI.get"
+        }
+      ]
+    },
+    "fastapi-02": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures all the key facts from the reference answer: it correctly identifies that without a response model, Pydantic validation is skipped and the content is converted using jsonable_encoder.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": true,
+      "fast_said_sufficient": null,
+      "latency_s": 23.46,
+      "llm_calls": 6,
+      "embed_calls": 1,
+      "answer": "When no response_model is set (i.e., when `field` is None), FastAPI's `serialize_response` function skips Pydantic validation and serialization entirely and simply delegates to `jsonable_encoder(response_content)`.",
+      "citations": [
+        {
+          "file": "fastapi/routing.py",
+          "start": 337,
+          "end": 361,
+          "name": "serialize_response"
+        }
+      ]
+    },
+    "fastapi-03": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures both key points of the reference answer: async endpoints are awaited/called directly, while normal def endpoints are executed in a thread pool using run_in_threadpool to prevent blocking the event loop. The candidate even provides the correct underlying implementation details.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 4.96,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "FastAPI checks if the endpoint is a coroutine function (`is_coroutine`). If it is a coroutine, it calls `dependant.call(**values)` directly within an operation block. If it is not a coroutine (a normal `def` endpoint), it runs the function synchronously inside a thread pool using `run_in_threadpool(_run_sync_endpoint, function=dependant.call, arguments=values)`.",
+      "citations": [
+        {
+          "file": "fastapi/routing.py",
+          "start": 387,
+          "end": 389,
+          "name": "run_endpoint_function"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 390,
+          "end": 393,
+          "name": "run_endpoint_function"
+        }
+      ]
+    },
+    "fastapi-04": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures all the key facts from the reference answer, including the exception raised, the handler used, the 422 status code, and the JSON response body with the detail key.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 4.91,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When a request fails validation, FastAPI raises a RequestValidationError and uses the request_validation_exception_handler function to return a JSONResponse with a status code of 422 and a content body containing the encoded validation errors under the \"detail\" key.",
+      "citations": [
+        {
+          "file": "fastapi/exception_handlers.py",
+          "start": 22,
+          "end": 25,
+          "name": "request_validation_exception_handler"
+        }
+      ]
+    },
+    "fastapi-05": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate correctly identifies that http_exception_handler sends a response without a body when the status code does not allow a body, and mentions the is_body_allowed_for_status_code check, aligning with the reference answer's key facts.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 1.6,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "FastAPI's http_exception_handler sends a response without a body when the body is not allowed for the given exception's status code, determined by calling is_body_allowed_for_status_code(exc.status_code).",
+      "citations": [
+        {
+          "file": "fastapi/exception_handlers.py",
+          "start": 13,
+          "end": 14,
+          "name": "http_exception_handler"
+        }
+      ]
+    },
+    "fastapi-06": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately describes how APIKeyHeader reads the key from headers, calls check_api_key, and handles the missing key case based on the auto_error parameter, matching all key facts of the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 5.79,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "APIKeyHeader reads the API key from the request headers using the model name, and then checks the API key by calling `check_api_key`. If the API key is missing and `auto_error` is set to `True`, it raises an HTTPException with status code 401 Unauthorized and a custom `WWW-Authenticate` header set to `APIKey`; if `auto_error` is `False`, it returns `None` instead.",
+      "citations": [
+        {
+          "file": "fastapi/security/api_key.py",
+          "start": 229,
+          "end": 230,
+          "name": "APIKeyHeader"
+        },
+        {
+          "file": "fastapi/security/api_key.py",
+          "start": 47,
+          "end": 51,
+          "name": "APIKeyBase"
+        },
+        {
+          "file": "fastapi/security/api_key.py",
+          "start": 38,
+          "end": 44,
+          "name": "APIKeyBase.make_not_authenticated_error"
+        }
+      ]
+    },
+    "fastapi-07": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate correctly identifies the key steps of parsing the Authorization header in FastAPI's HTTPBasic, including getting the scheme and parameter, base64 decoding, decoding as ASCII, and splitting by a colon into username and password.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 15.5,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "FastAPI's HTTPBasic security scheme parses the Authorization header by first retrieving it from the request headers, extracting the scheme and parameter using get_authorization_scheme_param, base64-decoding the parameter, decoding it as ASCII, and then partitioning the resulting string by a colon ':' into a username and password.",
+      "citations": [
+        {
+          "file": "fastapi/security/http.py",
+          "start": 204,
+          "end": 205,
+          "name": "HTTPBasic (class)"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "start": 212,
+          "end": 212,
+          "name": "HTTPBasic (class)"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "start": 216,
+          "end": 216,
+          "name": "HTTPBasic (class)"
+        }
+      ]
+    },
+    "fastapi-08": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate's answer correctly identifies all key facts from the reference answer, explaining that it prevents deadlocks and race conditions with internal connection pools by allowing __exit__ to run without waiting for a shared capacity limit.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.04,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "contextmanager_in_threadpool uses its own CapacityLimiter for calling __exit__ to avoid deadlocks or race conditions that can happen if blocking __exit__ from running waits on a free thread when the context manager itself has its own internal pool (such as a database connection pool). By letting __exit__ run without a capacity limit (using a new limiter created for each call with a non-zero limit like 1), this issue is prevented.",
+      "citations": [
+        {
+          "file": "fastapi/concurrency.py",
+          "start": 35,
+          "end": 41,
+          "name": "contextmanager_in_threadpool"
+        }
+      ]
+    },
+    "fastapi-09": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "judge": "correct",
+      "judge_reason": "The candidate answer accurately captures both how Pydantic models are converted using model_dump with their specific parameters and how dataclasses are handled using dataclasses.asdict, followed by recursive calls to jsonable_encoder in both cases, matching the reference answer.",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 2.09,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "When handling a Pydantic BaseModel instance, jsonable_encoder calls obj.model_dump() with the specified parameters such as include, exclude, by_alias, exclude_unset, exclude_none, and exclude_defaults, and then recursively passes the resulting dictionary back to jsonable_encoder. When handling a dataclass, it converts the dataclass to a dictionary using dataclasses.asdict(obj) and recursively passes that dictionary back to jsonable_encoder with the same configuration options.",
+      "citations": [
+        {
+          "file": "fastapi/encoders.py",
+          "start": 240,
+          "end": 257,
+          "name": "jsonable_encoder"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 258,
+          "end": 272,
+          "name": "jsonable_encoder"
+        }
+      ]
+    },
+    "fastapi-10": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "judge": "partial",
+      "judge_reason": "The candidate correctly identifies usage in exception handlers and in routing.py for serializing responses without a model field. However, it completely misses the usages in openapi/utils.py (for security definitions, examples, and the final schema) and openapi/docs.py (for Swagger UI parameters and OAuth settings).",
+      "judge_model": "gemini-flash-lite-latest",
+      "escalated": false,
+      "fast_said_sufficient": null,
+      "latency_s": 5.07,
+      "llm_calls": 1,
+      "embed_calls": 1,
+      "answer": "The `jsonable_encoder` function is used in exception_handlers.py to encode validation errors into a JSON-compatible format for request validation exceptions (returning them via JSONResponse) and WebSocket request validation exceptions (passing them as the reason in a websocket close call). It is also used in routing.py within `serialize_response` as a fallback mechanism when no model field is provided.",
+      "citations": [
+        {
+          "file": "fastapi/exception_handlers.py",
+          "start": 24,
+          "end": 24,
+          "name": "request_validation_exception_handler"
+        },
+        {
+          "file": "fastapi/exception_handlers.py",
+          "start": 33,
+          "end": 33,
+          "name": "websocket_request_validation_exception_handler"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 376,
+          "end": 376,
+          "name": "serialize_response"
+        }
+      ]
+    }
+  }
+}
