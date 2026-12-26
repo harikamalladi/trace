@@ -20,12 +20,19 @@ class Chunk:
     file: str = ""  # which file this chunk came from; "" when not yet known
 
 
+# `async def` is a different node type in Python's syntax tree
+# (AsyncFunctionDef) than a plain `def` (FunctionDef). Checking for both
+# matters: async-heavy codebases like FastAPI were otherwise silently
+# missing most of their functions from the index.
+FUNCTION_NODES = (ast.FunctionDef, ast.AsyncFunctionDef)
+
+
 def extract_chunks(source: str, file_path: str = "") -> list[Chunk]:
     tree = ast.parse(source)
     chunks = []
 
     for node in tree.body:
-        if isinstance(node, ast.FunctionDef):
+        if isinstance(node, FUNCTION_NODES):
             chunks.append(
                 Chunk(
                     name=node.name,
@@ -48,7 +55,7 @@ def extract_chunks(source: str, file_path: str = "") -> list[Chunk]:
                 )
             )
             for sub in node.body:
-                if isinstance(sub, ast.FunctionDef):
+                if isinstance(sub, FUNCTION_NODES):
                     chunks.append(
                         Chunk(
                             name=f"{node.name}.{sub.name}",
