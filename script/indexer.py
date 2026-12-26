@@ -5,7 +5,7 @@ and embeds/stores everything into one repo-scoped Chroma collection —
 the piece that makes "ask anything about this repo" possible.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -34,18 +34,25 @@ class IndexProgress:
     chunks_cached: int
     current_file: Optional[str] = None
     error: Optional[str] = None
+    # Every file that was NOT indexed, with the reason, e.g.
+    # {"file": "pkg/utils.py", "reason": "over the 40-file limit"}.
+    # Indexing still finishes, but nothing is dropped without a record.
+    skipped: list[dict] = field(default_factory=list)
 
 
 def discover_files(
     repo_path: Path,
     max_files: int = MAX_INDEX_FILES,
     max_bytes: int = MAX_INDEX_BYTES,
-) -> list[Path]:
+) -> tuple[list[Path], list[Path]]:
     """Find up to max_files .py files under repo_path, skipping common
     non-source directories, stopping once the total size cap is hit.
     Sorted for determinism — repeated runs pick the same files, which
     keeps caching (Phase 7) effective instead of indexing a random
-    subset each time."""
+    subset each time.
+
+    Returns (selected, left_out): left_out is every source file the caps
+    excluded, so the caller can report them instead of hiding them."""
     candidates = sorted(
         p
         for p in repo_path.rglob("*.py")
@@ -54,16 +61,20 @@ def discover_files(
 
     selected = []
     total_bytes = 0
-    for path in candidates:
+    for i, path in enumerate(candidates):
         if len(selected) >= max_files:
-            break
+            return selected, candidates[i:]
         size = path.stat().st_size
         if selected and total_bytes + size > max_bytes:
-            break
+            return selected, candidates[i:]
         selected.append(path)
         total_bytes += size
 
-    return selected
+    return selected, []
+
+
+def _rel(path: Path, repo_path: Path) -> str:
+    return str(path.relative_to(repo_path))
 
 
 def index_repo(
@@ -78,7 +89,7 @@ def index_repo(
     of Chunks across every indexed file — needed later to build a BM25
     index over the whole repo, not just one file — plus the final
     progress summary."""
-    files = discover_files(repo_path)
+    files, left_out = discover_files(repo_path)
     all_chunks: list[Chunk] = []
 
     progress = IndexProgress(
@@ -88,6 +99,10 @@ def index_repo(
         files_done=0,
         chunks_embedded=0,
         chunks_cached=0,
+        skipped=[
+            {"file": _rel(p, repo_path), "reason": f"over the {MAX_INDEX_FILES}-file / size limit"}
+            for p in left_out
+        ],
     )
 
     for file_path in files:
@@ -97,11 +112,14 @@ def index_repo(
 
         try:
             source = file_path.read_text()
-        except (UnicodeDecodeError, OSError):
+            file_chunks = extract_chunks(source, file_path=str(file_path))
+        except (UnicodeDecodeError, OSError, SyntaxError) as e:
+            # One bad file shouldn't sink the whole repo, but it must be
+            # visible: it goes into progress.skipped with the reason.
+            progress.skipped.append({"file": _rel(file_path, repo_path), "reason": f"{type(e).__name__}: {e}"})
             progress.files_done += 1
             continue
 
-        file_chunks = extract_chunks(source, file_path=str(file_path))
         embedded, cached = index_chunks(collection, file_chunks, client, str(file_path))
 
         all_chunks.extend(file_chunks)
@@ -145,3 +163,6 @@ if __name__ == "__main__":
 
     print(f"\nTotal chunks across repo: {len(chunks)}")
     print(f"Files touched: {len({c.file for c in chunks})}")
+    print(f"Files skipped: {len(final.skipped)}")
+    for s in final.skipped:
+        print(f"  {s['file']}: {s['reason']}")

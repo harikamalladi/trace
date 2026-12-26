@@ -65,6 +65,7 @@ def start_indexing(repo_url: str) -> str:
                     chunks_embedded=prior.chunks_embedded if prior else 0,
                     chunks_cached=prior.chunks_cached if prior else 0,
                     error=str(e),
+                    skipped=prior.skipped if prior else [],
                 )
 
     threading.Thread(target=run, daemon=True).start()

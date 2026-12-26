@@ -49,6 +49,7 @@ def _status_response(progress) -> RepoStatusResponse:
         chunks_cached=progress.chunks_cached,
         current_file=progress.current_file,
         error=progress.error,
+        skipped=progress.skipped,
     )
 
 

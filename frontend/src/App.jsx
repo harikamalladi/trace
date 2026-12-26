@@ -17,7 +17,8 @@ function statusText(status) {
   if (status.status === "indexing") {
     return `indexing… ${status.files_done}/${status.files_total} files`;
   }
-  return `${status.chunks_embedded + status.chunks_cached} chunks indexed · ${status.files_total} files`;
+  const skipped = status.skipped?.length ? ` · ${status.skipped.length} files not indexed` : "";
+  return `${status.chunks_embedded + status.chunks_cached} chunks indexed · ${status.files_total} files${skipped}`;
 }
 
 export default function App() {

@@ -24,6 +24,11 @@ class AskRequest(BaseModel):
     question: str
 
 
+class SkippedFile(BaseModel):
+    file: str
+    reason: str
+
+
 class RepoStatusResponse(BaseModel):
     repo_name: str
     status: str
@@ -33,6 +38,7 @@ class RepoStatusResponse(BaseModel):
     chunks_cached: int
     current_file: Optional[str] = None
     error: Optional[str] = None
+    skipped: list[SkippedFile] = []
 
 
 class FileContentResponse(BaseModel):
