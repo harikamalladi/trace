@@ -4,7 +4,7 @@ Work done before this plan (old phases 0–17): chunking, embeddings, ChromaDB, 
 with citations, tools, ReAct agent loop, guardrail tests, multi-repo support, whole-repo indexing, the unified
 answering engine (fast path + escalation), the FastAPI backend and the React frontend. See `git log`.
 
-Each phase below ends in a commit, a code walkthrough and 3 check questions.
+Each phase below ends in a commit and a short code walkthrough.
 
 ## Phase 1: Back up to GitHub
 - Create an empty GitHub repo, add it as the remote, push.

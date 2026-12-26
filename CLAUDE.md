@@ -13,7 +13,7 @@ I'm on a MacBook (Apple M5).
 - Explain every new term the first time it appears (one or two sentences).
 - Build in small steps. After each step, tell me what changed and why in 3-4 lines.
 - After each phase: walk me through the 2-3 most important pieces of code, line by line, simply.
-  Then ask me 3 short questions to check I understood.
+  (No check questions: dropped for this final stage of the project.)
 - When there's a design choice, explain the options and why we picked one, and add it to DECISIONS.md.
 - Never hide errors with silent fallbacks. If something fails, tell me plainly.
 - Show me evidence that things work (test output, command results), not just "it works".
