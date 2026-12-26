@@ -3,3 +3,6 @@ target_repos/
 .venv/
 __pycache__/
 chroma_store/
+
+# Eval caches (question embeddings): regenerable, not results
+eval/cache/

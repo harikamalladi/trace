@@ -10,3 +10,6 @@ repo (delete chroma_store/), since the stored vectors came from the old one.
 
 ANSWER_MODEL = "gemini-flash-lite-latest"  # answers, the agent loop, formatting
 EMBED_MODEL = "gemini-embedding-001"  # chunks and questions
+# Grades answers in eval/eval.py. A stronger model than the one being graded,
+# so the system isn't marking its own homework with the same brain.
+JUDGE_MODEL = "gemini-flash-latest"
