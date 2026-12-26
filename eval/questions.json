@@ -1,0 +1,517 @@
+[
+  {
+    "id": "click-01",
+    "repo": "click",
+    "type": "lookup",
+    "question": "How does click.echo handle a message that is bytes instead of text?",
+    "gold": [
+      {
+        "file": "src/click/utils.py",
+        "start": 332,
+        "end": 338
+      }
+    ],
+    "reference_answer": "If the message is bytes or bytearray, echo looks up the underlying binary stream with _find_binary_writer, flushes the text stream, writes the bytes directly to the binary stream and flushes it."
+  },
+  {
+    "id": "click-02",
+    "repo": "click",
+    "type": "lookup",
+    "question": "When does click.echo strip ANSI color codes from what it prints?",
+    "gold": [
+      {
+        "file": "src/click/utils.py",
+        "start": 342,
+        "end": 343
+      }
+    ],
+    "reference_answer": "When should_strip_ansi(file, resolve_color_default(color)) is true, for example when output goes to a file rather than a terminal and color isn't forced on, echo removes the ANSI codes with strip_ansi before writing."
+  },
+  {
+    "id": "click-03",
+    "repo": "click",
+    "type": "lookup",
+    "question": "What answers does click.confirm accept, and what happens when the input is invalid?",
+    "gold": [
+      {
+        "file": "src/click/termui.py",
+        "start": 333,
+        "end": 341
+      }
+    ],
+    "reference_answer": "'y' or 'yes' gives True, 'n' or 'no' gives False, and an empty answer gives the default if one is set. Anything else prints 'Error: invalid input' and asks again."
+  },
+  {
+    "id": "click-04",
+    "repo": "click",
+    "type": "lookup",
+    "question": "In click.confirm, what happens when abort=True and the user answers no?",
+    "gold": [
+      {
+        "file": "src/click/termui.py",
+        "start": 343,
+        "end": 344
+      }
+    ],
+    "reference_answer": "confirm raises Abort, which stops the program, instead of returning False."
+  },
+  {
+    "id": "click-05",
+    "repo": "click",
+    "type": "lookup",
+    "question": "How does a click IntRange or FloatRange with clamp=True handle a value outside the range?",
+    "gold": [
+      {
+        "file": "src/click/types.py",
+        "start": 670,
+        "end": 675
+      }
+    ],
+    "reference_answer": "With clamp enabled, a value below the minimum is replaced using _clamp(min, 1, min_open) and a value above the maximum using _clamp(max, -1, max_open), instead of failing. Without clamp, the value fails with an 'is not in the range' error."
+  },
+  {
+    "id": "click-06",
+    "repo": "click",
+    "type": "lookup",
+    "question": "What does click's Context.exit do before the program exits?",
+    "gold": [
+      {
+        "file": "src/click/core.py",
+        "start": 831,
+        "end": 832
+      }
+    ],
+    "reference_answer": "It calls self.close(), which runs the callbacks registered with call_on_close and closes resources from with_resource, and then raises Exit with the given exit code."
+  },
+  {
+    "id": "click-07",
+    "repo": "click",
+    "type": "multi",
+    "question": "When does click raise MissingParameter for a parameter?",
+    "gold": [
+      {
+        "file": "src/click/core.py",
+        "start": 2655,
+        "end": 2656
+      },
+      {
+        "file": "src/click/core.py",
+        "start": 2623,
+        "end": 2629
+      }
+    ],
+    "reference_answer": "In Parameter.process_value, after type casting, if the parameter is required and value_is_missing returns true it raises MissingParameter. A value counts as missing if it is UNSET, or if it is an empty tuple for a parameter that takes several values (nargs != 1 or multiple)."
+  },
+  {
+    "id": "click-08",
+    "repo": "click",
+    "type": "multi",
+    "question": "How does the @click.option decorator attach an option to a command?",
+    "gold": [
+      {
+        "file": "src/click/decorators.py",
+        "start": 373,
+        "end": 375
+      },
+      {
+        "file": "src/click/decorators.py",
+        "start": 314,
+        "end": 321
+      }
+    ],
+    "reference_answer": "option() creates an Option (or the given cls) from the declarations and keyword arguments and calls _param_memo. If the function is already a Command, the option is appended to its params; otherwise it is stored in a __click_params__ list on the function, which is picked up when the command is created."
+  },
+  {
+    "id": "click-09",
+    "repo": "click",
+    "type": "callers",
+    "question": "Which functions call make_str, and what do they use it for?",
+    "gold": [
+      {
+        "file": "src/click/core.py",
+        "start": 2097,
+        "end": 2097
+      },
+      {
+        "file": "src/click/utils.py",
+        "start": 52,
+        "end": 59
+      }
+    ],
+    "reference_answer": "Only Group.resolve_command in core.py calls it, to turn the first remaining argument (args[0]) into a command name string. make_str decodes bytes using the filesystem encoding, falling back to UTF-8 with replacement characters, and calls str() on anything else."
+  },
+  {
+    "id": "click-10",
+    "repo": "click",
+    "type": "callers",
+    "question": "Where in click's decorators is get_current_context used, and why?",
+    "gold": [
+      {
+        "file": "src/click/decorators.py",
+        "start": 34,
+        "end": 34
+      },
+      {
+        "file": "src/click/decorators.py",
+        "start": 46,
+        "end": 46
+      },
+      {
+        "file": "src/click/decorators.py",
+        "start": 78,
+        "end": 78
+      },
+      {
+        "file": "src/click/decorators.py",
+        "start": 117,
+        "end": 117
+      }
+    ],
+    "reference_answer": "pass_context, pass_obj, make_pass_decorator and pass_meta_key all call get_current_context() inside the wrapper they return, to fetch the active Context (or its obj, an object of a given type, or a meta value) and pass it to the decorated function."
+  },
+  {
+    "id": "markupsafe-01",
+    "repo": "markupsafe",
+    "type": "lookup",
+    "question": "Which characters does markupsafe escape, and what does it replace them with?",
+    "gold": [
+      {
+        "file": "src/markupsafe/_native.py",
+        "start": 1,
+        "end": 7
+      }
+    ],
+    "reference_answer": "& becomes &amp;, > becomes &gt;, < becomes &lt;, ' becomes &#39; and \" becomes &#34;. This is _escape_inner in _native.py; a C version from _speedups is used instead when it's available."
+  },
+  {
+    "id": "markupsafe-02",
+    "repo": "markupsafe",
+    "type": "lookup",
+    "question": "What does escape() do with an object that has an __html__ method?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 42,
+        "end": 43
+      }
+    ],
+    "reference_answer": "It calls the object's __html__() and wraps the result in Markup without escaping it, trusting that it is already safe HTML."
+  },
+  {
+    "id": "markupsafe-03",
+    "repo": "markupsafe",
+    "type": "lookup",
+    "question": "What is the difference between escape and escape_silent?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 58,
+        "end": 61
+      }
+    ],
+    "reference_answer": "escape_silent treats None as an empty string and returns an empty Markup, while escape(None) returns Markup('None'). For any other value escape_silent just calls escape."
+  },
+  {
+    "id": "markupsafe-04",
+    "repo": "markupsafe",
+    "type": "lookup",
+    "question": "Why use soft_str instead of str() on a Markup value?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 78,
+        "end": 81
+      }
+    ],
+    "reference_answer": "soft_str only calls str() on values that aren't already strings, so a Markup object is returned unchanged and stays marked as safe. str() would turn it into a plain string, which would then be escaped a second time."
+  },
+  {
+    "id": "markupsafe-05",
+    "repo": "markupsafe",
+    "type": "lookup",
+    "question": "What happens when you add a plain string to a Markup object?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 136,
+        "end": 140
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 142,
+        "end": 146
+      }
+    ],
+    "reference_answer": "The plain string is escaped with self.escape before being joined, in either order (__add__ and __radd__), and the result is a Markup. Values that are neither strings nor have __html__ return NotImplemented."
+  },
+  {
+    "id": "markupsafe-06",
+    "repo": "markupsafe",
+    "type": "multi",
+    "question": "How does the % formatting operator on Markup keep its arguments safe?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 154,
+        "end": 165
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 379,
+        "end": 380
+      }
+    ],
+    "reference_answer": "__mod__ wraps every argument (each tuple item, a whole mapping, or a single value) in _MarkupEscapeHelper. When the string formatting converts the helper to text, its __str__ (and __repr__) escapes the wrapped object, so every inserted value is escaped."
+  },
+  {
+    "id": "markupsafe-07",
+    "repo": "markupsafe",
+    "type": "lookup",
+    "question": "How does Markup.striptags remove tags and comments?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 210,
+        "end": 238
+      }
+    ],
+    "reference_answer": "It scans for '<', skips over '<!-- ... -->' comments and '<...>' tags (stopping at an unclosed one), keeps the text between them, collapses all whitespace to single spaces and finally unescapes the result."
+  },
+  {
+    "id": "markupsafe-08",
+    "repo": "markupsafe",
+    "type": "multi",
+    "question": "How does Markup.format make sure the values it inserts are escaped?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 323,
+        "end": 325
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 349,
+        "end": 364
+      }
+    ],
+    "reference_answer": "format uses an EscapeFormatter. For each field, format_field uses the value's __html_format__ or __html__ if it has one (raising an error if a format spec is given with only __html__), otherwise normal formatting, and the result is passed through escape."
+  },
+  {
+    "id": "markupsafe-09",
+    "repo": "markupsafe",
+    "type": "lookup",
+    "question": "What does Markup.join do to the items it joins?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 170,
+        "end": 171
+      }
+    ],
+    "reference_answer": "It escapes every item with self.escape before joining them, and returns the result as Markup."
+  },
+  {
+    "id": "markupsafe-10",
+    "repo": "markupsafe",
+    "type": "callers",
+    "question": "Which methods in markupsafe call Markup's escape method (self.escape) on values?",
+    "gold": [
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 138,
+        "end": 138
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 144,
+        "end": 144
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 171,
+        "end": 171
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 268,
+        "end": 268
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 364,
+        "end": 364
+      },
+      {
+        "file": "src/markupsafe/__init__.py",
+        "start": 380,
+        "end": 380
+      }
+    ],
+    "reference_answer": "__add__, __radd__, join, replace, ljust, rjust and center call self.escape on their arguments; EscapeFormatter.format_field escapes each formatted field; _MarkupEscapeHelper's __str__ and __repr__ escape the wrapped object (used by __mod__)."
+  },
+  {
+    "id": "fastapi-01",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "How does FastAPI serialize an endpoint's return value when the route has a response_model?",
+    "gold": [
+      {
+        "file": "fastapi/routing.py",
+        "start": 351,
+        "end": 374
+      }
+    ],
+    "reference_answer": "serialize_response validates the returned content against the response field (in a threadpool if the endpoint isn't async), raises ResponseValidationError if there are errors, and then serializes the value with field.serialize or field.serialize_json, applying include, exclude, by_alias and the exclude_* options."
+  },
+  {
+    "id": "fastapi-02",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "What does FastAPI's serialize_response do when no response_model is set?",
+    "gold": [
+      {
+        "file": "fastapi/routing.py",
+        "start": 377,
+        "end": 377
+      }
+    ],
+    "reference_answer": "Without a response field it skips validation and just converts the content with jsonable_encoder."
+  },
+  {
+    "id": "fastapi-03",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "How does FastAPI run a normal def endpoint differently from an async def endpoint?",
+    "gold": [
+      {
+        "file": "fastapi/routing.py",
+        "start": 387,
+        "end": 393
+      }
+    ],
+    "reference_answer": "In run_endpoint_function, an async endpoint is awaited directly. A normal def endpoint is run with run_in_threadpool, in a worker thread, so it doesn't block the event loop."
+  },
+  {
+    "id": "fastapi-04",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "What response does FastAPI send when a request fails validation?",
+    "gold": [
+      {
+        "file": "fastapi/exception_handlers.py",
+        "start": 20,
+        "end": 26
+      }
+    ],
+    "reference_answer": "request_validation_exception_handler returns a JSONResponse with status code 422 and a body of {\"detail\": ...} holding the validation errors, converted with jsonable_encoder."
+  },
+  {
+    "id": "fastapi-05",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "When does FastAPI's http_exception_handler send a response without a body?",
+    "gold": [
+      {
+        "file": "fastapi/exception_handlers.py",
+        "start": 11,
+        "end": 17
+      }
+    ],
+    "reference_answer": "When is_body_allowed_for_status_code is false for the exception's status code (for example 204 or 304), it returns a plain Response with just the status code and headers. Otherwise it returns JSON {\"detail\": exc.detail}."
+  },
+  {
+    "id": "fastapi-06",
+    "repo": "fastapi",
+    "type": "multi",
+    "question": "How does APIKeyHeader read and check the API key, and what happens if it's missing?",
+    "gold": [
+      {
+        "file": "fastapi/security/api_key.py",
+        "start": 231,
+        "end": 232
+      },
+      {
+        "file": "fastapi/security/api_key.py",
+        "start": 47,
+        "end": 52
+      }
+    ],
+    "reference_answer": "APIKeyHeader.__call__ reads the request header named in the scheme and passes it to check_api_key. If the key is missing and auto_error is on, it raises a 401 'Not authenticated' HTTPException with a WWW-Authenticate: APIKey header; with auto_error off it returns None. Otherwise it returns the key."
+  },
+  {
+    "id": "fastapi-07",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "How does FastAPI's HTTPBasic security scheme parse the Authorization header?",
+    "gold": [
+      {
+        "file": "fastapi/security/http.py",
+        "start": 207,
+        "end": 221
+      }
+    ],
+    "reference_answer": "It requires the scheme to be 'basic', base64-decodes the rest as ASCII and splits it at the first ':' into username and password. A wrong or missing scheme raises 401 (or returns None if auto_error is off); a decoding error or a missing ':' always raises the not-authenticated error."
+  },
+  {
+    "id": "fastapi-08",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "Why does contextmanager_in_threadpool use its own CapacityLimiter for calling __exit__?",
+    "gold": [
+      {
+        "file": "fastapi/concurrency.py",
+        "start": 36,
+        "end": 42
+      }
+    ],
+    "reference_answer": "So that __exit__ never has to wait for a free worker thread: if the context manager has its own pool (like a database connection pool), waiting could cause race conditions or deadlocks. A new limiter is created per call, so __exit__ effectively runs without a shared capacity limit."
+  },
+  {
+    "id": "fastapi-09",
+    "repo": "fastapi",
+    "type": "lookup",
+    "question": "How does jsonable_encoder handle Pydantic models and dataclasses?",
+    "gold": [
+      {
+        "file": "fastapi/encoders.py",
+        "start": 243,
+        "end": 258
+      },
+      {
+        "file": "fastapi/encoders.py",
+        "start": 259,
+        "end": 272
+      }
+    ],
+    "reference_answer": "A Pydantic model is turned into a dict with model_dump(mode='json', ...) using the include/exclude/alias options, and a dataclass with dataclasses.asdict. In both cases the resulting dict is passed back into jsonable_encoder recursively."
+  },
+  {
+    "id": "fastapi-10",
+    "repo": "fastapi",
+    "type": "callers",
+    "question": "Where is jsonable_encoder used outside encoders.py, and for what?",
+    "gold": [
+      {
+        "file": "fastapi/exception_handlers.py",
+        "start": 25,
+        "end": 25
+      },
+      {
+        "file": "fastapi/routing.py",
+        "start": 377,
+        "end": 377
+      },
+      {
+        "file": "fastapi/openapi/utils.py",
+        "start": 663,
+        "end": 663
+      },
+      {
+        "file": "fastapi/openapi/docs.py",
+        "start": 172,
+        "end": 172
+      }
+    ],
+    "reference_answer": "Exception handlers use it to turn validation errors into JSON; serialize_response in routing.py uses it for return values when there is no response model (and routing.py also uses it for streamed/SSE data); openapi/utils.py uses it to encode security definitions, examples and the final OpenAPI schema; openapi/docs.py uses it for Swagger UI parameters and OAuth settings."
+  }
+]
