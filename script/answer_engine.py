@@ -82,7 +82,14 @@ def answer_question(
 ) -> EngineAnswer:
     fast = fast_path(client, repo_index, question)
 
-    if fast.sufficient and fast.citations:
+    # Escalate when the fast path says it lacked context, cited nothing, or
+    # the question needs every usage of something: 5 retrieved chunks can't
+    # prove a list of callers is complete, but the agent's find_references
+    # searches the whole repo. In the eval the fast path called itself
+    # "sufficient" on all 4 such questions and got none fully right.
+    if fast is None:
+        raise RuntimeError("fast path returned no parseable answer")
+    if fast.sufficient and fast.citations and not fast.needs_every_usage:
         return EngineAnswer(answer=fast.answer, citations=fast.citations, path="fast", case_notes=[])
 
     return escalated_path(client, question, repo_path, on_step=on_step)

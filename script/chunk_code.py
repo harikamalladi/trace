@@ -6,6 +6,9 @@ name, type, line range, and source text — to use as retrieval units later.
 
 import ast
 from dataclasses import dataclass
+from pathlib import Path
+
+from paths import TARGET_REPOS_DIR
 
 FILE_PATH = "target_repos/click/src/click/utils.py"
 
@@ -56,6 +59,20 @@ def class_header(source: str, node: ast.ClassDef) -> tuple[int, str]:
     while lines and not lines[-1].strip():  # drop blank lines before the first method
         lines.pop()
     return node.lineno + len(lines) - 1, "\n".join(lines)
+
+
+def embedding_text(chunk: Chunk) -> str:
+    """The text that gets embedded (and hashed into the chunk's id): the
+    source with a short header naming the file and the full name. A
+    method's own code never says which class or file it belongs to
+    (HTTPBasic.__call__ doesn't contain the word "HTTPBasic"), so without
+    the header a question naming the class can't find the method.
+    The path is relative to target_repos/, so ids don't depend on where
+    the project sits on disk (the deployed server has a different path)."""
+    path = Path(chunk.file)
+    if path.is_absolute() and path.is_relative_to(TARGET_REPOS_DIR):
+        path = path.relative_to(TARGET_REPOS_DIR)
+    return f"# {path}\n# {chunk.type} {chunk.name}\n{chunk.source}"
 
 
 def extract_chunks(source: str, file_path: str = "") -> list[Chunk]:

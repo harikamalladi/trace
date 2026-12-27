@@ -7,7 +7,7 @@ model (once wired up) can't read anything outside the target repo.
 import re
 from pathlib import Path
 
-from paths import TARGET_REPOS_DIR
+from paths import PROJECT_ROOT, TARGET_REPOS_DIR
 
 ROOT_DIR = TARGET_REPOS_DIR.resolve()
 
@@ -28,8 +28,23 @@ def set_sandbox_root(path: str) -> None:
     ROOT_DIR = Path(path).resolve()
 
 
+def _resolve(path: str, root: Path) -> Path:
+    """A relative path may be relative to the repo root ("src/click/utils.py")
+    or to the project ("target_repos/click/src/click/utils.py"). Resolve it
+    against those two, never against the process's working directory, which
+    depends on where the server happened to be started."""
+    p = Path(path)
+    if p.is_absolute():
+        return p.resolve()
+    for base in (root, PROJECT_ROOT):
+        candidate = (base / p).resolve()
+        if candidate.is_file():
+            return candidate
+    return (root / p).resolve()
+
+
 def _read_file_impl(path: str, root: Path) -> str:
-    resolved = Path(path).resolve()
+    resolved = _resolve(path, root)
 
     if not resolved.is_relative_to(root):
         raise ValueError(f"Access denied: '{path}' is outside {root}")
@@ -37,7 +52,10 @@ def _read_file_impl(path: str, root: Path) -> str:
     if not resolved.is_file():
         raise FileNotFoundError(f"No such file: {path}")
 
-    return resolved.read_text()
+    # Every line carries its number, so the model copies line numbers
+    # for citations instead of counting lines (which it gets wrong).
+    lines = resolved.read_text().splitlines()
+    return "\n".join(f"{i:>5}| {line}" for i, line in enumerate(lines, start=1))
 
 
 def _find_references_impl(symbol_name: str, root: Path) -> list[dict]:

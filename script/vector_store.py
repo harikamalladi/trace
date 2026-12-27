@@ -9,7 +9,7 @@ import hashlib
 
 import chromadb
 
-from chunk_code import Chunk
+from chunk_code import Chunk, embedding_text
 from embed_chunks import embed_chunks
 from paths import CHROMA_DIR
 
@@ -39,10 +39,11 @@ def delete_collection(repo_name: str) -> None:
 
 
 def chunk_id(chunk: Chunk) -> str:
-    """Content hash of the chunk's source — stable as long as the code
-    doesn't change, so re-running on unchanged code always maps to the
-    same id and never needs re-embedding."""
-    return hashlib.sha256(chunk.source.encode()).hexdigest()
+    """Hash of exactly the text that gets embedded (file + name header +
+    source). Stable while the code doesn't change, so unchanged chunks are
+    never re-embedded; and if the embedded text changes in any way, the id
+    changes too, so a stale vector can never be reused by mistake."""
+    return hashlib.sha256(embedding_text(chunk).encode()).hexdigest()
 
 
 def prune_stale(collection, chunks: list[Chunk]) -> int:
@@ -61,19 +62,11 @@ def index_chunks(collection, chunks: list[Chunk], genai_client, file_path: str) 
     """Embed and store only chunks not already in the collection.
     Returns (embedded_count, cached_count).
 
-    Chunk identity is content-only (chunk_id hashes just the source
-    text), which is usually what we want — but real codebases do
-    contain genuinely different functions with byte-for-byte identical
-    source (e.g. a one-line __repr__/__getattr__ delegation stub
-    repeated across several classes; confirmed in click's own codebase
-    while testing this). Those collapse to the same id and share one
-    embedding — correct for retrieval (identical text embeds
-    identically), but it means a citation to that shared entry can only
-    name ONE of the real locations, not all of them. We dedupe by id
-    here (keeping the first occurrence) so indexing doesn't crash on
-    literal duplicate ids; this known ambiguity is left as-is rather
-    than solved, same spirit as the citation-precision limitation
-    documented back in Phase 4."""
+    The id hashes file + name + source, so identical one-line stubs in
+    different classes (common in click) now get separate ids. Two chunks
+    can still share an id if a file defines the same name twice with the
+    same code; we dedupe by id here (keeping the first) so indexing
+    doesn't crash on duplicate ids."""
     if not chunks:
         return 0, 0
 

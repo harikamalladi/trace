@@ -68,9 +68,10 @@ class CallStats:
 
 
 class _CountingModels:
-    def __init__(self, models, stats: CallStats):
+    def __init__(self, models, stats: CallStats, vec_cache: dict | None = None):
         self._models = models
         self._stats = stats
+        self._vec_cache = vec_cache or {}
         self._last_call: dict[str, float] = {}
 
     def _pace(self, model: str) -> None:
@@ -90,7 +91,15 @@ class _CountingModels:
         return response
 
     def embed_content(self, **kwargs):
-        response = self._models.embed_content(**kwargs)
+        # Question embeddings are deterministic, and the retrieval configs
+        # already saved them, so reuse them instead of spending the free
+        # tier's 1,000 embed requests a day. Still counted as a call, since
+        # the real engine makes it (latency is ~0.3s lower than live).
+        cached = self._vec_cache.get(f"{kwargs.get('model')}::{kwargs.get('contents')}")
+        if cached is not None:
+            response = types.EmbedContentResponse(embeddings=[types.ContentEmbedding(values=cached)])
+        else:
+            response = self._models.embed_content(**kwargs)
         self._stats.embed_calls += 1
         return response
 
@@ -99,8 +108,8 @@ class CountingClient:
     """Looks like a genai.Client to the engine code (it only uses
     client.models.generate_content / embed_content) but counts every call."""
 
-    def __init__(self, client: genai.Client, stats: CallStats):
-        self.models = _CountingModels(client.models, stats)
+    def __init__(self, client: genai.Client, stats: CallStats, vec_cache: dict | None = None):
+        self.models = _CountingModels(client.models, stats, vec_cache)
 
 
 # ---------------------------------------------------------------------------
@@ -227,9 +236,9 @@ def run_retrieval(config: str, q: dict, idx, client, vec_cache: dict) -> dict:
     }
 
 
-def run_answer(config: str, q: dict, idx, raw_client) -> dict:
+def run_answer(config: str, q: dict, idx, raw_client, vec_cache: dict) -> dict:
     stats = CallStats()
-    client = CountingClient(raw_client, stats)
+    client = CountingClient(raw_client, stats, vec_cache)
     start = time.perf_counter()
 
     sufficient = None
@@ -332,7 +341,12 @@ def run(config: str, limit: int | None) -> None:
 
     for q in todo:
         if q["repo"] not in indexes:
-            idx = build_repo_index(TARGET_REPOS_DIR / q["repo"], q["repo"], raw_client)
+            try:
+                idx = build_repo_index(TARGET_REPOS_DIR / q["repo"], q["repo"], raw_client)
+            except (errors.ClientError, errors.ServerError) as e:
+                print(f"\nSTOPPED indexing {q['repo']}: Gemini API error {e.code}: {e}\n"
+                      f"Embeddings done so far are saved. Re-run the same command to resume.")
+                sys.exit(1)
             print(f"  index {q['repo']}: {len(idx.chunks)} chunks "
                   f"({idx.progress.chunks_embedded} newly embedded), collection holds {idx.collection.count()}")
             indexes[q["repo"]] = idx
@@ -342,7 +356,7 @@ def run(config: str, limit: int | None) -> None:
             if config in RETRIEVAL_CONFIGS:
                 record = run_retrieval(config, q, idx, raw_client, vec_cache)
             else:
-                record = run_answer(config, q, idx, raw_client)
+                record = run_answer(config, q, idx, raw_client, vec_cache)
         except (errors.ClientError, errors.ServerError) as e:
             # Quota or server trouble that outlasted the retries: stop, keep
             # what's done, and let a re-run resume. Not counted as a wrong answer.

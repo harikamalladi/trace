@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from google import genai
 
 from config import EMBED_MODEL
-from chunk_code import Chunk, extract_chunks
+from chunk_code import Chunk, embedding_text, extract_chunks
 from retry_utils import call_with_retry
 
 FILE_PATH = "target_repos/click/src/click/utils.py"
@@ -35,7 +35,9 @@ MAX_EMBED_CHARS = 8_000
 
 # Pacing: the free tier allows 30,000 embedding tokens per minute. Code is
 # roughly 3-4 chars per token, so 75,000 chars a minute stays safely under.
-CHARS_PER_MINUTE = 75_000
+# 75,000 still drew repeated 429s on the full re-embed of FastAPI: dense
+# code and the file/name headers run closer to 2.5 chars per token.
+CHARS_PER_MINUTE = 50_000
 _recent_sends: deque[tuple[float, int]] = deque()  # (time sent, chars sent)
 
 
@@ -56,7 +58,7 @@ def _wait_for_budget(chars: int) -> None:
 
 
 def _embed_text(chunk: Chunk) -> str:
-    return chunk.source[:MAX_EMBED_CHARS]
+    return embedding_text(chunk)[:MAX_EMBED_CHARS]
 
 
 def _batches(chunks: list[Chunk], max_items: int, max_chars: int):

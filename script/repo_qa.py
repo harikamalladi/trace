@@ -27,6 +27,12 @@ class FastPathAnswer(BaseModel):
         description="One citation per distinct claim, each with the exact "
         "chunk name and the smallest supporting line range."
     )
+    needs_every_usage: bool = Field(
+        description="True if the question asks for every place something is "
+        "used, called or referenced (e.g. 'which functions call X', 'where is "
+        "X used'). The chunks above are only the few closest matches to the "
+        "question, so they can never show that such a list is complete."
+    )
     sufficient: bool = Field(
         description="True only if the code chunks above actually gave you "
         "enough to answer confidently. False if you had to guess, if the "
@@ -37,12 +43,21 @@ class FastPathAnswer(BaseModel):
     )
 
 
+def numbered(chunk: Chunk) -> str:
+    """The chunk's source with its real file line number on every line.
+    Without them the model counted lines from the chunk's start and its
+    citations were often a few lines off (the eval caught 135 for 138)."""
+    return "\n".join(
+        f"{chunk.lineno + i:>5}| {line}" for i, line in enumerate(chunk.source.splitlines())
+    )
+
+
 def build_context_block_multi(scored: list[tuple[float, Chunk]], top_k: int) -> str:
     blocks = []
     for score, chunk in scored[:top_k]:
         blocks.append(
             f"### {chunk.name} ({chunk.type}) — {chunk.file}, lines {chunk.lineno}-{chunk.end_lineno}\n"
-            f"```python\n{chunk.source}\n```"
+            f"```python\n{numbered(chunk)}\n```"
         )
     return "\n\n".join(blocks)
 
@@ -55,7 +70,10 @@ For every distinct claim you make, cite it separately:
 - file must be the exact file path shown in that same "###" heading, copied verbatim — this matters especially here since chunks come from different files.
 - The line range must be the smallest span of lines that actually supports that one claim, not the entire function.
 - The range must include the line where the described action actually executes, not just the condition or comment leading up to it.
+- Every code line starts with its real line number ("  342| ..."). Copy line numbers from there; never count lines yourself.
 - If two claims are supported by different lines (even across different files), give two separate citations.
+
+Report whether the question asks for every usage or caller of something (see `needs_every_usage`).
 
 Also report whether these chunks actually gave you enough to answer confidently — see the `sufficient` field. If they don't, still give your best partial answer, but set sufficient to false rather than guessing with confidence.
 
