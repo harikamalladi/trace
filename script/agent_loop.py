@@ -12,9 +12,11 @@ run_agent() is now a thin wrapper around it for existing CLI use.
 """
 
 import os
+from pathlib import Path
 from typing import Callable, Optional
 
 from dotenv import load_dotenv
+
 from google import genai
 from google.genai import types
 from pydantic import BaseModel
@@ -74,7 +76,7 @@ def run_agent_capture(
                 func_response = {"result": result}
                 result_str = str(result)
                 evidence.append(f"{fc.name}({args}) -> {result_str}")
-                summary = result_str[:200]
+                summary = summarize_result(fc.name, result)
             except Exception as e:
                 func_response = {"error": str(e)}
                 result_str = f"ERROR: {e}"
@@ -91,6 +93,21 @@ def run_agent_capture(
         contents.append(types.Content(role="user", parts=response_parts))
 
     return "(gave up after max steps without a final answer)", evidence, steps
+
+
+def summarize_result(tool_name: str, result) -> str:
+    """One readable line per step for the case notes shown to people.
+    The full result still goes to the model (and into `evidence`)."""
+    if tool_name == "find_references" and isinstance(result, list):
+        if not result:
+            return "No matches"
+        places = [f"{Path(m['file']).name} line {m['line']}" for m in result[:4]]
+        more = f", and {len(result) - 4} more" if len(result) > 4 else ""
+        noun = "match" if len(result) == 1 else "matches"
+        return f"{len(result)} {noun}: " + ", ".join(places) + more
+    if tool_name == "read_file" and isinstance(result, str):
+        return f"Read {result.count(chr(10)) + 1:,} lines"
+    return str(result)[:200]
 
 
 def run_agent(client: genai.Client, question: str) -> str:

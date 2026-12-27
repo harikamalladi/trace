@@ -43,7 +43,10 @@ def _resolve(path: str, root: Path) -> Path:
     return (root / p).resolve()
 
 
-def _read_file_impl(path: str, root: Path) -> str:
+def read_source(path: str, root: Path) -> str:
+    """The file's plain text, refusing anything outside the repo root.
+    The web UI uses this directly; the model's read_file adds line numbers on top."""
+    root = Path(root).resolve()
     resolved = _resolve(path, root)
 
     if not resolved.is_relative_to(root):
@@ -52,9 +55,13 @@ def _read_file_impl(path: str, root: Path) -> str:
     if not resolved.is_file():
         raise FileNotFoundError(f"No such file: {path}")
 
+    return resolved.read_text()
+
+
+def _read_file_impl(path: str, root: Path) -> str:
     # Every line carries its number, so the model copies line numbers
     # for citations instead of counting lines (which it gets wrong).
-    lines = resolved.read_text().splitlines()
+    lines = read_source(path, root).splitlines()
     return "\n".join(f"{i:>5}| {line}" for i, line in enumerate(lines, start=1))
 
 

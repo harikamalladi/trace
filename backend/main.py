@@ -27,7 +27,7 @@ from backend.schemas import (
 )
 from script.answer_engine import EngineAnswer, answer_question
 from script.repo_registry import get_repo_index
-from script.tools import make_tools
+from script.tools import read_source
 
 app = FastAPI(title="Trace API")
 
@@ -92,9 +92,10 @@ def get_file(repo_name: str, path: str = Query(...)) -> FileContentResponse:
     if repo_index is None:
         raise HTTPException(status_code=404, detail=f"Repo '{repo_name}' is not indexed yet")
 
-    read_file, _find_references = make_tools(str(repo_index.repo_path))
+    # Plain text for the code panel: the UI draws its own line numbers.
+    # (The model's read_file tool prefixes numbers, so it can't be used here.)
     try:
-        content = read_file(path)
+        content = read_source(path, repo_index.repo_path)
     except (ValueError, FileNotFoundError) as e:
         raise HTTPException(status_code=404, detail=str(e))
 
