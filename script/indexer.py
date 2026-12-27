@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from chunk_code import Chunk, extract_chunks
-from vector_store import index_chunks
+from vector_store import index_chunks, prune_stale
 
 MAX_INDEX_FILES = 40
 MAX_INDEX_BYTES = 2_000_000  # ~2MB total source, keeps one "add repo" well
@@ -129,6 +129,10 @@ def index_repo(
 
         if progress_cb:
             progress_cb(progress)
+
+    pruned = prune_stale(collection, all_chunks)
+    if pruned:
+        print(f"  removed {pruned} stale embeddings from {repo_name}'s collection")
 
     progress.status = "done"
     progress.current_file = None

@@ -24,15 +24,8 @@
         {
           "file": "src/click/exceptions.py",
           "start": 35,
-          "end": 65,
+          "end": 42,
           "name": "ClickException",
-          "type": "class"
-        },
-        {
-          "file": "src/click/types.py",
-          "start": 293,
-          "end": 315,
-          "name": "StringParamType",
           "type": "class"
         },
         {
@@ -41,6 +34,13 @@
           "end": 312,
           "name": "StringParamType.convert",
           "type": "method"
+        },
+        {
+          "file": "src/click/testing.py",
+          "start": 317,
+          "end": 358,
+          "name": "CliRunner",
+          "type": "class"
         }
       ],
       "latency_s": 0.0
@@ -54,7 +54,7 @@
         {
           "file": "src/click/exceptions.py",
           "start": 35,
-          "end": 65,
+          "end": 42,
           "name": "ClickException",
           "type": "class"
         },
@@ -64,13 +64,6 @@
           "end": 777,
           "name": "unstyle",
           "type": "function"
-        },
-        {
-          "file": "src/click/testing.py",
-          "start": 317,
-          "end": 798,
-          "name": "CliRunner",
-          "type": "class"
         },
         {
           "file": "src/click/termui.py",
@@ -85,6 +78,13 @@
           "end": 346,
           "name": "echo",
           "type": "function"
+        },
+        {
+          "file": "src/click/testing.py",
+          "start": 317,
+          "end": 358,
+          "name": "CliRunner",
+          "type": "class"
         }
       ],
       "latency_s": 0.0
@@ -110,25 +110,25 @@
           "type": "function"
         },
         {
-          "file": "src/click/termui.py",
-          "start": 154,
-          "end": 165,
-          "name": "prompt",
-          "type": "function"
-        },
-        {
-          "file": "src/click/termui.py",
-          "start": 139,
-          "end": 150,
-          "name": "prompt",
-          "type": "function"
-        },
-        {
           "file": "src/click/decorators.py",
           "start": 380,
           "end": 401,
           "name": "confirmation_option",
           "type": "function"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "start": 362,
+          "end": 363,
+          "name": "Abort",
+          "type": "class"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 3506,
+          "end": 3554,
+          "name": "Option.prompt_for_value",
+          "type": "method"
         }
       ],
       "latency_s": 0.0
@@ -175,7 +175,7 @@
           "type": "function"
         }
       ],
-      "latency_s": 0.55
+      "latency_s": 0.0
     },
     "click-05": {
       "file_hit": true,
@@ -186,21 +186,21 @@
         {
           "file": "src/click/types.py",
           "start": 733,
-          "end": 754,
+          "end": 748,
           "name": "IntRange",
           "type": "class"
         },
         {
           "file": "src/click/types.py",
           "start": 765,
-          "end": 805,
+          "end": 781,
           "name": "FloatRange",
           "type": "class"
         },
         {
           "file": "src/click/types.py",
           "start": 621,
-          "end": 722,
+          "end": 629,
           "name": "_NumberRangeBase",
           "type": "class"
         },
@@ -219,7 +219,7 @@
           "type": "method"
         }
       ],
-      "latency_s": 0.48
+      "latency_s": 0.0
     },
     "click-06": {
       "file_hit": true,
@@ -263,7 +263,7 @@
           "type": "method"
         }
       ],
-      "latency_s": 0.53
+      "latency_s": 0.0
     },
     "click-07": {
       "file_hit": true,
@@ -274,7 +274,7 @@
         {
           "file": "src/click/exceptions.py",
           "start": 159,
-          "end": 229,
+          "end": 171,
           "name": "MissingParameter",
           "type": "class"
         },
@@ -287,8 +287,15 @@
         },
         {
           "file": "src/click/core.py",
+          "start": 2215,
+          "end": 2325,
+          "name": "Parameter",
+          "type": "class"
+        },
+        {
+          "file": "src/click/core.py",
           "start": 2886,
-          "end": 3699,
+          "end": 2977,
           "name": "Option",
           "type": "class"
         },
@@ -298,21 +305,14 @@
           "end": 441,
           "name": "Choice.get_missing_message",
           "type": "method"
-        },
-        {
-          "file": "src/click/core.py",
-          "start": 174,
-          "end": 210,
-          "name": "ParameterSource",
-          "type": "class"
         }
       ],
-      "latency_s": 0.43
+      "latency_s": 0.0
     },
     "click-08": {
       "file_hit": true,
       "line_hit": true,
-      "gold_coverage": 0.5,
+      "gold_coverage": 1.0,
       "line_hit_without_class_chunks": true,
       "top_chunks": [
         {
@@ -324,34 +324,34 @@
         },
         {
           "file": "src/click/decorators.py",
-          "start": 163,
-          "end": 165,
+          "start": 168,
+          "end": 255,
           "name": "command",
           "type": "function"
         },
         {
-          "file": "src/click/decorators.py",
-          "start": 144,
-          "end": 148,
-          "name": "command",
-          "type": "function"
+          "file": "src/click/core.py",
+          "start": 1827,
+          "end": 1866,
+          "name": "Group.command",
+          "type": "method"
         },
         {
-          "file": "src/click/parser.py",
-          "start": 224,
-          "end": 500,
-          "name": "_OptionParser",
+          "file": "src/click/core.py",
+          "start": 2886,
+          "end": 2977,
+          "name": "Option",
           "type": "class"
         },
         {
           "file": "src/click/decorators.py",
-          "start": 153,
-          "end": 158,
-          "name": "command",
+          "start": 314,
+          "end": 321,
+          "name": "_param_memo",
           "type": "function"
         }
       ],
-      "latency_s": 0.49
+      "latency_s": 0.0
     },
     "click-09": {
       "file_hit": true,
@@ -365,13 +365,6 @@
           "end": 59,
           "name": "make_str",
           "type": "function"
-        },
-        {
-          "file": "src/click/types.py",
-          "start": 293,
-          "end": 315,
-          "name": "StringParamType",
-          "type": "class"
         },
         {
           "file": "src/click/_compat.py",
@@ -389,38 +382,31 @@
         },
         {
           "file": "src/click/types.py",
+          "start": 293,
+          "end": 294,
+          "name": "StringParamType",
+          "type": "class"
+        },
+        {
+          "file": "src/click/types.py",
           "start": 296,
           "end": 312,
           "name": "StringParamType.convert",
           "type": "method"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "click-10": {
       "file_hit": true,
       "line_hit": true,
-      "gold_coverage": 0.25,
+      "gold_coverage": 0.5,
       "line_hit_without_class_chunks": true,
       "top_chunks": [
         {
           "file": "src/click/globals.py",
           "start": 20,
           "end": 41,
-          "name": "get_current_context",
-          "type": "function"
-        },
-        {
-          "file": "src/click/globals.py",
-          "start": 17,
-          "end": 17,
-          "name": "get_current_context",
-          "type": "function"
-        },
-        {
-          "file": "src/click/globals.py",
-          "start": 13,
-          "end": 13,
           "name": "get_current_context",
           "type": "function"
         },
@@ -437,9 +423,23 @@
           "end": 36,
           "name": "pass_context",
           "type": "function"
+        },
+        {
+          "file": "src/click/decorators.py",
+          "start": 100,
+          "end": 130,
+          "name": "pass_meta_key",
+          "type": "function"
+        },
+        {
+          "file": "src/click/shell_completion.py",
+          "start": 307,
+          "end": 317,
+          "name": "ShellComplete.__init__",
+          "type": "method"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "markupsafe-01": {
       "file_hit": true,
@@ -464,15 +464,8 @@
         {
           "file": "src/markupsafe/__init__.py",
           "start": 84,
-          "end": 339,
+          "end": 120,
           "name": "Markup",
-          "type": "class"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
           "type": "class"
         },
         {
@@ -481,9 +474,16 @@
           "end": 197,
           "name": "Markup.unescape",
           "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 367,
+          "end": 370,
+          "name": "_MarkupEscapeHelper",
+          "type": "class"
         }
       ],
-      "latency_s": 0.48
+      "latency_s": 0.0
     },
     "markupsafe-02": {
       "file_hit": true,
@@ -500,13 +500,6 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 342,
-          "end": 364,
-          "name": "EscapeFormatter",
-          "type": "class"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
           "start": 349,
           "end": 364,
           "name": "EscapeFormatter.format_field",
@@ -514,20 +507,27 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
+          "start": 367,
+          "end": 370,
+          "name": "_MarkupEscapeHelper",
           "type": "class"
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 16,
-          "end": 17,
-          "name": "_HasHTML",
+          "start": 84,
+          "end": 120,
+          "name": "Markup",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 342,
+          "end": 343,
+          "name": "EscapeFormatter",
           "type": "class"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "markupsafe-03": {
       "file_hit": true,
@@ -544,6 +544,13 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
+          "start": 20,
+          "end": 20,
+          "name": "_TPEscape",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
           "start": 345,
           "end": 347,
           "name": "EscapeFormatter.__init__",
@@ -551,27 +558,20 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 372,
-          "end": 374,
-          "name": "_MarkupEscapeHelper.__init__",
-          "type": "method"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
+          "start": 342,
+          "end": 343,
+          "name": "EscapeFormatter",
           "type": "class"
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 267,
-          "end": 268,
-          "name": "Markup.replace",
+          "start": 372,
+          "end": 374,
+          "name": "_MarkupEscapeHelper.__init__",
           "type": "method"
         }
       ],
-      "latency_s": 0.52
+      "latency_s": 0.0
     },
     "markupsafe-04": {
       "file_hit": true,
@@ -589,7 +589,7 @@
         {
           "file": "src/markupsafe/__init__.py",
           "start": 84,
-          "end": 339,
+          "end": 120,
           "name": "Markup",
           "type": "class"
         },
@@ -609,24 +609,24 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
-          "type": "class"
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
         }
       ],
-      "latency_s": 0.57
+      "latency_s": 0.0
     },
     "markupsafe-05": {
       "file_hit": true,
-      "line_hit": true,
-      "gold_coverage": 1.0,
+      "line_hit": false,
+      "gold_coverage": 0.0,
       "line_hit_without_class_chunks": false,
       "top_chunks": [
         {
           "file": "src/markupsafe/__init__.py",
           "start": 84,
-          "end": 339,
+          "end": 120,
           "name": "Markup",
           "type": "class"
         },
@@ -659,7 +659,7 @@
           "type": "method"
         }
       ],
-      "latency_s": 0.55
+      "latency_s": 0.0
     },
     "markupsafe-06": {
       "file_hit": true,
@@ -676,6 +676,13 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
+          "start": 84,
+          "end": 120,
+          "name": "Markup",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
           "start": 335,
           "end": 339,
           "name": "Markup.__html_format__",
@@ -683,16 +690,9 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
-          "type": "class"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 84,
-          "end": 339,
-          "name": "Markup",
+          "start": 367,
+          "end": 370,
+          "name": "_MarkupEscapeHelper",
           "type": "class"
         },
         {
@@ -703,7 +703,7 @@
           "type": "method"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "markupsafe-07": {
       "file_hit": true,
@@ -720,13 +720,6 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 84,
-          "end": 339,
-          "name": "Markup",
-          "type": "class"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
           "start": 21,
           "end": 21,
           "name": "_TPEscape.__call__",
@@ -734,9 +727,9 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
+          "start": 84,
+          "end": 120,
+          "name": "Markup",
           "type": "class"
         },
         {
@@ -745,14 +738,21 @@
           "end": 45,
           "name": "escape",
           "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 188,
+          "end": 197,
+          "name": "Markup.unescape",
+          "type": "method"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "markupsafe-08": {
       "file_hit": true,
-      "line_hit": true,
-      "gold_coverage": 1.0,
+      "line_hit": false,
+      "gold_coverage": 0.0,
       "line_hit_without_class_chunks": false,
       "top_chunks": [
         {
@@ -764,9 +764,9 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
+          "start": 84,
+          "end": 120,
+          "name": "Markup",
           "type": "class"
         },
         {
@@ -778,20 +778,20 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 84,
-          "end": 339,
-          "name": "Markup",
+          "start": 367,
+          "end": 370,
+          "name": "_MarkupEscapeHelper",
           "type": "class"
         },
         {
           "file": "src/markupsafe/__init__.py",
           "start": 342,
-          "end": 364,
+          "end": 343,
           "name": "EscapeFormatter",
           "type": "class"
         }
       ],
-      "latency_s": 0.5
+      "latency_s": 0.0
     },
     "markupsafe-09": {
       "file_hit": true,
@@ -816,15 +816,8 @@
         {
           "file": "src/markupsafe/__init__.py",
           "start": 84,
-          "end": 339,
+          "end": 120,
           "name": "Markup",
-          "type": "class"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
           "type": "class"
         },
         {
@@ -833,28 +826,28 @@
           "end": 165,
           "name": "Markup.__mod__",
           "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 335,
+          "end": 339,
+          "name": "Markup.__html_format__",
+          "type": "method"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "markupsafe-10": {
       "file_hit": true,
-      "line_hit": true,
-      "gold_coverage": 0.833,
+      "line_hit": false,
+      "gold_coverage": 0.0,
       "line_hit_without_class_chunks": false,
       "top_chunks": [
         {
           "file": "src/markupsafe/__init__.py",
           "start": 84,
-          "end": 339,
+          "end": 120,
           "name": "Markup",
-          "type": "class"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 20,
-          "end": 21,
-          "name": "_TPEscape",
           "type": "class"
         },
         {
@@ -863,13 +856,6 @@
           "end": 165,
           "name": "Markup.__mod__",
           "type": "method"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 367,
-          "end": 389,
-          "name": "_MarkupEscapeHelper",
-          "type": "class"
         },
         {
           "file": "src/markupsafe/__init__.py",
@@ -877,9 +863,23 @@
           "end": 45,
           "name": "escape",
           "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 367,
+          "end": 370,
+          "name": "_MarkupEscapeHelper",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 342,
+          "end": 343,
+          "name": "EscapeFormatter",
+          "type": "class"
         }
       ],
-      "latency_s": 0.53
+      "latency_s": 0.0
     },
     "fastapi-01": {
       "file_hit": true,
@@ -903,13 +903,6 @@
         },
         {
           "file": "fastapi/routing.py",
-          "start": 1230,
-          "end": 1389,
-          "name": "APIRoute",
-          "type": "class"
-        },
-        {
-          "file": "fastapi/routing.py",
           "start": 1059,
           "end": 1227,
           "name": "_populate_api_route_state",
@@ -921,9 +914,16 @@
           "end": 366,
           "name": "jsonable_encoder",
           "type": "function"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 1012,
+          "end": 1053,
+          "name": "_APIRouteLike",
+          "type": "class"
         }
       ],
-      "latency_s": 0.59
+      "latency_s": 0.0
     },
     "fastapi-02": {
       "file_hit": true,
@@ -948,7 +948,7 @@
         {
           "file": "fastapi/responses.py",
           "start": 78,
-          "end": 98,
+          "end": 92,
           "name": "ORJSONResponse",
           "type": "class"
         },
@@ -967,7 +967,7 @@
           "type": "class"
         }
       ],
-      "latency_s": 0.52
+      "latency_s": 0.0
     },
     "fastapi-03": {
       "file_hit": true,
@@ -1005,13 +1005,13 @@
         },
         {
           "file": "fastapi/routing.py",
-          "start": 1230,
-          "end": 1389,
-          "name": "APIRoute",
+          "start": 275,
+          "end": 284,
+          "name": "_DefaultLifespan",
           "type": "class"
         }
       ],
-      "latency_s": 0.52
+      "latency_s": 0.0
     },
     "fastapi-04": {
       "file_hit": true,
@@ -1034,6 +1034,13 @@
           "type": "function"
         },
         {
+          "file": "fastapi/exceptions.py",
+          "start": 212,
+          "end": 212,
+          "name": "RequestValidationError",
+          "type": "class"
+        },
+        {
           "file": "fastapi/exception_handlers.py",
           "start": 29,
           "end": 34,
@@ -1046,16 +1053,9 @@
           "end": 164,
           "name": "FastAPIError",
           "type": "class"
-        },
-        {
-          "file": "fastapi/exceptions.py",
-          "start": 246,
-          "end": 249,
-          "name": "PydanticV1NotSupportedError",
-          "type": "class"
         }
       ],
-      "latency_s": 0.45
+      "latency_s": 0.0
     },
     "fastapi-05": {
       "file_hit": true,
@@ -1073,8 +1073,15 @@
         {
           "file": "fastapi/exceptions.py",
           "start": 17,
-          "end": 83,
+          "end": 43,
           "name": "HTTPException",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "start": 61,
+          "end": 61,
+          "name": "_BodyLimitExceptionMiddleware",
           "type": "class"
         },
         {
@@ -1090,16 +1097,9 @@
           "end": 26,
           "name": "request_validation_exception_handler",
           "type": "function"
-        },
-        {
-          "file": "fastapi/exceptions.py",
-          "start": 235,
-          "end": 243,
-          "name": "ResponseValidationError.__init__",
-          "type": "method"
         }
       ],
-      "latency_s": 0.6
+      "latency_s": 0.0
     },
     "fastapi-06": {
       "file_hit": true,
@@ -1130,20 +1130,20 @@
         },
         {
           "file": "fastapi/security/api_key.py",
-          "start": 147,
-          "end": 232,
-          "name": "APIKeyHeader",
-          "type": "class"
-        },
-        {
-          "file": "fastapi/security/api_key.py",
           "start": 318,
           "end": 320,
           "name": "APIKeyCookie.__call__",
           "type": "method"
+        },
+        {
+          "file": "fastapi/security/api_key.py",
+          "start": 147,
+          "end": 177,
+          "name": "APIKeyHeader",
+          "type": "class"
         }
       ],
-      "latency_s": 0.55
+      "latency_s": 0.0
     },
     "fastapi-07": {
       "file_hit": true,
@@ -1154,7 +1154,7 @@
         {
           "file": "fastapi/security/http.py",
           "start": 107,
-          "end": 221,
+          "end": 140,
           "name": "HTTPBasic",
           "type": "class"
         },
@@ -1174,9 +1174,9 @@
         },
         {
           "file": "fastapi/security/http.py",
-          "start": 69,
-          "end": 104,
-          "name": "HTTPBase",
+          "start": 224,
+          "end": 254,
+          "name": "HTTPBearer",
           "type": "class"
         },
         {
@@ -1187,7 +1187,7 @@
           "type": "class"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "fastapi-08": {
       "file_hit": true,
@@ -1217,21 +1217,21 @@
           "type": "method"
         },
         {
+          "file": "fastapi/middleware/asyncexitstack.py",
+          "start": 8,
+          "end": 8,
+          "name": "AsyncExitStackMiddleware",
+          "type": "class"
+        },
+        {
           "file": "fastapi/routing.py",
           "start": 292,
           "end": 293,
           "name": "_DefaultLifespan.__aexit__",
           "type": "method"
-        },
-        {
-          "file": "fastapi/dependencies/utils.py",
-          "start": 693,
-          "end": 730,
-          "name": "_solve_generator",
-          "type": "function"
         }
       ],
-      "latency_s": 0.61
+      "latency_s": 0.0
     },
     "fastapi-09": {
       "file_hit": true,
@@ -1268,14 +1268,14 @@
           "type": "method"
         },
         {
-          "file": "fastapi/responses.py",
-          "start": 16,
-          "end": 17,
-          "name": "_UjsonModule",
+          "file": "fastapi/_compat/v2.py",
+          "start": 57,
+          "end": 59,
+          "name": "GenerateJsonSchema",
           "type": "class"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     },
     "fastapi-10": {
       "file_hit": true,
@@ -1298,13 +1298,6 @@
           "type": "method"
         },
         {
-          "file": "fastapi/responses.py",
-          "start": 16,
-          "end": 17,
-          "name": "_UjsonModule",
-          "type": "class"
-        },
-        {
           "file": "fastapi/routing.py",
           "start": 337,
           "end": 377,
@@ -1317,9 +1310,16 @@
           "end": 19,
           "name": "_html_safe_json",
           "type": "function"
+        },
+        {
+          "file": "fastapi/responses.py",
+          "start": 16,
+          "end": 16,
+          "name": "_UjsonModule",
+          "type": "class"
         }
       ],
-      "latency_s": 0.51
+      "latency_s": 0.0
     }
   }
 }

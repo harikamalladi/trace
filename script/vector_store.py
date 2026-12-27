@@ -45,6 +45,18 @@ def chunk_id(chunk: Chunk) -> str:
     return hashlib.sha256(chunk.source.encode()).hexdigest()
 
 
+def prune_stale(collection, chunks: list[Chunk]) -> int:
+    """Delete stored embeddings whose chunk no longer exists (the code
+    changed, the chunker changed, or the file is no longer indexed).
+    Left in place they would still be returned by semantic search and
+    take slots in the candidate pool. Returns how many were deleted."""
+    keep = {chunk_id(c) for c in chunks}
+    stale = [id_ for id_ in collection.get(include=[])["ids"] if id_ not in keep]
+    if stale:
+        collection.delete(ids=stale)
+    return len(stale)
+
+
 def index_chunks(collection, chunks: list[Chunk], genai_client, file_path: str) -> tuple[int, int]:
     """Embed and store only chunks not already in the collection.
     Returns (embedded_count, cached_count).

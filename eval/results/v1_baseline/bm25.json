@@ -1,0 +1,1325 @@
+{
+  "config": "bm25",
+  "results": {
+    "click-01": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/termui.py",
+          "start": 780,
+          "end": 811,
+          "name": "secho",
+          "type": "function"
+        },
+        {
+          "file": "src/click/utils.py",
+          "start": 252,
+          "end": 346,
+          "name": "echo",
+          "type": "function"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "start": 35,
+          "end": 65,
+          "name": "ClickException",
+          "type": "class"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 168,
+          "end": 286,
+          "name": "prompt",
+          "type": "function"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 85,
+          "end": 105,
+          "name": "_readline_prompt",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-02": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/termui.py",
+          "start": 85,
+          "end": 105,
+          "name": "_readline_prompt",
+          "type": "function"
+        },
+        {
+          "file": "src/click/_termui_impl.py",
+          "start": 383,
+          "end": 420,
+          "name": "_PagerWriter",
+          "type": "class"
+        },
+        {
+          "file": "src/click/utils.py",
+          "start": 252,
+          "end": 346,
+          "name": "echo",
+          "type": "function"
+        },
+        {
+          "file": "src/click/_compat.py",
+          "start": 502,
+          "end": 513,
+          "name": "should_strip_ansi",
+          "type": "function"
+        },
+        {
+          "file": "src/click/_termui_impl.py",
+          "start": 497,
+          "end": 517,
+          "name": "get_pager_file",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-03": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/termui.py",
+          "start": 289,
+          "end": 345,
+          "name": "confirm",
+          "type": "function"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 168,
+          "end": 286,
+          "name": "prompt",
+          "type": "function"
+        },
+        {
+          "file": "src/click/types.py",
+          "start": 168,
+          "end": 192,
+          "name": "ParamType.convert",
+          "type": "method"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 1920,
+          "end": 1963,
+          "name": "Group.result_callback",
+          "type": "method"
+        },
+        {
+          "file": "src/click/testing.py",
+          "start": 211,
+          "end": 228,
+          "name": "make_input_stream",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-04": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/termui.py",
+          "start": 289,
+          "end": 345,
+          "name": "confirm",
+          "type": "function"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 168,
+          "end": 286,
+          "name": "prompt",
+          "type": "function"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 3223,
+          "end": 3255,
+          "name": "Option.get_default",
+          "type": "method"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "start": 362,
+          "end": 363,
+          "name": "Abort",
+          "type": "class"
+        },
+        {
+          "file": "src/click/decorators.py",
+          "start": 380,
+          "end": 401,
+          "name": "confirmation_option",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-05": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/types.py",
+          "start": 733,
+          "end": 754,
+          "name": "IntRange",
+          "type": "class"
+        },
+        {
+          "file": "src/click/types.py",
+          "start": 765,
+          "end": 805,
+          "name": "FloatRange",
+          "type": "class"
+        },
+        {
+          "file": "src/click/types.py",
+          "start": 621,
+          "end": 722,
+          "name": "_NumberRangeBase",
+          "type": "class"
+        },
+        {
+          "file": "src/click/types.py",
+          "start": 689,
+          "end": 704,
+          "name": "_NumberRangeBase._clamp",
+          "type": "method"
+        },
+        {
+          "file": "src/click/types.py",
+          "start": 655,
+          "end": 686,
+          "name": "_NumberRangeBase.convert",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-06": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/core.py",
+          "start": 824,
+          "end": 832,
+          "name": "Context.exit",
+          "type": "method"
+        },
+        {
+          "file": "src/click/decorators.py",
+          "start": 603,
+          "end": 627,
+          "name": "help_option",
+          "type": "function"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 923,
+          "end": 949,
+          "name": "launch",
+          "type": "function"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 1489,
+          "end": 1623,
+          "name": "Command.main",
+          "type": "method"
+        },
+        {
+          "file": "src/click/decorators.py",
+          "start": 561,
+          "end": 600,
+          "name": "custom_version_option",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-07": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/core.py",
+          "start": 2631,
+          "end": 2695,
+          "name": "Parameter.process_value",
+          "type": "method"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "start": 159,
+          "end": 229,
+          "name": "MissingParameter",
+          "type": "class"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 936,
+          "end": 943,
+          "name": "Context.set_parameter_source",
+          "type": "method"
+        },
+        {
+          "file": "src/click/utils.py",
+          "start": 669,
+          "end": 688,
+          "name": "__getattr__",
+          "type": "function"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 3817,
+          "end": 3838,
+          "name": "__getattr__",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-08": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/decorators.py",
+          "start": 352,
+          "end": 377,
+          "name": "option",
+          "type": "function"
+        },
+        {
+          "file": "src/click/shell_completion.py",
+          "start": 757,
+          "end": 801,
+          "name": "_resolve_incomplete",
+          "type": "function"
+        },
+        {
+          "file": "src/click/decorators.py",
+          "start": 168,
+          "end": 255,
+          "name": "command",
+          "type": "function"
+        },
+        {
+          "file": "src/click/parser.py",
+          "start": 390,
+          "end": 428,
+          "name": "_OptionParser._match_short_opt",
+          "type": "method"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 1920,
+          "end": 1963,
+          "name": "Group.result_callback",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-09": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/click/termui.py",
+          "start": 780,
+          "end": 811,
+          "name": "secho",
+          "type": "function"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 574,
+          "end": 609,
+          "name": "Context.scope",
+          "type": "method"
+        },
+        {
+          "file": "src/click/utils.py",
+          "start": 52,
+          "end": 59,
+          "name": "make_str",
+          "type": "function"
+        },
+        {
+          "file": "src/click/_compat.py",
+          "start": 374,
+          "end": 452,
+          "name": "open_stream",
+          "type": "function"
+        },
+        {
+          "file": "src/click/utils.py",
+          "start": 617,
+          "end": 666,
+          "name": "_expand_args",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "click-10": {
+      "file_hit": false,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "src/click/core.py",
+          "start": 574,
+          "end": 609,
+          "name": "Context.scope",
+          "type": "method"
+        },
+        {
+          "file": "src/click/globals.py",
+          "start": 20,
+          "end": 41,
+          "name": "get_current_context",
+          "type": "function"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 612,
+          "end": 637,
+          "name": "Context.meta",
+          "type": "method"
+        },
+        {
+          "file": "src/click/globals.py",
+          "start": 54,
+          "end": 67,
+          "name": "resolve_color_default",
+          "type": "function"
+        },
+        {
+          "file": "src/click/core.py",
+          "start": 653,
+          "end": 680,
+          "name": "Context.with_resource",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-01": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/_native.py",
+          "start": 1,
+          "end": 8,
+          "name": "_escape_inner",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 267,
+          "end": 268,
+          "name": "Markup.replace",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 24,
+          "end": 45,
+          "name": "escape",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 188,
+          "end": 197,
+          "name": "Markup.unescape",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 84,
+          "end": 339,
+          "name": "Markup",
+          "type": "class"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-02": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 24,
+          "end": 45,
+          "name": "escape",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 122,
+          "end": 131,
+          "name": "Markup.__new__",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 84,
+          "end": 339,
+          "name": "Markup",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 342,
+          "end": 364,
+          "name": "EscapeFormatter",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 64,
+          "end": 81,
+          "name": "soft_str",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-03": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 345,
+          "end": 347,
+          "name": "EscapeFormatter.__init__",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 372,
+          "end": 374,
+          "name": "_MarkupEscapeHelper.__init__",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 241,
+          "end": 250,
+          "name": "Markup.escape",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 367,
+          "end": 389,
+          "name": "_MarkupEscapeHelper",
+          "type": "class"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-04": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 24,
+          "end": 45,
+          "name": "escape",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 64,
+          "end": 81,
+          "name": "soft_str",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 84,
+          "end": 339,
+          "name": "Markup",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 199,
+          "end": 238,
+          "name": "Markup.striptags",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-05": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 24,
+          "end": 45,
+          "name": "escape",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 64,
+          "end": 81,
+          "name": "soft_str",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 122,
+          "end": 131,
+          "name": "Markup.__new__",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 188,
+          "end": 197,
+          "name": "Markup.unescape",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-06": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 24,
+          "end": 45,
+          "name": "escape",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 64,
+          "end": 81,
+          "name": "soft_str",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 154,
+          "end": 165,
+          "name": "Markup.__mod__",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 84,
+          "end": 339,
+          "name": "Markup",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-07": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 199,
+          "end": 238,
+          "name": "Markup.striptags",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 84,
+          "end": 339,
+          "name": "Markup",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 64,
+          "end": 81,
+          "name": "soft_str",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 21,
+          "end": 21,
+          "name": "_TPEscape.__call__",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-08": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 349,
+          "end": 364,
+          "name": "EscapeFormatter.format_field",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 342,
+          "end": 364,
+          "name": "EscapeFormatter",
+          "type": "class"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 335,
+          "end": 339,
+          "name": "Markup.__html_format__",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 188,
+          "end": 197,
+          "name": "Markup.unescape",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-09": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 170,
+          "end": 171,
+          "name": "Markup.join",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 199,
+          "end": 238,
+          "name": "Markup.striptags",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 64,
+          "end": 81,
+          "name": "soft_str",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 21,
+          "end": 21,
+          "name": "_TPEscape.__call__",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "markupsafe-10": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 24,
+          "end": 45,
+          "name": "escape",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 64,
+          "end": 81,
+          "name": "soft_str",
+          "type": "function"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 21,
+          "end": 21,
+          "name": "_TPEscape.__call__",
+          "type": "method"
+        },
+        {
+          "file": "src/markupsafe/__init__.py",
+          "start": 20,
+          "end": 21,
+          "name": "_TPEscape",
+          "type": "class"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-01": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/routing.py",
+          "start": 1059,
+          "end": 1227,
+          "name": "_populate_api_route_state",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 1684,
+          "end": 1696,
+          "name": "_match_api_route",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 2576,
+          "end": 7188,
+          "name": "APIRouter",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 1560,
+          "end": 1627,
+          "name": "_EffectiveRouteContext.from_api_route",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 1862,
+          "end": 1935,
+          "name": "_IncludedRouter._build_effective_context",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-02": {
+      "file_hit": false,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/applications.py",
+          "start": 3400,
+          "end": 3797,
+          "name": "FastAPI.options",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 1794,
+          "end": 2191,
+          "name": "FastAPI.get",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 4602,
+          "end": 4999,
+          "name": "FastAPI.trace",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 1235,
+          "end": 1316,
+          "name": "FastAPI.add_api_route",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 3001,
+          "end": 3398,
+          "name": "FastAPI.delete",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-03": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/datastructures.py",
+          "start": 21,
+          "end": 155,
+          "name": "UploadFile",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/datastructures.py",
+          "start": 86,
+          "end": 102,
+          "name": "UploadFile.read",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 879,
+          "end": 915,
+          "name": "APIWebSocketRoute",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 1735,
+          "end": 1736,
+          "name": "RouteContext.endpoint",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 880,
+          "end": 909,
+          "name": "APIWebSocketRoute.__init__",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-04": {
+      "file_hit": false,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/routing.py",
+          "start": 143,
+          "end": 182,
+          "name": "request_response",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "start": 78,
+          "end": 101,
+          "name": "AppBodyLimitMiddleware.__call__",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "start": 74,
+          "end": 101,
+          "name": "AppBodyLimitMiddleware",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "start": 45,
+          "end": 83,
+          "name": "HTTPException.__init__",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 2420,
+          "end": 2573,
+          "name": "_FrontendRouteGroup",
+          "type": "class"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-05": {
+      "file_hit": false,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/_body_limit.py",
+          "start": 78,
+          "end": 101,
+          "name": "AppBodyLimitMiddleware.__call__",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "start": 74,
+          "end": 101,
+          "name": "AppBodyLimitMiddleware",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 2603,
+          "end": 2916,
+          "name": "APIRouter.__init__",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 143,
+          "end": 182,
+          "name": "request_response",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 70,
+          "end": 1057,
+          "name": "FastAPI.__init__",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-06": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 0.5,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/security/api_key.py",
+          "start": 147,
+          "end": 232,
+          "name": "APIKeyHeader",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 1318,
+          "end": 1395,
+          "name": "FastAPI.frontend",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 3030,
+          "end": 3117,
+          "name": "APIRouter.frontend",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 129,
+          "end": 366,
+          "name": "jsonable_encoder",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 70,
+          "end": 1057,
+          "name": "FastAPI.__init__",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-07": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/security/http.py",
+          "start": 107,
+          "end": 221,
+          "name": "HTTPBasic",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "start": 224,
+          "end": 320,
+          "name": "HTTPBearer",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "start": 323,
+          "end": 423,
+          "name": "HTTPDigest",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "start": 29,
+          "end": 66,
+          "name": "HTTPAuthorizationCredentials",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "start": 142,
+          "end": 197,
+          "name": "HTTPBasic.__init__",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-08": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "fastapi/concurrency.py",
+          "start": 33,
+          "end": 61,
+          "name": "contextmanager_in_threadpool",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "start": 693,
+          "end": 730,
+          "name": "_solve_generator",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 228,
+          "end": 234,
+          "name": "_AsyncLiftContextManager.__aexit__",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 215,
+          "end": 234,
+          "name": "_AsyncLiftContextManager",
+          "type": "class"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "start": 348,
+          "end": 365,
+          "name": "_get_annotation_owner",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-09": {
+      "file_hit": true,
+      "line_hit": true,
+      "gold_coverage": 1.0,
+      "line_hit_without_class_chunks": true,
+      "top_chunks": [
+        {
+          "file": "fastapi/encoders.py",
+          "start": 129,
+          "end": 366,
+          "name": "jsonable_encoder",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "start": 1177,
+          "end": 1179,
+          "name": "_get_form_model",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "start": 1104,
+          "end": 1117,
+          "name": "_get_form_union_models",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "start": 1280,
+          "end": 1294,
+          "name": "_extract_form_model",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "start": 165,
+          "end": 168,
+          "name": "_resolve_depends",
+          "type": "function"
+        }
+      ],
+      "latency_s": 0.0
+    },
+    "fastapi-10": {
+      "file_hit": true,
+      "line_hit": false,
+      "gold_coverage": 0.0,
+      "line_hit_without_class_chunks": false,
+      "top_chunks": [
+        {
+          "file": "fastapi/_compat/v2.py",
+          "start": 278,
+          "end": 306,
+          "name": "get_schema_from_model_field",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 1059,
+          "end": 1111,
+          "name": "FastAPI.build_middleware_stack",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "start": 1318,
+          "end": 1395,
+          "name": "FastAPI.frontend",
+          "type": "method"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 129,
+          "end": 366,
+          "name": "jsonable_encoder",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "start": 3030,
+          "end": 3117,
+          "name": "APIRouter.frontend",
+          "type": "method"
+        }
+      ],
+      "latency_s": 0.0
+    }
+  }
+}
