@@ -1,23 +1,33 @@
 import "./CaseNotes.css";
 
+// Tool arguments can hold an absolute path or target_repos/<repo>/...;
+// show them relative to the repo so the step reads like the code it touched.
+function shortArg(value) {
+  return String(value).replace(/^.*target_repos\/[^/]+\//, "");
+}
+
+function formatCall(step) {
+  const args = Object.values(step.args || {}).map((v) => JSON.stringify(shortArg(v)));
+  return `${step.tool_name}(${args.join(", ")})`;
+}
+
 export default function CaseNotes({ caseNotes }) {
   if (!caseNotes || caseNotes.length === 0) return null;
+  const n = caseNotes.length;
 
   return (
-    <details className="case-notes">
+    <details className="casenotes" open>
       <summary>
-        <svg className="chev" width="10" height="10" viewBox="0 0 16 16" fill="none">
-          <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-        Case notes · {caseNotes.length} step{caseNotes.length === 1 ? "" : "s"}
+        Searched the whole repo in {n} step{n === 1 ? "" : "s"}
       </summary>
-      <div className="case-notes-body">
+      <ol className="steps">
         {caseNotes.map((step, i) => (
-          <div className="step" key={i}>
-            <b>{step.tool_name}</b>({JSON.stringify(step.args)}) &rarr; {step.result_summary}
-          </div>
+          <li key={i}>
+            <span className="step-call">{formatCall(step)}</span>
+            <span className="step-result">{step.result_summary}</span>
+          </li>
         ))}
-      </div>
+      </ol>
     </details>
   );
 }

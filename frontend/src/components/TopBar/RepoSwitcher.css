@@ -5,19 +5,21 @@
 .repo-button {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  padding: 7px 12px;
-  border-radius: 6px;
+  gap: 0.5rem;
+  background: none;
+  border: 1px solid var(--seam);
+  font-weight: 500;
+  padding: 0.3rem 0.6rem 0.3rem 0.7rem;
+  border-radius: 8px;
   cursor: pointer;
 }
 
+.repo-button:hover {
+  border-color: var(--fog);
+}
+
 .repo-button .chev {
-  color: var(--muted);
+  color: var(--fog);
   transition: transform 0.15s ease;
 }
 
@@ -27,13 +29,13 @@
 
 .repo-menu {
   position: absolute;
-  right: 0;
+  left: 0;
   top: calc(100% + 6px);
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(30, 24, 12, 0.18);
-  min-width: 200px;
+  background: var(--slate);
+  border: 1px solid var(--seam);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  min-width: 240px;
   padding: 6px;
   z-index: 20;
 }
@@ -42,31 +44,31 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 8px;
   background: none;
   border: none;
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
   text-align: left;
-  padding: 8px;
-  border-radius: 5px;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .repo-menu button:hover {
-  background: var(--accent-soft);
+  background: var(--luminol-wash);
 }
 
 .repo-menu button.active {
-  color: var(--accent);
+  color: var(--luminol);
 }
 
 .repo-add-trigger {
   margin-top: 4px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--seam) !important;
   border-radius: 0 !important;
-  color: var(--accent) !important;
+  color: var(--fog);
+}
+
+.repo-add-trigger:hover {
+  color: var(--chalk);
 }
 
 .repo-add-form {
@@ -75,32 +77,37 @@
   gap: 6px;
   margin-top: 4px;
   padding-top: 8px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--seam);
 }
 
 .repo-add-form input {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 7px 8px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--surface);
-  color: var(--ink);
+  font-family: var(--font-code);
+  font-size: var(--t-xs);
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--seam);
+  border-radius: 6px;
+  background: var(--scene);
+  color: var(--chalk);
 }
 
 .repo-add-form input:focus {
-  outline: 1px solid var(--accent);
+  outline: none;
+  border-color: var(--sodium-ring);
 }
 
 .repo-add-form button[type="submit"] {
-  background: var(--accent-fill);
-  color: var(--accent-on-fill);
-  border-radius: 5px;
+  background: var(--luminol);
+  color: var(--scene);
   justify-content: center;
-  font-weight: 500;
+  font-weight: 700;
+}
+
+.repo-add-form button[type="submit"]:hover {
+  background: var(--luminol);
+  opacity: 0.9;
 }
 
 .repo-add-error {
-  font-size: 11px;
-  color: #c0392b;
+  font-size: var(--t-xs);
+  color: #ff8a8a;
 }

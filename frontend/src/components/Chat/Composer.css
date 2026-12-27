@@ -1,21 +1,22 @@
 .composer {
   flex-shrink: 0;
-  border-top: 1px solid var(--border);
-  padding: 16px 24px 20px;
-  display: flex;
-  justify-content: center;
+  padding: 0 1.25rem 1.25rem;
 }
 
 .composer-inner {
-  width: 100%;
-  max-width: 640px;
   display: flex;
   align-items: flex-end;
-  gap: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  gap: 0.6rem;
+  background: var(--slate);
+  border: 1px solid var(--seam);
   border-radius: 12px;
-  padding: 10px 10px 10px 16px;
+  padding: 0.6rem 0.6rem 0.6rem 0.9rem;
+  transition: border-color 160ms;
+}
+
+/* while typing, a warm outline: the one amber thing in the composer */
+.composer-inner:focus-within {
+  border-color: var(--sodium-ring);
 }
 
 .composer-inner textarea {
@@ -24,34 +25,29 @@
   background: transparent;
   resize: none;
   outline: none;
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.5;
+  color: var(--chalk);
+  font: inherit;
   max-height: 140px;
-  padding: 4px 0;
+  padding: 0.25rem 0;
 }
 
 .composer-inner textarea::placeholder {
-  color: var(--muted);
+  color: var(--fog);
 }
 
 .composer-send {
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  padding: 0.45rem 1rem;
   border: none;
-  background: var(--accent-fill);
-  color: var(--accent-on-fill);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 8px;
+  background: var(--luminol);
+  color: var(--scene);
+  font-weight: 700;
   cursor: pointer;
 }
 
 .composer-send:hover {
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .composer-inner textarea:disabled,

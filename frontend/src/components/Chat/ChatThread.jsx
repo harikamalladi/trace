@@ -3,7 +3,7 @@ import Turn from "./Turn";
 import Composer from "./Composer";
 import "./ChatThread.css";
 
-export default function ChatThread({ turns, onCitationClick, onAsk, repoName, disabled }) {
+export default function ChatThread({ turns, activeKey, onCitationClick, onAsk, repoName, disabled }) {
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function ChatThread({ turns, onCitationClick, onAsk, repoName, di
       <div className="thread-scroll" ref={scrollRef}>
         <div className="thread">
           {turns.map((turn, i) => (
-            <Turn key={i} turn={turn} onCitationClick={onCitationClick} />
+            <Turn key={i} turn={turn} activeKey={activeKey} onCitationClick={onCitationClick} />
           ))}
         </div>
       </div>

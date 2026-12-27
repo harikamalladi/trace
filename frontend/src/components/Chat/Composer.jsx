@@ -26,9 +26,10 @@ export default function Composer({ onSubmit, repoName, disabled }) {
       <div className="composer-inner">
         <textarea
           ref={textareaRef}
+          aria-label="Your question"
           rows={1}
           disabled={disabled}
-          placeholder={disabled ? "Waiting for indexing to finish…" : `Ask Trace about ${repoName}…`}
+          placeholder={disabled ? "Waiting for indexing to finish…" : `Ask about ${repoName}`}
           value={value}
           onChange={(e) => {
             setValue(e.target.value);
@@ -41,16 +42,8 @@ export default function Composer({ onSubmit, repoName, disabled }) {
             }
           }}
         />
-        <button className="composer-send" aria-label="Ask" onClick={handleSubmit} disabled={disabled}>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <button className="composer-send" onClick={handleSubmit} disabled={disabled}>
+          Ask
         </button>
       </div>
     </div>

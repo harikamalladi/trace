@@ -1,18 +1,37 @@
 .cite {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-fill);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  font-weight: 500;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--seam);
+  border-radius: 4px;
   background: none;
-  border: none;
-  padding: 0;
-  font-family: var(--font-mono);
-  font-size: 0.92em;
+  cursor: pointer;
+  font-size: var(--t-s);
+  transition: border-color 160ms, background-color 160ms;
+}
+
+.cite-loc {
+  font-family: var(--font-code);
+  font-size: var(--t-xs);
+  color: var(--fog);
 }
 
 .cite:hover {
-  background: var(--accent-soft);
+  border-color: var(--luminol-ring);
+}
+
+.cite[aria-pressed="true"] {
+  border-color: var(--luminol);
+  background: var(--luminol-wash);
+}
+
+.cite[aria-pressed="true"] .cite-loc {
+  color: var(--luminol);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cite {
+    transition: none;
+  }
 }

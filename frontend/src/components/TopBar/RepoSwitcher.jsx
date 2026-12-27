@@ -43,13 +43,6 @@ export default function RepoSwitcher({ repos, selectedRepo, onSelectRepo, onAddR
   return (
     <div className="repo-switcher" ref={ref}>
       <button className="repo-button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-          <path
-            d="M2 3.5C2 2.67 2.67 2 3.5 2H8l1.5 1.5H12.5C13.33 3.5 14 4.17 14 5v7.5c0 .83-.67 1.5-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5v-9Z"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-        </svg>
         {selectedRepo || "add a repo"}
         <svg className={`chev ${open ? "chev-open" : ""}`} width="10" height="10" viewBox="0 0 16 16" fill="none">
           <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -87,7 +80,7 @@ export default function RepoSwitcher({ repos, selectedRepo, onSelectRepo, onAddR
             </form>
           ) : (
             <button className="repo-add-trigger" onClick={() => setShowAddForm(true)}>
-              + Add repo
+              Add a repo
             </button>
           )}
         </div>

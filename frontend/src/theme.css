@@ -1,50 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@87.5,400;87.5,500&family=Schibsted+Grotesk:wght@400;500;700&display=swap');
 
+/*
+  Luminol: a crime scene with the lights off. Luminol is the spray that
+  makes hidden traces glow, so the one bright colour on the page is the
+  evidence. Dark only: the glow needs a dark room.
+*/
 :root {
-  --bg: #f7f3ea;
-  --surface: #fcfaf4;
-  --surface-raised: #ffffff;
-  --ink: #1f1b14;
-  --muted: #6b6456;
-  --border: #e4dcc8;
-  --accent: #b5700f;
-  --accent-fill: #d98e2b;
-  --accent-on-fill: #1f1b14;
-  --accent-soft: rgba(181, 112, 15, 0.12);
-  --code-bg: #fcfaf4;
-  --shadow: 0 1px 2px rgba(60, 48, 24, 0.06);
+  --scene: #060a14;     /* page: blue-black */
+  --slate: #0d1424;     /* raised surfaces */
+  --seam: #1a2540;      /* borders, dividers */
+  --chalk: #d9e2f1;     /* main text */
+  --fog: #7886a0;       /* secondary text, line numbers */
+  --luminol: #5ce1ff;   /* the evidence: questions, citations, the glow, Ask */
+  --sodium: #ffb347;    /* small warm touches: file path, typing outline, agent notes */
 
-  --font-display: 'Libre Caslon Display', Georgia, serif;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
+  --luminol-wash: rgba(92, 225, 255, 0.1);
+  --luminol-ring: rgba(92, 225, 255, 0.45);
+  --sodium-ring: rgba(255, 179, 71, 0.6);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15130f;
-    --surface: #1e1b16;
-    --surface-raised: #221f18;
-    --ink: #ede7dc;
-    --muted: #8a8375;
-    --border: #332e26;
-    --accent: #e3a54a;
-    --accent-fill: #d98e2b;
-    --accent-on-fill: #15130f;
-    --accent-soft: rgba(217, 142, 43, 0.16);
-    --code-bg: #1b1812;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  }
+  --font-ui: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-code: "Martian Mono", ui-monospace, monospace;
+
+  /* type scale, 1.2 ratio */
+  --t-xs: 0.78rem;
+  --t-s: 0.85rem;
+  --t-m: 0.94rem;
+  --t-l: 1.06rem;
+  --t-xl: 1.31rem;
+
+  color-scheme: dark;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.55;
+  background: var(--scene);
+  color: var(--chalk);
+  font: 400 var(--t-m) / 1.6 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--luminol);
+  outline-offset: 2px;
 }

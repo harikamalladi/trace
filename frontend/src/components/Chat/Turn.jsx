@@ -1,84 +1,50 @@
 import Citation from "./Citation";
+import { citationKey } from "./citationKey";
 import CaseNotes from "./CaseNotes";
 import "./Turn.css";
 
-function escapeRegExp(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Answers often name code in `backticks`; show those as inline code.
+function renderAnswer(text) {
+  return text.split(/(`[^`]+`)/).map((part, i) =>
+    part.startsWith("`") && part.endsWith("`") && part.length > 2 ? <code key={i}>{part.slice(1, -1)}</code> : part
+  );
 }
 
-// The backend gives us plain answer text plus a separate citations list
-// — no marked positions for where each one applies. Most of the time a
-// citation's chunk_name genuinely appears as a word in the prose (the
-// model is explaining that function), so we turn the first such
-// occurrence into a clickable link. Anything that doesn't literally
-// appear gets listed separately below, so a citation is never silently
-// dropped just because the wording didn't happen to match.
-function renderAnswerWithCitations(answer, citations, onCitationClick) {
-  const matches = [];
-  for (const citation of citations) {
-    const pattern = new RegExp(`\\b${escapeRegExp(citation.chunk_name)}\\b`);
-    const match = pattern.exec(answer);
-    if (match) {
-      matches.push({ start: match.index, end: match.index + match[0].length, citation });
-    }
+function howItWasFound(turn) {
+  const seconds = turn.seconds != null ? ` ${turn.seconds.toFixed(1)} s.` : "";
+  if (turn.path === "escalated") {
+    return `The closest pieces of code weren't enough, so Trace searched the whole repo.${seconds}`;
   }
-  matches.sort((a, b) => a.start - b.start);
-
-  const nonOverlapping = [];
-  let lastEnd = -1;
-  for (const m of matches) {
-    if (m.start >= lastEnd) {
-      nonOverlapping.push(m);
-      lastEnd = m.end;
-    }
-  }
-
-  const pieces = [];
-  let cursor = 0;
-  nonOverlapping.forEach((m, i) => {
-    if (m.start > cursor) pieces.push(answer.slice(cursor, m.start));
-    pieces.push(<Citation key={i} citation={m.citation} onClick={onCitationClick} />);
-    cursor = m.end;
-  });
-  if (cursor < answer.length) pieces.push(answer.slice(cursor));
-
-  const matchedNames = new Set(nonOverlapping.map((m) => m.citation.chunk_name));
-  const unmatched = citations.filter((c) => !matchedNames.has(c.chunk_name));
-
-  return { pieces, unmatched };
+  return turn.seconds != null
+    ? `Answered in ${turn.seconds.toFixed(1)} s from the 5 closest pieces of code.`
+    : "Answered from the 5 closest pieces of code.";
 }
 
-export default function Turn({ turn, onCitationClick }) {
-  if (!turn.answer) {
-    return (
-      <div className="turn">
-        <div className="turn-question">{turn.question}</div>
-        {turn.loading && <div className="turn-thinking">Thinking…</div>}
-      </div>
-    );
-  }
-
-  const { pieces, unmatched } = renderAnswerWithCitations(turn.answer, turn.citations, onCitationClick);
-
+export default function Turn({ turn, activeKey, onCitationClick }) {
   return (
-    <div className="turn">
-      <div className="turn-question">{turn.question}</div>
-      <div className="turn-answer-label">Trace found —</div>
-      <div className="turn-answer">
-        <p>{pieces}</p>
-        {unmatched.length > 0 && (
-          <p className="turn-answer-sources">
-            Also see:{" "}
-            {unmatched.map((c, i) => (
-              <span key={c.chunk_name}>
-                <Citation citation={c} onClick={onCitationClick} />
-                {i < unmatched.length - 1 ? ", " : ""}
-              </span>
-            ))}
-          </p>
-        )}
-      </div>
-      <CaseNotes caseNotes={turn.case_notes} />
-    </div>
+    <article className="turn">
+      <p className="turn-question">{turn.question}</p>
+
+      {turn.loading && <p className="turn-thinking">Searching the code…</p>}
+
+      {turn.error && <p className="turn-error">{turn.error}</p>}
+
+      {turn.answer && (
+        <>
+          <p className="turn-answer">{renderAnswer(turn.answer)}</p>
+          {turn.citations.length > 0 && (
+            <ul className="evidence">
+              {turn.citations.map((c) => (
+                <li key={citationKey(c)}>
+                  <Citation citation={c} active={activeKey === citationKey(c)} onClick={onCitationClick} />
+                </li>
+              ))}
+            </ul>
+          )}
+          <CaseNotes caseNotes={turn.case_notes} />
+          <p className="turn-how">{howItWasFound(turn)}</p>
+        </>
+      )}
+    </article>
   );
 }

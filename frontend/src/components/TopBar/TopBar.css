@@ -1,52 +1,37 @@
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border);
+  gap: 1.25rem;
+  padding: 0.7rem 1.25rem;
+  border-bottom: 1px solid var(--seam);
   flex-shrink: 0;
-}
-
-.wordmark-block {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
 }
 
 .wordmark {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-weight: 700;
+  font-size: var(--t-xl);
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
-.wordmark .mark {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.wordmark .name {
-  font-family: var(--font-display);
-  font-size: 22px;
-  letter-spacing: 0.01em;
+/* the droplet of luminol: the only decoration in the bar */
+.wordmark::after {
+  content: "";
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin-left: 0.08em;
+  border-radius: 50%;
+  background: var(--luminol);
+  box-shadow: 0 0 10px 2px rgba(92, 225, 255, 0.55);
 }
 
 .index-status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding-left: 26px;
-}
-
-.index-status .dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-fill);
-  flex-shrink: 0;
+  color: var(--fog);
+  font-size: var(--t-s);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (max-width: 760px) {

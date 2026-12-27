@@ -9,7 +9,8 @@ export default defineConfig({
       // the browser calls /api/... and Vite silently forwards it to the
       // real FastAPI server — avoids cross-origin requests entirely
       "/api": {
-        target: "http://localhost:8000",
+        // BACKEND_PORT lets Trace run beside another app that already uses 8000
+        target: `http://localhost:${process.env.BACKEND_PORT || 8000}`,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },
