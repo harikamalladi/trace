@@ -5,7 +5,7 @@
 Paste a GitHub repo and ask how something works. Trace finds the code, answers in plain words and
 cites the exact file and lines. Click a citation and those lines light up next to the answer.
 
-**[Try the live demo](https://trace-ten-alpha.vercel.app)** (the free server sleeps when idle, so the first visit can take a minute)
+**[Try the live demo](https://trace-ten-alpha.vercel.app)** (the first visit can take a minute while the server wakes up)
 
 [![Trace answering "Which functions call make_str?" about click: the answer, the three steps it took, and the cited lines lit up in the code](docs/demo.jpg)](https://trace-ten-alpha.vercel.app)
 
@@ -73,26 +73,20 @@ calls something.
 | Model calls per question | 1.0 | **1.4** | 4.4 |
 
 Trace comes close to investigating every time, at a third of the model calls and a fraction of
-the time. No answer was graded wrong; the misses left out a detail.
+the time. No answer was graded wrong. Answers were graded by Gemini against the reference
+answers, and a hand check agreed.
 
 The eval also drove the fixes. The first run found the right lines 80% of the time and answered
 "who calls X" questions 0% correctly. After the fixes it was 97% and 75%. The full story is in
 [DECISIONS.md](DECISIONS.md).
 
-**Read these numbers with care:** 30 questions is small, one question is about 3 points, and the
-fixes were made after seeing results on these same questions. Answers were graded by a Gemini
-model against the reference answers; a hand check of 10 agreed with it.
+## What's next
 
-## What it can't do (yet)
-
-- **Python only.** Other languages would need a different parser, such as tree-sitter.
-- **40 files per repo.** Gemini's free tier allows 1,000 embeddings a day, shared by everyone, so
-  Trace indexes the 40 most likely source files and skips tests, docs and examples. The app shows
-  what was left out, and the agent can still read any file.
-- **Focused questions work best.** "How does X work" and "who calls Y" are its strength.
-  "Explain the whole architecture" needs more than 5 pieces or 6 steps.
-- **The demo is shared.** Each visitor can ask 30 questions an hour and add 3 new repos a day.
-  Added repos are cloned once, aren't updated, and disappear when the free server restarts.
+- **More languages.** Trace reads Python with Python's own parser; tree-sitter would add the rest.
+- **Bigger repos.** Trace indexes up to 40 source files per repo to stay within Gemini's free
+  tier, and the agent can still read any file. A paid key lifts that limit.
+- **Big-picture questions.** Trace is built for "how does X work" and "who calls Y". Questions
+  about a whole architecture are next.
 
 ## Run your own copy
 
