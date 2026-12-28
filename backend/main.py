@@ -14,12 +14,15 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import re
 import subprocess
+from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend import state
+from backend.rate_limit import new_repos_limiter, questions_limiter
 from backend.schemas import (
     AddRepoRequest,
     AddRepoResponse,
@@ -29,10 +32,22 @@ from backend.schemas import (
     RepoStatusResponse,
 )
 from script.answer_engine import EngineAnswer, answer_question
+from script.repo_manager import repo_name_from_url
 from script.repo_registry import get_repo_index
 from script.tools import read_source
 
-app = FastAPI(title="Trace API")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # The repo list lives in memory: bring back everything already indexed on disk.
+    restored = state.restore_indexed_repos()
+    print(f"Restoring {len(restored)} indexed repos: {', '.join(restored) or 'none'}")
+    yield
+
+
+app = FastAPI(title="Trace API", lifespan=lifespan)
+
+# Public GitHub repos only: https://github.com/<owner>/<repo>, optionally ending in .git or /
+GITHUB_URL = re.compile(r"^https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+?(\.git)?/?$")
 
 app.add_middleware(
     CORSMiddleware,
@@ -57,8 +72,17 @@ def _status_response(progress) -> RepoStatusResponse:
 
 
 @app.post("/repos", response_model=AddRepoResponse, status_code=202)
-def add_repo(body: AddRepoRequest) -> AddRepoResponse:
-    repo_name = state.start_indexing(body.repo_url)
+def add_repo(body: AddRepoRequest, request: Request) -> AddRepoResponse:
+    url = body.repo_url.strip()
+    if not GITHUB_URL.match(url):
+        raise HTTPException(
+            status_code=400,
+            detail="Paste a public GitHub repo link, like https://github.com/pallets/click",
+        )
+    # Re-opening a repo that's already here costs nothing, so only new ones count.
+    if state.get_progress(repo_name_from_url(url)) is None:
+        new_repos_limiter.check(request)
+    repo_name = state.start_indexing(url)
     return AddRepoResponse(repo_name=repo_name, status="cloning")
 
 
@@ -81,10 +105,11 @@ def list_repos() -> list[RepoStatusResponse]:
 
 
 @app.post("/repos/{repo_name}/ask", response_model=EngineAnswer)
-def ask(repo_name: str, body: AskRequest) -> EngineAnswer:
+def ask(repo_name: str, body: AskRequest, request: Request) -> EngineAnswer:
     repo_index = get_repo_index(repo_name)
     if repo_index is None:
         raise HTTPException(status_code=404, detail=f"Repo '{repo_name}' is not indexed yet")
+    questions_limiter.check(request)
 
     return answer_question(state.client, repo_index, body.question, str(repo_index.repo_path))
 

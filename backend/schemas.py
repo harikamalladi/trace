@@ -8,7 +8,7 @@ don't already exist inside the engine itself.
 
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class AddRepoRequest(BaseModel):
@@ -21,7 +21,8 @@ class AddRepoResponse(BaseModel):
 
 
 class AskRequest(BaseModel):
-    question: str
+    # long enough for any real question, short enough that nobody pastes a whole file
+    question: str = Field(min_length=1, max_length=1000)
 
 
 class SkippedFile(BaseModel):
