@@ -16,7 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Where the stored embeddings are published (the GitHub release "demo-data"),
 # and the fingerprint they must match.
 ARG DEMO_DATA_URL=https://github.com/harikamalladi/trace/releases/download/demo-data/demo-data.tar.gz
-ARG DEMO_DATA_SHA256=055018a085da0207a068cdceda70f6d0348718485024a292b6cf10bda74d19ee
+ARG DEMO_DATA_SHA256=a3e92d1697e19d04df3941f8c2c813f414a341ee765e2668513b68f21a5cb2e4
 
 COPY eval/repos.json eval/repos.json
 COPY deploy/fetch_demo_data.py deploy/fetch_demo_data.py
