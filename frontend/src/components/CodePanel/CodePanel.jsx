@@ -15,7 +15,7 @@ function CodeText({ text }) {
   );
 }
 
-export default function CodePanel({ file, highlightRange, glowId, isOpen, onClose, onReopen, onLightsOn }) {
+export default function CodePanel({ file, highlightRange, glowId, onClose, onLightsOn }) {
   const bodyRef = useRef(null);
   const firstLitRef = useRef(null);
 
@@ -23,22 +23,14 @@ export default function CodePanel({ file, highlightRange, glowId, isOpen, onClos
   useEffect(() => {
     const body = bodyRef.current;
     const first = firstLitRef.current;
-    if (!isOpen || !body || !first) return;
+    if (!body || !first) return;
     const top = first.offsetTop - body.clientHeight / 3;
     // Glide only over short distances: a smooth scroll across thousands of
     // lines takes seconds, so far-away lines are jumped to and the glow does the work.
     const isNear = Math.abs(top - body.scrollTop) < body.clientHeight * 2;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     body.scrollTo({ top, behavior: isNear && !reduce ? "smooth" : "auto" });
-  }, [isOpen, glowId]);
-
-  if (!isOpen) {
-    return (
-      <button className="code-toggle-floating" onClick={onReopen}>
-        Show code
-      </button>
-    );
-  }
+  }, [glowId]);
 
   const [start, end] = highlightRange || [];
   const isDark = start != null;
@@ -54,7 +46,7 @@ export default function CodePanel({ file, highlightRange, glowId, isOpen, onClos
             Lights on
           </button>
         )}
-        <button className="code-close" aria-label="Close code panel" onClick={onClose}>
+        <button className="code-close" aria-label="Close file" onClick={onClose}>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
           </svg>

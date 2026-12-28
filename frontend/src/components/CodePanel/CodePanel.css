@@ -1,7 +1,6 @@
 .code-panel {
-  flex: 56 1 0;
+  flex: 1;
   min-width: 0;
-  border-left: 1px solid var(--seam);
   background: var(--scene);
   display: flex;
   flex-direction: column;
@@ -202,29 +201,3 @@
   }
 }
 
-.code-toggle-floating {
-  position: absolute;
-  right: 1.25rem;
-  top: 1rem;
-  background: var(--slate);
-  border: 1px solid var(--seam);
-  color: var(--fog);
-  font-size: var(--t-s);
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.code-toggle-floating:hover {
-  color: var(--chalk);
-  border-color: var(--fog);
-}
-
-@media (max-width: 760px) {
-  .code-panel {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    border-left: 0;
-  }
-}

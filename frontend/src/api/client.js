@@ -46,3 +46,7 @@ export function askQuestion(repoName, question) {
 export function getFile(repoName, path) {
   return fetch(`${BASE}/repos/${repoName}/file?path=${encodeURIComponent(path)}`).then(handleResponse);
 }
+
+export function listFiles(repoName) {
+  return fetch(`${BASE}/repos/${repoName}/files`).then(handleResponse);
+}

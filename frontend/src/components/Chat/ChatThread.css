@@ -1,5 +1,5 @@
 .chat-col {
-  flex: 44 1 0;
+  flex: 40 1 0;
   min-width: 340px;
   min-height: 0;
   display: flex;
@@ -26,4 +26,49 @@
   .thread-scroll {
     padding: 1.25rem 1rem 0.5rem;
   }
+}
+
+.thread-empty h2 {
+  margin: 0 0 0.4rem;
+  font-size: var(--t-xl);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.thread-empty p {
+  margin: 0 0 1.4rem;
+  color: var(--fog);
+}
+
+.thread-empty ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread-empty button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--seam);
+  border-radius: 8px;
+  background: none;
+  color: var(--chalk);
+  font-size: var(--t-s);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms, color 160ms;
+}
+
+.thread-empty button:hover:not(:disabled) {
+  border-color: var(--luminol-ring);
+  color: var(--luminol);
+}
+
+.thread-empty button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Landing from "./components/Landing/Landing";
 import TopBar from "./components/TopBar/TopBar";
 import ChatThread from "./components/Chat/ChatThread";
 import CodePanel from "./components/CodePanel/CodePanel";
+import FileTree from "./components/Explorer/FileTree";
 import { citationKey } from "./components/Chat/citationKey";
-import { listRepos, addRepo, askQuestion, getFile } from "./api/client";
+import { listRepos, addRepo, askQuestion, getFile, listFiles } from "./api/client";
 import { useRepoStatus } from "./hooks/useRepoStatus";
 import "./App.css";
 
@@ -27,11 +29,19 @@ function statusText(status) {
   return `${status.chunks_embedded + status.chunks_cached} chunks from ${status.files_total} files${skipped}`;
 }
 
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export default function App() {
+  // "landing" → "revealing" (the workspace grows out of the dot) → "workspace"
+  const [view, setView] = useState("landing");
+  const [origin, setOrigin] = useState({ x: 0, y: 0, r: 0 });
+
   const [repos, setRepos] = useState([]);
+  const [repoError, setRepoError] = useState(null);
   const [selectedRepo, setSelectedRepo] = useState(null);
   const [chatsByRepo, setChatsByRepo] = useState({});
-  const [isCodePanelOpen, setIsCodePanelOpen] = useState(false);
+  const [files, setFiles] = useState(null);
+  const [filesError, setFilesError] = useState(null);
   const [currentFile, setCurrentFile] = useState(null);
   const [highlightRange, setHighlightRange] = useState(null);
   const [activeKey, setActiveKey] = useState(null);
@@ -39,40 +49,104 @@ export default function App() {
   const [fileError, setFileError] = useState(null);
 
   const status = useRepoStatus(selectedRepo);
-  const turns = chatsByRepo[selectedRepo] || [];
-  const isReady = status?.status === "done";
+  const turns = useMemo(() => chatsByRepo[selectedRepo] || [], [chatsByRepo, selectedRepo]);
+  // The status hook can still hold the previous repo's status for a moment after a switch.
+  const isReady = status?.status === "done" && status.repo_name === selectedRepo;
+
+  // Files any answer in this conversation cited get a luminol speck in the tree.
+  const citedPaths = useMemo(
+    () => new Set(turns.flatMap((t) => (t.citations || []).map((c) => repoRelative(c.file)))),
+    [turns]
+  );
+
+  async function refreshRepos() {
+    try {
+      setRepos(await listRepos());
+      setRepoError(null);
+    } catch (e) {
+      setRepoError(`Couldn't reach the Trace server: ${e.message}`);
+    }
+  }
 
   useEffect(() => {
     refreshRepos();
   }, []);
 
-  async function refreshRepos() {
-    const data = await listRepos();
-    setRepos(data);
-    if (!selectedRepo && data.length > 0) {
-      setSelectedRepo(data[0].repo_name);
-    }
+  // The file list arrives once the repo is indexed.
+  useEffect(() => {
+    if (!selectedRepo || !isReady) return;
+    let cancelled = false;
+    listFiles(selectedRepo)
+      .then((data) => !cancelled && setFiles(data.files))
+      .catch((e) => !cancelled && setFilesError(`Couldn't list files: ${e.message}`));
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedRepo, isReady]);
+
+  function selectRepo(repoName) {
+    if (repoName === selectedRepo) return; // same repo: keep its files, open file and conversation
+    setSelectedRepo(repoName);
+    setFiles(null);
+    setFilesError(null);
+    setCurrentFile(null);
+    setHighlightRange(null);
+    setActiveKey(null);
+    setFileError(null);
   }
 
-  async function handleAddRepo(repoUrl) {
+  function enterWorkspace(repoName, dot) {
+    selectRepo(repoName);
+    if (prefersReducedMotion()) {
+      setView("workspace");
+      return;
+    }
+    // radius that reaches the farthest corner of the window from the dot
+    const r = Math.hypot(Math.max(dot.x, window.innerWidth - dot.x), Math.max(dot.y, window.innerHeight - dot.y));
+    setOrigin({ x: dot.x, y: dot.y, r });
+    setView("revealing");
+  }
+
+  async function handleAddFromLanding(repoUrl, dot) {
     const { repo_name } = await addRepo(repoUrl);
     await refreshRepos();
-    setSelectedRepo(repo_name);
+    enterWorkspace(repo_name, dot);
+  }
+
+  async function handleAddFromTopBar(repoUrl) {
+    const { repo_name } = await addRepo(repoUrl);
+    await refreshRepos();
+    selectRepo(repo_name);
+  }
+
+  function goHome() {
+    refreshRepos();
+    setView("landing");
+  }
+
+  async function openFile(path, range = null) {
+    setFileError(null);
+    try {
+      const file = await getFile(selectedRepo, path);
+      setCurrentFile({ path: repoRelative(file.path), lines: fileContentToLines(file.content) });
+      setHighlightRange(range);
+      setGlowId((n) => n + 1); // a fresh view: replays the glow, or starts a new file at the top
+      return true;
+    } catch (e) {
+      // Shown on screen, not hidden in the console: a file we can't open is a real problem.
+      setFileError(`Couldn't open ${repoRelative(path)}: ${e.message}`);
+      return false;
+    }
   }
 
   async function handleCitationClick(citation) {
-    setFileError(null);
-    try {
-      const file = await getFile(selectedRepo, citation.file);
-      setCurrentFile({ path: repoRelative(file.path), lines: fileContentToLines(file.content) });
-      setHighlightRange([citation.lineno, citation.end_lineno]);
+    if (await openFile(citation.file, [citation.lineno, citation.end_lineno])) {
       setActiveKey(citationKey(citation));
-      setGlowId((n) => n + 1); // replays the glow even when the same citation is clicked twice
-      setIsCodePanelOpen(true);
-    } catch (e) {
-      // Shown on screen, not hidden in the console: a citation we can't open is a real problem.
-      setFileError(`Couldn't open ${repoRelative(citation.file)}: ${e.message}`);
     }
+  }
+
+  async function handleTreeOpen(path) {
+    if (await openFile(path)) setActiveKey(null);
   }
 
   function handleLightsOn() {
@@ -105,46 +179,84 @@ export default function App() {
     }
   }
 
+  const showLanding = view !== "workspace";
+  const showWorkspace = view !== "landing";
+
   return (
     <div className="app">
-      <TopBar
-        repos={repos}
-        selectedRepo={selectedRepo}
-        onSelectRepo={setSelectedRepo}
-        onAddRepo={handleAddRepo}
-        statusText={statusText(status)}
-      />
-      <div className="body">
-        {selectedRepo ? (
-          <ChatThread
-            turns={turns}
-            activeKey={activeKey}
-            onCitationClick={handleCitationClick}
-            onAsk={handleAsk}
-            repoName={selectedRepo}
-            disabled={!isReady}
+      {showLanding && (
+        <Landing
+          repos={repos}
+          error={repoError}
+          onAdd={handleAddFromLanding}
+          onOpen={enterWorkspace}
+          isLeaving={view === "revealing"}
+        />
+      )}
+
+      {showWorkspace && (
+        <div
+          className={`workspace ${view === "revealing" ? "is-revealing" : ""}`}
+          style={{ "--ox": `${origin.x}px`, "--oy": `${origin.y}px`, "--or": `${origin.r}px` }}
+          onAnimationEnd={(e) => e.target === e.currentTarget && setView("workspace")}
+        >
+          <TopBar
+            repos={repos}
+            selectedRepo={selectedRepo}
+            onSelectRepo={selectRepo}
+            onAddRepo={handleAddFromTopBar}
+            onHome={goHome}
+            statusText={statusText(status)}
           />
-        ) : (
-          <div className="empty-state">Add a GitHub repo above to start asking questions about it.</div>
-        )}
-        {currentFile && (
-          <CodePanel
-            file={currentFile}
-            highlightRange={highlightRange}
-            glowId={glowId}
-            isOpen={isCodePanelOpen}
-            onClose={() => setIsCodePanelOpen(false)}
-            onReopen={() => setIsCodePanelOpen(true)}
-            onLightsOn={handleLightsOn}
-          />
-        )}
-        {!currentFile && selectedRepo && (
-          <section className="code-placeholder" aria-label="Source code">
-            {fileError || "Click a citation to see the code it points to."}
-          </section>
-        )}
-        {currentFile && fileError && <div className="file-error">{fileError}</div>}
-      </div>
+          <div className="body">
+            <ChatThread
+              turns={turns}
+              activeKey={activeKey}
+              onCitationClick={handleCitationClick}
+              onAsk={handleAsk}
+              repoName={selectedRepo}
+              disabled={!isReady}
+            />
+            <section className={`explorer ${currentFile ? "has-file" : ""}`} aria-label="Code">
+              {files ? (
+                <FileTree
+                  key={selectedRepo}
+                  repoName={selectedRepo}
+                  files={files}
+                  error={filesError}
+                  currentPath={currentFile?.path}
+                  citedPaths={citedPaths}
+                  onOpenFile={handleTreeOpen}
+                />
+              ) : (
+                <div className="tree tree-waiting">{filesError || (isReady ? "Loading files…" : "Files appear once indexing finishes.")}</div>
+              )}
+              {currentFile ? (
+                <CodePanel
+                  file={currentFile}
+                  highlightRange={highlightRange}
+                  glowId={glowId}
+                  onClose={() => {
+                    setCurrentFile(null);
+                    setActiveKey(null);
+                  }}
+                  onLightsOn={handleLightsOn}
+                />
+              ) : (
+                <div className="code-placeholder">Pick a file on the left, or click a citation to see the lines it points to.</div>
+              )}
+              {fileError && <div className="file-error">{fileError}</div>}
+            </section>
+          </div>
+        </div>
+      )}
+      {view === "revealing" && (
+        <div
+          className="reveal-ring"
+          aria-hidden="true"
+          style={{ "--ox": `${origin.x}px`, "--oy": `${origin.y}px`, "--or": `${origin.r}px` }}
+        />
+      )}
     </div>
   );
 }

@@ -14,6 +14,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import subprocess
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -23,6 +25,7 @@ from backend.schemas import (
     AddRepoResponse,
     AskRequest,
     FileContentResponse,
+    RepoFilesResponse,
     RepoStatusResponse,
 )
 from script.answer_engine import EngineAnswer, answer_question
@@ -100,3 +103,31 @@ def get_file(repo_name: str, path: str = Query(...)) -> FileContentResponse:
         raise HTTPException(status_code=404, detail=str(e))
 
     return FileContentResponse(path=path, content=content, total_lines=content.count("\n") + 1)
+
+
+# Binary files can't be shown in the code panel, so the file browser leaves them out.
+BINARY_EXTENSIONS = {
+    ".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg", ".webp", ".pdf", ".zip", ".gz",
+    ".tar", ".whl", ".woff", ".woff2", ".ttf", ".otf", ".pyc", ".so", ".dylib", ".bin",
+}
+
+
+@app.get("/repos/{repo_name}/files", response_model=RepoFilesResponse)
+def list_files(repo_name: str) -> RepoFilesResponse:
+    """Every text file git tracks in the repo, for the file browser.
+    `git ls-files` skips .git/, build output and anything .gitignore'd."""
+    repo_index = get_repo_index(repo_name)
+    if repo_index is None:
+        raise HTTPException(status_code=404, detail=f"Repo '{repo_name}' is not indexed yet")
+
+    result = subprocess.run(
+        ["git", "ls-files"], cwd=repo_index.repo_path, capture_output=True, text=True
+    )
+    if result.returncode != 0:
+        raise HTTPException(status_code=500, detail=f"git ls-files failed: {result.stderr.strip()}")
+
+    files = [
+        f for f in result.stdout.splitlines()
+        if Path(f).suffix.lower() not in BINARY_EXTENSIONS
+    ]
+    return RepoFilesResponse(files=sorted(files))

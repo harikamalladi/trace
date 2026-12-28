@@ -1,0 +1,119 @@
+.tree {
+  width: 15rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--seam);
+  background: var(--scene);
+}
+
+.tree-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem 0.6rem;
+}
+
+.tree-repo {
+  font-weight: 500;
+}
+
+.tree-count {
+  color: var(--fog);
+  font-size: var(--t-xs);
+}
+
+.tree-list,
+.tree-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-list {
+  flex: 1;
+  overflow: auto;
+  padding-bottom: 2rem;
+}
+
+.tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.22rem 0.8rem 0.22rem calc(1rem + var(--depth) * 0.85rem);
+  border: none;
+  background: none;
+  color: var(--fog);
+  font-size: var(--t-s);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tree-row:hover {
+  color: var(--chalk);
+  background: rgba(217, 226, 241, 0.04);
+}
+
+.tree-dir {
+  color: var(--chalk);
+}
+
+.tree-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid currentColor;
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+  opacity: 0.6;
+  transition: transform 140ms;
+  flex-shrink: 0;
+}
+
+.tree-dir[aria-expanded="true"] .tree-caret {
+  transform: rotate(90deg);
+}
+
+.tree-file {
+  padding-left: calc(1.65rem + var(--depth) * 0.85rem);
+  font-family: var(--font-code);
+  font-size: var(--t-xs);
+}
+
+/* the file you're in: amber, like every other "where you are" marker */
+.tree-file.is-current {
+  color: var(--sodium);
+  background: rgba(255, 179, 71, 0.07);
+}
+
+.tree-file.is-current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--sodium);
+}
+
+/* a file an answer cited: a speck of luminol */
+.tree-cited {
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--luminol);
+  box-shadow: 0 0 6px rgba(92, 225, 255, 0.7);
+  flex-shrink: 0;
+}
+
+.tree-error {
+  margin: 0;
+  padding: 0 1rem;
+  color: #ff8a8a;
+  font-size: var(--t-s);
+}

@@ -45,3 +45,7 @@ class FileContentResponse(BaseModel):
     path: str
     content: str
     total_lines: int
+
+
+class RepoFilesResponse(BaseModel):
+    files: list[str]  # repo-relative paths, sorted
