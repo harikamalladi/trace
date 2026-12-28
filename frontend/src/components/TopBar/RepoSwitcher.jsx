@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { displayName } from "../../repoName";
 import "./RepoSwitcher.css";
 
 export default function RepoSwitcher({ repos, selectedRepo, onSelectRepo, onAddRepo }) {
@@ -43,7 +44,7 @@ export default function RepoSwitcher({ repos, selectedRepo, onSelectRepo, onAddR
   return (
     <div className="repo-switcher" ref={ref}>
       <button className="repo-button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
-        {selectedRepo || "add a repo"}
+        {selectedRepo ? displayName(selectedRepo) : "add a repo"}
         <svg className={`chev ${open ? "chev-open" : ""}`} width="10" height="10" viewBox="0 0 16 16" fill="none">
           <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
@@ -59,7 +60,7 @@ export default function RepoSwitcher({ repos, selectedRepo, onSelectRepo, onAddR
                 setOpen(false);
               }}
             >
-              {r.repo_name}
+              {displayName(r.repo_name)}
             </button>
           ))}
 

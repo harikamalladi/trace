@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { displayName } from "../../repoName";
 import "./Landing.css";
 
 // The front door: a big wordmark, one box for a repo URL, and the repos
@@ -61,7 +62,7 @@ export default function Landing({ repos, error: serverError, onAdd, onOpen, isLe
             <span>Already indexed</span>
             {repos.map((r) => (
               <button key={r.repo_name} onClick={() => onOpen(r.repo_name, dotCenter())}>
-                {r.repo_name}
+                {displayName(r.repo_name)}
               </button>
             ))}
           </div>

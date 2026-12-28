@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { displayName } from "../../repoName";
 import Turn from "./Turn";
 import Composer from "./Composer";
 import "./ChatThread.css";
@@ -24,7 +25,7 @@ export default function ChatThread({ turns, activeKey, onCitationClick, onAsk, r
       <div className="thread-scroll" ref={scrollRef}>
         {turns.length === 0 && (
           <div className="thread-empty">
-            <h2>What do you want to know about {repoName}?</h2>
+            <h2>What do you want to know about {displayName(repoName)}?</h2>
             <p>Trace reads the code to answer, then shows you the lines it used.</p>
             <ul>
               {STARTERS.map((q) => (

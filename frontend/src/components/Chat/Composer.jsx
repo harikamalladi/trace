@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { displayName } from "../../repoName";
 import "./Composer.css";
 
 export default function Composer({ onSubmit, repoName, disabled }) {
@@ -29,7 +30,7 @@ export default function Composer({ onSubmit, repoName, disabled }) {
           aria-label="Your question"
           rows={1}
           disabled={disabled}
-          placeholder={disabled ? "Waiting for indexing to finish…" : `Ask about ${repoName}`}
+          placeholder={disabled ? "Waiting for indexing to finish…" : `Ask about ${displayName(repoName)}`}
           value={value}
           onChange={(e) => {
             setValue(e.target.value);

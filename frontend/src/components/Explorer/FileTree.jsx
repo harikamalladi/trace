@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { displayName } from "../../repoName";
 import "./FileTree.css";
 
 // Turns ["src/click/core.py", "README.md"] into nested folders.
@@ -96,9 +97,9 @@ export default function FileTree({ width, repoName, files, error, currentPath, c
   }
 
   return (
-    <nav className="tree" style={{ width }} aria-label={`Files in ${repoName}`}>
+    <nav className="tree" style={{ width }} aria-label={`Files in ${displayName(repoName)}`}>
       <div className="tree-head">
-        <span className="tree-repo">{repoName}</span>
+        <span className="tree-repo">{displayName(repoName)}</span>
         <span className="tree-count">{files.length} files</span>
       </div>
       {error ? (

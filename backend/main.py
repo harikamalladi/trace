@@ -79,8 +79,12 @@ def add_repo(body: AddRepoRequest, request: Request) -> AddRepoResponse:
             status_code=400,
             detail="Paste a public GitHub repo link, like https://github.com/pallets/click",
         )
+    try:
+        name = repo_name_from_url(url)
+    except ValueError as e:
+        raise HTTPException(status_code=409, detail=str(e))
     # Re-opening a repo that's already here costs nothing, so only new ones count.
-    if state.get_progress(repo_name_from_url(url)) is None:
+    if state.get_progress(name) is None:
         new_repos_limiter.check(request)
     repo_name = state.start_indexing(url)
     return AddRepoResponse(repo_name=repo_name, status="cloning")
