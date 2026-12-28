@@ -37,7 +37,7 @@ export default function Landing({ repos, error: serverError, onAdd, onOpen, isLe
           <span className="landing-dot" ref={dotRef} aria-hidden="true" />
         </h1>
         <p className="landing-pitch">
-          Point it at a Python repo on GitHub and ask anything.
+          Point it at a repo on GitHub and ask anything.
         </p>
 
         <form className="landing-form" onSubmit={handleSubmit}>
