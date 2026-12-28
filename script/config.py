@@ -14,5 +14,5 @@ EMBED_MODEL = "gemini-embedding-001"  # chunks and questions
 # Grades answers in eval/eval.py. Ideally a stronger model than the one being
 # graded, but gemini-flash-latest was overloaded (constant 503s) on the free
 # tier, so the judge is the same model; the hand spot-check guards against it
-# being lenient on its own answers. See DECISIONS.md.
+# being lenient on its own answers.
 JUDGE_MODEL = "gemini-flash-lite-latest"
