@@ -77,8 +77,8 @@ the time. No answer was graded wrong. Answers were graded by Gemini against the 
 answers, and a hand check agreed.
 
 The eval also drove the fixes. The first run found the right lines 80% of the time and answered
-"who calls X" questions 0% correctly. After the fixes it was 97% and 75%. The full story is in
-[DECISIONS.md](DECISIONS.md).
+"who calls X" questions 0% correctly. After the fixes it was 97% and 75%. What the fixes were is
+below, under "How it was built".
 
 ## What's next
 
@@ -141,7 +141,6 @@ The live demo runs the Docker image on Render and the frontend on Vercel.
 - **Safety:** code from a repo is treated as data, never as instructions. This is tested with
   planted comments that say "ignore all previous instructions". The agent's tools can't read
   outside the repo.
-- Every choice, including the wrong turns, is in [DECISIONS.md](DECISIONS.md).
 
 | Folder | |
 |---|---|
