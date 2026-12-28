@@ -227,9 +227,27 @@ The final "after" numbers are in the results table in the README.
 - Answers come back in one piece. Showing agent steps live (SSE, server-sent events) is optional
   Phase 9.
 
-### Repos are remembered in memory only (for now)
-- A backend restart forgets which repos were added, though their embeddings stay on disk, so
-  re-adding one is instant. Phase 8 rebuilds the list at startup.
+### The repo list is rebuilt at startup
+- The list of repos lives in memory, so a restart used to forget them all, even though their
+  embeddings were safe on disk.
+- Now, at startup, every cloned repo that has stored embeddings is indexed again. Unchanged
+  chunks come from the cache, so this makes no Gemini calls. Tested: click, fastapi and
+  markupsafe all came back without being re-added.
+
+### Limits for a shared free quota
+- **Per visitor (by IP address):** 30 questions an hour and 3 new repos a day. Re-opening a repo
+  that's already there is free. Going over returns "429" with when to try again ("Try again in
+  45 minutes").
+- **Why these numbers:** a question costs 1 to about 7 model calls. A new repo can cost hundreds
+  of the 1,000 daily embeddings, and that quota is shared by everyone.
+- **The IP comes from `X-Forwarded-For`** when present, because on Render every request arrives
+  through a proxy. Someone could fake that header to get a fresh allowance. That's acceptable for
+  a demo; a real product would use accounts.
+- **Counts live in memory,** so a restart resets them.
+- **Only `https://github.com/<owner>/<repo>` links are accepted.** Anything else (other hosts,
+  SSH links, text with extra commands) is refused before git runs. `GIT_TERMINAL_PROMPT=0`
+  makes a private or missing repo fail at once instead of waiting for a password.
+- **Questions must be 1 to 1,000 characters.**
 
 ### File browser
 - `GET /repos/{name}/files` lists what `git ls-files` reports, so build output and anything in
