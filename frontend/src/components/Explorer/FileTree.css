@@ -84,10 +84,10 @@
   font-size: var(--t-xs);
 }
 
-/* the file you're in: amber, like every other "where you are" marker */
+/* the file you're in: bright, no colour needed */
 .tree-file.is-current {
-  color: var(--sodium);
-  background: rgba(255, 179, 71, 0.07);
+  color: var(--chalk);
+  background: rgba(217, 226, 241, 0.07);
 }
 
 .tree-file.is-current::before {
@@ -97,7 +97,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--sodium);
+  background: var(--chalk);
 }
 
 /* a file an answer cited: a speck of luminol */

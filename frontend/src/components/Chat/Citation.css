@@ -11,12 +11,10 @@
   transition: border-color 160ms, background-color 160ms;
 }
 
-/* where the evidence lives: amber, like the path above the code */
 .cite-loc {
   font-family: var(--font-code);
   font-size: var(--t-xs);
-  color: var(--sodium);
-  opacity: 0.72;
+  color: var(--fog);
 }
 
 .cite:hover {
@@ -29,7 +27,7 @@
 }
 
 .cite[aria-pressed="true"] .cite-loc {
-  opacity: 1;
+  color: var(--chalk);
 }
 
 @media (prefers-reduced-motion: reduce) {

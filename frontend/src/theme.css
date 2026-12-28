@@ -12,7 +12,7 @@
   --chalk: #d9e2f1;     /* main text */
   --fog: #7886a0;       /* secondary text, line numbers */
   --luminol: #5ce1ff;   /* the evidence: questions, citations, the glow, Ask */
-  --sodium: #ffb347;    /* small warm touches: file path, typing outline, agent notes */
+  --sodium: #ffb347;    /* Trace at work: typing outline, the searching lamp, case notes */
 
   --luminol-wash: rgba(92, 225, 255, 0.1);
   --luminol-ring: rgba(92, 225, 255, 0.45);

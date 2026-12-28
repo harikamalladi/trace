@@ -25,7 +25,12 @@ export default function Turn({ turn, activeKey, onCitationClick }) {
     <article className="turn">
       <p className="turn-question">{turn.question}</p>
 
-      {turn.loading && <p className="turn-thinking">Searching the code…</p>}
+      {turn.loading && (
+        <p className="turn-thinking" role="status">
+          <span className="lamp" aria-hidden="true" />
+          Searching the code…
+        </p>
+      )}
 
       {turn.error && <p className="turn-error">{turn.error}</p>}
 

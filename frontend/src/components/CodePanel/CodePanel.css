@@ -16,11 +16,10 @@
   flex-shrink: 0;
 }
 
-/* where you are: a small amber touch */
 .code-path {
   font-family: var(--font-code);
   font-size: var(--t-xs);
-  color: var(--sodium);
+  color: var(--fog);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -43,3 +43,38 @@
   margin: 0;
   color: #ff8a8a;
 }
+
+/* Amber means Trace is investigating: a small lamp that pulses while it works */
+.turn-thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--sodium);
+}
+
+.lamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sodium);
+  box-shadow: 0 0 10px 2px rgba(255, 179, 71, 0.55);
+  animation: lamp 1.4s ease-in-out infinite;
+}
+
+@keyframes lamp {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp {
+    animation: none;
+  }
+}
