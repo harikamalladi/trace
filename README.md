@@ -17,6 +17,39 @@ file and lines they came from. Click a citation and the code lights up.
 
 The reasoning behind each choice is in [DECISIONS.md](DECISIONS.md).
 
+## Results
+
+30 hand-checked questions over 3 repos (click, markupsafe, fastapi): 21 lookups, 5 that span
+several files and 4 "who calls X". Each has a gold file, gold lines and a reference answer.
+"Before" is the first run, and "after" is after the fixes the eval pointed to. Details in
+[DECISIONS.md](DECISIONS.md) section 8.
+
+**Finding the code** (is the gold code among the top 5 results? Whole-class results are left
+out, because a 4,000-line class "contains" almost any line):
+
+| Search | Before | After |
+|---|---|---|
+| Meaning only (embeddings) | 87% | 93% |
+| Keywords only (BM25) | 63% | 80% |
+| **Both, merged (what Trace uses)** | **80%** | **97%** |
+
+**Answering** (correct as graded by an LLM judge; cited lines overlap the gold lines):
+
+| Mode | Correct | Partly correct | Cites the right lines | Median time | Model calls |
+|---|---|---|---|---|---|
+| Fast path only | 83% → 77% | 10% → 20% | 77% → 90% | 1.5 s | 1.0 |
+| **Fast path, agent when needed (Trace)** | **83% → 87%** | 17% → 13% | **70% → 93%** | **1.6 s** | 1.4 |
+| Agent every time | 100% → 93% | 0% → 7% | 80% → 93% | 11.4 s | 4.4 |
+
+- "Who calls X" questions went from 0% to 75% correct, now that they always go to the agent.
+- Trace uses the agent on 10% of questions, so it's nearly as fast as the fast path alone and
+  close to the always-agent mode in accuracy, at a third of the model calls.
+- No answer is graded incorrect in Trace's mode, before or after.
+- **Read small changes with care:** one question is 3.3 points, and the model doesn't give the
+  same answer every run. The drops above are all "correct" becoming "partly correct" because one
+  detail was missing; none became wrong. The median times "before" are left out because they
+  included waiting for retries.
+
 ## Run it locally
 
 Needs Python 3.12, Node.js and a free [Gemini API key](https://aistudio.google.com/apikey).
