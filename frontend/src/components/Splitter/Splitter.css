@@ -1,0 +1,52 @@
+/* 1px line you see, 9px strip you can grab */
+.splitter {
+  position: relative;
+  flex: 0 0 1px;
+  background: var(--seam);
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 5;
+}
+
+.splitter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  right: -4px;
+}
+
+.splitter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--luminol);
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.splitter:hover::after,
+.splitter:focus-visible::after,
+body.is-resizing .splitter:active::after {
+  opacity: 0.7;
+}
+
+.splitter:focus-visible {
+  outline: none;
+}
+
+/* while dragging: no text selection, resize cursor everywhere */
+body.is-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+@media (max-width: 760px) {
+  .splitter {
+    display: none;
+  }
+}

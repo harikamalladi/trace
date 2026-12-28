@@ -74,7 +74,31 @@
   flex: 60 1 0;
   min-width: 0;
   display: flex;
-  border-left: 1px solid var(--seam);
+}
+
+.tree-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--fog);
+  cursor: pointer;
+}
+
+.tree-toggle:hover {
+  color: var(--chalk);
+  background: rgba(217, 226, 241, 0.06);
+}
+
+.placeholder-head {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
 }
 
 .tree-waiting {
@@ -84,6 +108,7 @@
 }
 
 .code-placeholder {
+  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
@@ -120,7 +145,8 @@
     background: var(--scene);
     border-left: 0;
   }
-  .explorer.has-file .tree {
+  .explorer.has-file .tree,
+  .explorer .tree-toggle {
     display: none;
   }
 }

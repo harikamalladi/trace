@@ -10,7 +10,7 @@ const STARTERS = [
   "How does it handle errors?",
 ];
 
-export default function ChatThread({ turns, activeKey, onCitationClick, onAsk, repoName, disabled }) {
+export default function ChatThread({ turns, activeKey, onCitationClick, onAsk, repoName, disabled, style }) {
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function ChatThread({ turns, activeKey, onCitationClick, onAsk, r
   }, [turns.length]);
 
   return (
-    <div className="chat-col">
+    <div className="chat-col" style={style}>
       <div className="thread-scroll" ref={scrollRef}>
         {turns.length === 0 && (
           <div className="thread-empty">

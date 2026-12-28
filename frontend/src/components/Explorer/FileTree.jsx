@@ -37,7 +37,7 @@ function busiestPythonFolder(paths) {
   return best ? ancestors(`${best}/x`) : [];
 }
 
-export default function FileTree({ repoName, files, error, currentPath, citedPaths, onOpenFile }) {
+export default function FileTree({ width, repoName, files, error, currentPath, citedPaths, onOpenFile }) {
   const tree = useMemo(() => buildTree(files), [files]);
   const [opened, setOpened] = useState(() => new Set(busiestPythonFolder(files)));
 
@@ -96,7 +96,7 @@ export default function FileTree({ repoName, files, error, currentPath, citedPat
   }
 
   return (
-    <nav className="tree" aria-label={`Files in ${repoName}`}>
+    <nav className="tree" style={{ width }} aria-label={`Files in ${repoName}`}>
       <div className="tree-head">
         <span className="tree-repo">{repoName}</span>
         <span className="tree-count">{files.length} files</span>

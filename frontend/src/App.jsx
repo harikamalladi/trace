@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Landing from "./components/Landing/Landing";
 import TopBar from "./components/TopBar/TopBar";
 import ChatThread from "./components/Chat/ChatThread";
 import CodePanel from "./components/CodePanel/CodePanel";
 import FileTree from "./components/Explorer/FileTree";
+import Splitter from "./components/Splitter/Splitter";
 import { citationKey } from "./components/Chat/citationKey";
 import { listRepos, addRepo, askQuestion, getFile, listFiles } from "./api/client";
 import { useRepoStatus } from "./hooks/useRepoStatus";
@@ -29,6 +30,21 @@ function statusText(status) {
   return `${status.chunks_embedded + status.chunks_cached} chunks from ${status.files_total} files${skipped}`;
 }
 
+// Column sizes, remembered between visits.
+const CHAT_MIN = 300;
+const CODE_MIN = 360;
+const TREE_MIN = 170;
+const TREE_MAX = 480;
+const TREE_DEFAULT = 240;
+const TREE_SNAP_CLOSED = 110; // drag the file list narrower than this and it closes
+
+function stored(key, fallback) {
+  const raw = localStorage.getItem(key);
+  return raw === null ? fallback : JSON.parse(raw);
+}
+
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function App() {
@@ -47,6 +63,43 @@ export default function App() {
   const [activeKey, setActiveKey] = useState(null);
   const [glowId, setGlowId] = useState(0);
   const [fileError, setFileError] = useState(null);
+
+  const [chatWidth, setChatWidth] = useState(() => stored("trace.chatWidth", null)); // null = 40% default
+  const [treeWidth, setTreeWidth] = useState(() => stored("trace.treeWidth", TREE_DEFAULT));
+  const [isTreeOpen, setIsTreeOpen] = useState(() => stored("trace.treeOpen", true));
+  const bodyRef = useRef(null);
+  const explorerRef = useRef(null);
+  const treeWidthBeforeDrag = useRef(TREE_DEFAULT);
+
+  useEffect(() => {
+    localStorage.setItem("trace.chatWidth", JSON.stringify(chatWidth));
+    localStorage.setItem("trace.treeWidth", JSON.stringify(treeWidth));
+    localStorage.setItem("trace.treeOpen", JSON.stringify(isTreeOpen));
+  }, [chatWidth, treeWidth, isTreeOpen]);
+
+  function resizeChat(x) {
+    const body = bodyRef.current.getBoundingClientRect();
+    setChatWidth(clamp(x - body.left, CHAT_MIN, body.width - CODE_MIN));
+  }
+
+  // Dragging the file list past the snap point closes it; dragging back out reopens it.
+  function resizeTree(x) {
+    const explorer = explorerRef.current.getBoundingClientRect();
+    const width = x - explorer.left;
+    if (width < TREE_SNAP_CLOSED) {
+      setIsTreeOpen(false);
+      // reopening brings back the width it had before this drag, not the squeezed one
+      setTreeWidth(treeWidthBeforeDrag.current);
+    } else {
+      setIsTreeOpen(true);
+      // never so wide that the code itself gets squeezed out
+      setTreeWidth(clamp(width, TREE_MIN, Math.min(TREE_MAX, explorer.width - 280)));
+    }
+  }
+
+  function currentChatWidth() {
+    return chatWidth ?? bodyRef.current.querySelector(".chat-col").getBoundingClientRect().width;
+  }
 
   const status = useRepoStatus(selectedRepo);
   const turns = useMemo(() => chatsByRepo[selectedRepo] || [], [chatsByRepo, selectedRepo]);
@@ -179,6 +232,22 @@ export default function App() {
     }
   }
 
+  const treeToggle = (
+    <button
+      className="tree-toggle"
+      aria-label={isTreeOpen ? "Hide the file list" : "Show the file list"}
+      aria-expanded={isTreeOpen}
+      title={isTreeOpen ? "Hide files" : "Show files"}
+      onClick={() => setIsTreeOpen((open) => !open)}
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2" stroke="currentColor" strokeWidth="1.3" />
+        <path d="M6 3v10" stroke="currentColor" strokeWidth="1.3" />
+        {isTreeOpen && <rect x="2.6" y="3.6" width="2.6" height="8.8" rx="0.8" fill="currentColor" opacity="0.55" />}
+      </svg>
+    </button>
+  );
+
   const showLanding = view !== "workspace";
   const showWorkspace = view !== "landing";
 
@@ -208,8 +277,9 @@ export default function App() {
             onHome={goHome}
             statusText={statusText(status)}
           />
-          <div className="body">
+          <div className="body" ref={bodyRef}>
             <ChatThread
+              style={chatWidth ? { flex: `0 0 ${chatWidth}px` } : undefined}
               turns={turns}
               activeKey={activeKey}
               onCitationClick={handleCitationClick}
@@ -217,10 +287,17 @@ export default function App() {
               repoName={selectedRepo}
               disabled={!isReady}
             />
-            <section className={`explorer ${currentFile ? "has-file" : ""}`} aria-label="Code">
-              {files ? (
+            <Splitter
+              label="Resize the conversation"
+              onDrag={resizeChat}
+              onNudge={(dx) => resizeChat(bodyRef.current.getBoundingClientRect().left + currentChatWidth() + dx)}
+              onReset={() => setChatWidth(null)}
+            />
+            <section className={`explorer ${currentFile ? "has-file" : ""}`} aria-label="Code" ref={explorerRef}>
+              {!isTreeOpen ? null : files ? (
                 <FileTree
                   key={selectedRepo}
+                  width={treeWidth}
                   repoName={selectedRepo}
                   files={files}
                   error={filesError}
@@ -229,10 +306,26 @@ export default function App() {
                   onOpenFile={handleTreeOpen}
                 />
               ) : (
-                <div className="tree tree-waiting">{filesError || (isReady ? "Loading files…" : "Files appear once indexing finishes.")}</div>
+                <div className="tree tree-waiting" style={{ width: treeWidth }}>{filesError || (isReady ? "Loading files…" : "Files appear once indexing finishes.")}</div>
               )}
+              <Splitter
+                label="Resize the file list"
+                onDragStart={() => {
+                  if (isTreeOpen) treeWidthBeforeDrag.current = treeWidth;
+                }}
+                onDrag={resizeTree}
+                onNudge={(dx) => {
+                  if (!isTreeOpen) return dx > 0 && setIsTreeOpen(true);
+                  resizeTree(explorerRef.current.getBoundingClientRect().left + treeWidth + dx);
+                }}
+                onReset={() => {
+                  setIsTreeOpen(true);
+                  setTreeWidth(TREE_DEFAULT);
+                }}
+              />
               {currentFile ? (
                 <CodePanel
+                  treeToggle={treeToggle}
                   file={currentFile}
                   highlightRange={highlightRange}
                   glowId={glowId}
@@ -243,7 +336,10 @@ export default function App() {
                   onLightsOn={handleLightsOn}
                 />
               ) : (
-                <div className="code-placeholder">Pick a file on the left, or click a citation to see the lines it points to.</div>
+                <div className="code-placeholder">
+                  <div className="placeholder-head">{treeToggle}</div>
+                  <p>Pick a file on the left, or click a citation to see the lines it points to.</p>
+                </div>
               )}
               {fileError && <div className="file-error">{fileError}</div>}
             </section>

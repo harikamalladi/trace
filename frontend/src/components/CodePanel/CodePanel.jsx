@@ -15,7 +15,7 @@ function CodeText({ text }) {
   );
 }
 
-export default function CodePanel({ file, highlightRange, glowId, onClose, onLightsOn }) {
+export default function CodePanel({ file, highlightRange, glowId, treeToggle, onClose, onLightsOn }) {
   const bodyRef = useRef(null);
   const firstLitRef = useRef(null);
 
@@ -39,6 +39,7 @@ export default function CodePanel({ file, highlightRange, glowId, onClose, onLig
   return (
     <section className={`code-panel ${isDark ? "is-dark" : ""}`} aria-label="Source code">
       <div className="code-header">
+        {treeToggle}
         <span className="code-path">{file.path}</span>
         <span className="code-range">{rangeText}</span>
         {isDark && (
