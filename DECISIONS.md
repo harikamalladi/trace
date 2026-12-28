@@ -269,7 +269,8 @@ The final "after" numbers are in the results table in the README.
   - The 3 demo repos are cloned at the same commits as the eval (`eval/repos.json`), one commit
     deep.
   - The embeddings aren't in git (they're data, not code), so they're published as one file on
-    the GitHub release `demo-data` (48 MB). The build checks its sha256 fingerprint and fails on a
+    the GitHub release `demo-data` (18 MB). It was rebuilt with only the 3 demo collections, so no
+    test data or leftovers from deleted collections come along. The build checks its sha256 fingerprint and fails on a
     mismatch, instead of starting a server that would re-embed everything and use up the day's
     quota.
   - In that file, file paths were made relative and test collections were removed.
