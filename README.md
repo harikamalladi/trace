@@ -3,7 +3,10 @@
 Ask questions about an unfamiliar Python codebase and get answers that point to the exact
 file and lines they came from. Click a citation and the code lights up.
 
-<!-- Phase 10: demo GIF, live link, architecture diagram, results table -->
+**Try it:** https://trace-ten-alpha.vercel.app (the free server sleeps when idle, so the first
+visit can take about a minute to wake it).
+
+<!-- Phase 10: demo GIF, architecture diagram -->
 
 ## How it works
 
