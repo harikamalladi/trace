@@ -154,9 +154,3 @@
     transition: none;
   }
 }
-
-@media (max-width: 600px) {
-  .landing-pitch br {
-    display: none;
-  }
-}

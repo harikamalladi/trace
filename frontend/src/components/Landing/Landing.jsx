@@ -38,8 +38,6 @@ export default function Landing({ repos, error: serverError, onAdd, onOpen, isLe
         </h1>
         <p className="landing-pitch">
           Point it at a Python repo on GitHub and ask anything.
-          <br />
-          Every answer lights up the exact lines it came from.
         </p>
 
         <form className="landing-form" onSubmit={handleSubmit}>
