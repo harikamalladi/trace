@@ -23,7 +23,8 @@ function ancestors(path) {
 }
 
 // Folders of tests, docs and examples aren't where the real code lives.
-const NOT_SOURCE = /(^|\/)(tests?|docs?|examples?)(\/|$)/;
+// Same folders the indexer skips (script/indexer.py SKIP_DIRS), e.g. FastAPI's docs_src/ tutorials.
+const NOT_SOURCE = /(^|\/)(tests?|docs?|docs_src|examples?|build|dist)(\/|$)/;
 
 // Open the folder holding the most Python source files, so the real code is one glance away.
 function busiestPythonFolder(paths) {
