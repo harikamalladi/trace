@@ -8,7 +8,7 @@ Phase 8: puts the demo data in place while the server image is being built.
    download stops the build instead of starting a server that would
    quietly embed everything again and use up the free quota.
 
-The embeddings aren't in git (CLAUDE.md: chroma_store/ is data, not code),
+The embeddings aren't in git (chroma_store/ is data, not code),
 so they're published as a file on the GitHub release "demo-data".
 Any failure raises and fails the build: no silent fallbacks.
 """

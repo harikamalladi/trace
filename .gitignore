@@ -6,3 +6,9 @@ chroma_store/
 
 # Eval caches (question embeddings): regenerable, not results
 eval/cache/
+
+# Personal working files: kept on this Mac, not published
+CLAUDE.md
+PLAN.md
+.claude/
+design/
