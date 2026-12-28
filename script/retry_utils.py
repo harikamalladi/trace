@@ -8,6 +8,17 @@ import time
 
 from google.genai import errors
 
+# Total seconds spent sleeping between retries, across the whole process.
+# The eval subtracts it from latency: waiting out a 429/503 is the free
+# tier's queue, not time the engine spent answering.
+retry_sleep_seconds = 0.0
+
+
+def _sleep(delay: float) -> None:
+    global retry_sleep_seconds
+    time.sleep(delay)
+    retry_sleep_seconds += delay
+
 
 def call_with_retry(fn, max_retries: int = 5, base_delay: float = 10.0):
     """Retry on transient server overload (503) or rate limits (429)
@@ -20,10 +31,10 @@ def call_with_retry(fn, max_retries: int = 5, base_delay: float = 10.0):
                 raise
             delay = base_delay * (2**attempt)
             print(f"  ({e.code} server error, retrying in {delay:.0f}s...)")
-            time.sleep(delay)
+            _sleep(delay)
         except errors.ClientError as e:
             if e.code != 429 or attempt == max_retries - 1:
                 raise
             delay = base_delay * (2**attempt)
             print(f"  (429 rate limited, retrying in {delay:.0f}s...)")
-            time.sleep(delay)
+            _sleep(delay)

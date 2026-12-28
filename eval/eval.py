@@ -43,6 +43,7 @@ from hybrid_retrieval import bm25_ranked_ids, hybrid_search  # noqa: E402
 from paths import PROJECT_ROOT, TARGET_REPOS_DIR  # noqa: E402
 from repo_qa import CANDIDATE_POOL, TOP_K, fast_path  # noqa: E402
 from repo_registry import build_repo_index  # noqa: E402
+import retry_utils  # noqa: E402
 from retry_utils import call_with_retry  # noqa: E402
 from vector_store import chunk_id, query  # noqa: E402
 
@@ -203,6 +204,7 @@ def question_vector(client, question: str, cache: dict) -> list[float]:
 def run_retrieval(config: str, q: dict, idx, client, vec_cache: dict) -> dict:
     by_id = {chunk_id(c): c for c in idx.chunks}
     start = time.perf_counter()
+    slept_before = retry_utils.retry_sleep_seconds
 
     if config in ("semantic", "hybrid"):
         q_vec = question_vector(client, q["question"], vec_cache)
@@ -219,7 +221,8 @@ def run_retrieval(config: str, q: dict, idx, client, vec_cache: dict) -> dict:
     else:
         top = [c for _, c in hybrid_search(semantic_ids, bm25_ids, idx.chunks, top_k=TOP_K)]
 
-    latency = time.perf_counter() - start
+    # retry waits (429/503 backoff) are the free tier's queue, not search time
+    latency = time.perf_counter() - start - (retry_utils.retry_sleep_seconds - slept_before)
     spans = [
         {"file": normalize_file(c.file, q["repo"]), "start": c.lineno, "end": c.end_lineno, "name": c.name, "type": c.type}
         for c in top
@@ -240,6 +243,7 @@ def run_answer(config: str, q: dict, idx, raw_client, vec_cache: dict) -> dict:
     stats = CallStats()
     client = CountingClient(raw_client, stats, vec_cache)
     start = time.perf_counter()
+    slept_before = retry_utils.retry_sleep_seconds
 
     sufficient = None
     if config == "fast_only":
@@ -254,7 +258,8 @@ def run_answer(config: str, q: dict, idx, raw_client, vec_cache: dict) -> dict:
         result = escalated_path(client, q["question"], str(idx.repo_path))
         answer, citations, path = result.answer, result.citations, result.path
 
-    latency = time.perf_counter() - start - stats.paced_seconds
+    retry_slept = retry_utils.retry_sleep_seconds - slept_before
+    latency = time.perf_counter() - start - stats.paced_seconds - retry_slept
     llm_calls, embed_calls = stats.llm_calls, stats.embed_calls
 
     spans = [
@@ -271,6 +276,7 @@ def run_answer(config: str, q: dict, idx, raw_client, vec_cache: dict) -> dict:
         "escalated": path == "escalated",
         "fast_said_sufficient": sufficient,
         "latency_s": round(latency, 2),
+        "retry_wait_s": round(retry_slept, 1),  # left out of latency, kept visible here
         "llm_calls": llm_calls,
         "embed_calls": embed_calls,
         "answer": answer,
