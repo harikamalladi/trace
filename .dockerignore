@@ -1,0 +1,11 @@
+.venv/
+.env
+frontend/
+target_repos/
+chroma_store/
+eval/results/
+eval/cache/
+design/
+**/__pycache__/
+.git/
+.claude/

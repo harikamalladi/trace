@@ -263,6 +263,28 @@ The final "after" numbers are in the results table in the README.
   chunks come from the cache, so this makes no Gemini calls. Tested: click, fastapi and
   markupsafe all came back without being re-added.
 
+### Deployment: one Docker container on Render, the frontend on Vercel
+- **Backend:** a Docker image (a sealed package of the app plus everything it needs to run). It
+  holds the demo repos and their stored embeddings, so the server starts ready.
+  - The 3 demo repos are cloned at the same commits as the eval (`eval/repos.json`), one commit
+    deep.
+  - The embeddings aren't in git (they're data, not code), so they're published as one file on
+    the GitHub release `demo-data` (48 MB). The build checks its sha256 fingerprint and fails on a
+    mismatch, instead of starting a server that would re-embed everything and use up the day's
+    quota.
+  - In that file, file paths were made relative and test collections were removed.
+- **Tested locally in Docker:**
+  - all 1,204 chunks came from storage, 0 embedded
+  - a question was answered with the right citation
+  - memory was 175 MB (Render's free plan allows 512 MB)
+  - the server runs as an ordinary user, not root
+  - the key comes from an environment variable only; `.env` is never copied in
+- **Frontend:** a static build. `VITE_API_BASE` tells it where the backend lives. The backend
+  only accepts browser requests from the sites in `ALLOWED_ORIGINS`.
+- **Accepted downsides of the free plan:** the server sleeps after 15 idle minutes, so the
+  first visit takes about a minute. Its disk is wiped on every restart, so repos that visitors
+  add disappear; the demo repos come back because they're in the image.
+
 ### Limits for a shared free quota
 - **Per visitor (by IP address):** 30 questions an hour and 3 new repos a day. Re-opening a repo
   that's already there is free. Going over returns "429" with when to try again ("Try again in

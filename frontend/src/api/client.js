@@ -1,9 +1,10 @@
 // Phase 17: thin wrappers around the real FastAPI backend (Phase 15).
-// Every call goes through "/api/..." — Vite's dev proxy (vite.config.js)
-// forwards that to http://localhost:8000 so the browser never makes a
-// cross-origin request at all.
+// Locally every call goes through "/api/...", which Vite's dev proxy
+// (vite.config.js) forwards to the backend on port 8000. The deployed site
+// has no proxy, so its build sets VITE_API_BASE to the backend's address,
+// e.g. https://trace-api.onrender.com (set in Vercel's settings).
 
-const BASE = "/api";
+const BASE = import.meta.env.VITE_API_BASE || "/api";
 
 async function handleResponse(response) {
   if (!response.ok) {

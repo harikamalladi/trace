@@ -14,6 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import os
 import re
 import subprocess
 from contextlib import asynccontextmanager
@@ -49,9 +50,14 @@ app = FastAPI(title="Trace API", lifespan=lifespan)
 # Public GitHub repos only: https://github.com/<owner>/<repo>, optionally ending in .git or /
 GITHUB_URL = re.compile(r"^https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+?(\.git)?/?$")
 
+# Which websites may call this API from a browser. Locally that's the Vite
+# dev server; when deployed, ALLOWED_ORIGINS holds the live site's address
+# (comma-separated if several), e.g. https://trace.vercel.app
+ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:5174").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[o.strip().rstrip("/") for o in ALLOWED_ORIGINS if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
