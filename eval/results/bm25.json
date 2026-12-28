@@ -36,11 +36,11 @@
           "type": "class"
         },
         {
-          "file": "src/click/termui.py",
-          "start": 993,
-          "end": 1024,
-          "name": "pause",
-          "type": "function"
+          "file": "src/click/exceptions.py",
+          "start": 57,
+          "end": 65,
+          "name": "ClickException.show",
+          "type": "method"
         }
       ],
       "latency_s": 0.0
@@ -206,17 +206,17 @@
         },
         {
           "file": "src/click/types.py",
+          "start": 602,
+          "end": 618,
+          "name": "types module-level code",
+          "type": "module"
+        },
+        {
+          "file": "src/click/types.py",
           "start": 655,
           "end": 686,
           "name": "_NumberRangeBase.convert",
           "type": "method"
-        },
-        {
-          "file": "src/click/types.py",
-          "start": 621,
-          "end": 629,
-          "name": "_NumberRangeBase",
-          "type": "class"
         }
       ],
       "latency_s": 0.0
@@ -368,6 +368,13 @@
         },
         {
           "file": "src/click/termui.py",
+          "start": 30,
+          "end": 58,
+          "name": "V, visible_prompt_func, _ansi_colors, ...",
+          "type": "module"
+        },
+        {
+          "file": "src/click/termui.py",
           "start": 780,
           "end": 811,
           "name": "secho",
@@ -378,13 +385,6 @@
           "start": 790,
           "end": 810,
           "name": "Context.lookup_default",
-          "type": "method"
-        },
-        {
-          "file": "src/click/core.py",
-          "start": 574,
-          "end": 609,
-          "name": "Context.scope",
           "type": "method"
         },
         {
@@ -455,6 +455,20 @@
           "type": "function"
         },
         {
+          "file": "setup.py",
+          "start": 12,
+          "end": 12,
+          "name": "ext_modules",
+          "type": "module"
+        },
+        {
+          "file": "bench.py",
+          "start": 4,
+          "end": 30,
+          "name": "bench module-level code",
+          "type": "module"
+        },
+        {
           "file": "src/markupsafe/__init__.py",
           "start": 267,
           "end": 268,
@@ -467,20 +481,6 @@
           "end": 45,
           "name": "escape",
           "type": "function"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 188,
-          "end": 197,
-          "name": "Markup.unescape",
-          "type": "method"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 345,
-          "end": 347,
-          "name": "EscapeFormatter.__init__",
-          "type": "method"
         }
       ],
       "latency_s": 0.0
@@ -609,9 +609,9 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 142,
-          "end": 146,
-          "name": "Markup.__radd__",
+          "start": 199,
+          "end": 238,
+          "name": "Markup.striptags",
           "type": "method"
         }
       ],
@@ -858,6 +858,13 @@
           "type": "function"
         },
         {
+          "file": "bench.py",
+          "start": 4,
+          "end": 30,
+          "name": "bench module-level code",
+          "type": "module"
+        },
+        {
           "file": "src/markupsafe/__init__.py",
           "start": 84,
           "end": 120,
@@ -869,13 +876,6 @@
           "start": 24,
           "end": 45,
           "name": "escape",
-          "type": "function"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 64,
-          "end": 81,
-          "name": "soft_str",
           "type": "function"
         }
       ],
@@ -1048,11 +1048,11 @@
           "type": "method"
         },
         {
-          "file": "fastapi/routing.py",
-          "start": 414,
-          "end": 829,
-          "name": "get_request_handler",
-          "type": "function"
+          "file": "fastapi/applications.py",
+          "start": 1794,
+          "end": 2191,
+          "name": "FastAPI.get",
+          "type": "method"
         }
       ],
       "latency_s": 0.0
@@ -1291,13 +1291,6 @@
           "type": "function"
         },
         {
-          "file": "fastapi/encoders.py",
-          "start": 115,
-          "end": 123,
-          "name": "generate_encoders_by_class_tuples",
-          "type": "function"
-        },
-        {
           "file": "fastapi/exception_handlers.py",
           "start": 20,
           "end": 26,
@@ -1309,6 +1302,13 @@
           "start": 29,
           "end": 34,
           "name": "websocket_request_validation_exception_handler",
+          "type": "function"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 115,
+          "end": 123,
+          "name": "generate_encoders_by_class_tuples",
           "type": "function"
         },
         {

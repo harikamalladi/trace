@@ -59,13 +59,6 @@
           "type": "function"
         },
         {
-          "file": "src/click/termui.py",
-          "start": 768,
-          "end": 777,
-          "name": "unstyle",
-          "type": "function"
-        },
-        {
           "file": "src/click/_termui_impl.py",
           "start": 383,
           "end": 395,
@@ -73,11 +66,11 @@
           "type": "class"
         },
         {
-          "file": "src/click/exceptions.py",
-          "start": 35,
-          "end": 42,
-          "name": "ClickException",
-          "type": "class"
+          "file": "src/click/_termui_impl.py",
+          "start": 880,
+          "end": 972,
+          "name": "_termui_impl module-level code",
+          "type": "module"
         },
         {
           "file": "src/click/termui.py",
@@ -85,6 +78,13 @@
           "end": 105,
           "name": "_readline_prompt",
           "type": "function"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "start": 35,
+          "end": 42,
+          "name": "ClickException",
+          "type": "class"
         }
       ],
       "latency_s": 0.02
@@ -206,16 +206,16 @@
         },
         {
           "file": "src/click/types.py",
-          "start": 655,
-          "end": 686,
-          "name": "_NumberRangeBase.convert",
+          "start": 689,
+          "end": 704,
+          "name": "_NumberRangeBase._clamp",
           "type": "method"
         },
         {
           "file": "src/click/types.py",
-          "start": 689,
-          "end": 704,
-          "name": "_NumberRangeBase._clamp",
+          "start": 655,
+          "end": 686,
+          "name": "_NumberRangeBase.convert",
           "type": "method"
         }
       ],
@@ -249,11 +249,11 @@
           "type": "method"
         },
         {
-          "file": "src/click/core.py",
-          "start": 653,
-          "end": 680,
-          "name": "Context.with_resource",
-          "type": "method"
+          "file": "src/click/exceptions.py",
+          "start": 366,
+          "end": 375,
+          "name": "Exit",
+          "type": "class"
         },
         {
           "file": "src/click/termui.py",
@@ -367,6 +367,13 @@
           "type": "function"
         },
         {
+          "file": "src/click/_compat.py",
+          "start": 575,
+          "end": 590,
+          "name": "_default_text_stdin, _default_text_stdout, _default_text_stderr, ...",
+          "type": "module"
+        },
+        {
           "file": "src/click/termui.py",
           "start": 780,
           "end": 811,
@@ -374,25 +381,18 @@
           "type": "function"
         },
         {
+          "file": "src/click/termui.py",
+          "start": 30,
+          "end": 58,
+          "name": "V, visible_prompt_func, _ansi_colors, ...",
+          "type": "module"
+        },
+        {
           "file": "src/click/types.py",
           "start": 293,
           "end": 294,
           "name": "StringParamType",
           "type": "class"
-        },
-        {
-          "file": "src/click/types.py",
-          "start": 296,
-          "end": 312,
-          "name": "StringParamType.convert",
-          "type": "method"
-        },
-        {
-          "file": "src/click/core.py",
-          "start": 790,
-          "end": 810,
-          "name": "Context.lookup_default",
-          "type": "method"
         }
       ],
       "latency_s": 0.02
@@ -469,18 +469,18 @@
           "type": "method"
         },
         {
+          "file": "setup.py",
+          "start": 12,
+          "end": 12,
+          "name": "ext_modules",
+          "type": "module"
+        },
+        {
           "file": "src/markupsafe/__init__.py",
           "start": 188,
           "end": 197,
           "name": "Markup.unescape",
           "type": "method"
-        },
-        {
-          "file": "src/markupsafe/__init__.py",
-          "start": 342,
-          "end": 343,
-          "name": "EscapeFormatter",
-          "type": "class"
         }
       ],
       "latency_s": 0.0
@@ -602,17 +602,17 @@
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 379,
-          "end": 380,
-          "name": "_MarkupEscapeHelper.__str__",
+          "start": 21,
+          "end": 21,
+          "name": "_TPEscape.__call__",
           "type": "method"
         },
         {
           "file": "src/markupsafe/__init__.py",
-          "start": 188,
-          "end": 197,
-          "name": "Markup.unescape",
-          "type": "method"
+          "start": 48,
+          "end": 61,
+          "name": "escape_silent",
+          "type": "function"
         }
       ],
       "latency_s": 0.0
@@ -1020,13 +1020,6 @@
       "line_hit_without_class_chunks": true,
       "top_chunks": [
         {
-          "file": "fastapi/routing.py",
-          "start": 414,
-          "end": 829,
-          "name": "get_request_handler",
-          "type": "function"
-        },
-        {
           "file": "fastapi/exceptions.py",
           "start": 234,
           "end": 234,
@@ -1053,6 +1046,13 @@
           "end": 83,
           "name": "HTTPException.__init__",
           "type": "method"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "start": 212,
+          "end": 212,
+          "name": "RequestValidationError",
+          "type": "class"
         }
       ],
       "latency_s": 0.01
@@ -1085,10 +1085,10 @@
           "type": "class"
         },
         {
-          "file": "fastapi/applications.py",
-          "start": 5085,
-          "end": 5130,
-          "name": "FastAPI.exception_handler",
+          "file": "fastapi/_body_limit.py",
+          "start": 65,
+          "end": 71,
+          "name": "_BodyLimitExceptionMiddleware.__call__",
           "type": "method"
         },
         {
@@ -1254,6 +1254,13 @@
           "type": "function"
         },
         {
+          "file": "fastapi/encoders.py",
+          "start": 84,
+          "end": 112,
+          "name": "ENCODERS_BY_TYPE",
+          "type": "module"
+        },
+        {
           "file": "fastapi/exception_handlers.py",
           "start": 20,
           "end": 26,
@@ -1262,17 +1269,10 @@
         },
         {
           "file": "fastapi/encoders.py",
-          "start": 59,
-          "end": 81,
-          "name": "decimal_encoder",
-          "type": "function"
-        },
-        {
-          "file": "fastapi/_compat/v2.py",
-          "start": 57,
-          "end": 59,
-          "name": "GenerateJsonSchema",
-          "type": "class"
+          "start": 34,
+          "end": 49,
+          "name": "encoders module-level code",
+          "type": "module"
         }
       ],
       "latency_s": 0.01
@@ -1291,11 +1291,18 @@
           "type": "function"
         },
         {
-          "file": "fastapi/routing.py",
-          "start": 337,
-          "end": 377,
-          "name": "serialize_response",
-          "type": "function"
+          "file": "fastapi/encoders.py",
+          "start": 84,
+          "end": 112,
+          "name": "ENCODERS_BY_TYPE",
+          "type": "module"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 126,
+          "end": 126,
+          "name": "encoders_by_class_tuples",
+          "type": "module"
         },
         {
           "file": "fastapi/exception_handlers.py",
@@ -1305,18 +1312,11 @@
           "type": "function"
         },
         {
-          "file": "fastapi/encoders.py",
-          "start": 115,
-          "end": 123,
-          "name": "generate_encoders_by_class_tuples",
+          "file": "fastapi/routing.py",
+          "start": 337,
+          "end": 377,
+          "name": "serialize_response",
           "type": "function"
-        },
-        {
-          "file": "fastapi/responses.py",
-          "start": 16,
-          "end": 16,
-          "name": "_UjsonModule",
-          "type": "class"
         }
       ],
       "latency_s": 0.01

@@ -52,11 +52,25 @@
       "line_hit_without_class_chunks": true,
       "top_chunks": [
         {
+          "file": "src/click/_termui_impl.py",
+          "start": 880,
+          "end": 972,
+          "name": "_termui_impl module-level code",
+          "type": "module"
+        },
+        {
           "file": "src/click/exceptions.py",
           "start": 35,
           "end": 42,
           "name": "ClickException",
           "type": "class"
+        },
+        {
+          "file": "src/click/termui.py",
+          "start": 30,
+          "end": 58,
+          "name": "V, visible_prompt_func, _ansi_colors, ...",
+          "type": "module"
         },
         {
           "file": "src/click/utils.py",
@@ -70,20 +84,6 @@
           "start": 491,
           "end": 492,
           "name": "strip_ansi",
-          "type": "function"
-        },
-        {
-          "file": "src/click/_compat.py",
-          "start": 502,
-          "end": 513,
-          "name": "should_strip_ansi",
-          "type": "function"
-        },
-        {
-          "file": "src/click/termui.py",
-          "start": 768,
-          "end": 777,
-          "name": "unstyle",
           "type": "function"
         }
       ],
@@ -124,11 +124,11 @@
           "type": "method"
         },
         {
-          "file": "src/click/types.py",
-          "start": 808,
-          "end": 842,
-          "name": "BoolParamType",
-          "type": "class"
+          "file": "src/click/_termui_impl.py",
+          "start": 880,
+          "end": 972,
+          "name": "_termui_impl module-level code",
+          "type": "module"
         }
       ],
       "latency_s": 0.0
@@ -293,18 +293,18 @@
           "type": "method"
         },
         {
+          "file": "src/click/_utils.py",
+          "start": 34,
+          "end": 34,
+          "name": "FLAG_NEEDS_VALUE",
+          "type": "module"
+        },
+        {
           "file": "src/click/shell_completion.py",
           "start": 639,
           "end": 659,
           "name": "_is_incomplete_argument",
           "type": "function"
-        },
-        {
-          "file": "src/click/core.py",
-          "start": 2215,
-          "end": 2325,
-          "name": "Parameter",
-          "type": "class"
         }
       ],
       "latency_s": 0.0
@@ -330,6 +330,13 @@
           "type": "class"
         },
         {
+          "file": "src/click/decorators.py",
+          "start": 133,
+          "end": 133,
+          "name": "CmdType",
+          "type": "module"
+        },
+        {
           "file": "src/click/core.py",
           "start": 2507,
           "end": 2507,
@@ -342,13 +349,6 @@
           "end": 1866,
           "name": "Group.command",
           "type": "method"
-        },
-        {
-          "file": "src/click/decorators.py",
-          "start": 168,
-          "end": 255,
-          "name": "command",
-          "type": "function"
         }
       ],
       "latency_s": 0.0
@@ -367,6 +367,13 @@
           "type": "function"
         },
         {
+          "file": "src/click/_compat.py",
+          "start": 575,
+          "end": 590,
+          "name": "_default_text_stdin, _default_text_stdout, _default_text_stderr, ...",
+          "type": "module"
+        },
+        {
           "file": "src/click/types.py",
           "start": 293,
           "end": 294,
@@ -381,18 +388,11 @@
           "type": "method"
         },
         {
-          "file": "src/click/utils.py",
-          "start": 442,
-          "end": 481,
-          "name": "format_filename",
-          "type": "function"
-        },
-        {
-          "file": "src/click/termui.py",
-          "start": 641,
-          "end": 765,
-          "name": "style",
-          "type": "function"
+          "file": "src/click/_winconsole.py",
+          "start": 252,
+          "end": 256,
+          "name": "_stream_factories",
+          "type": "module"
         }
       ],
       "latency_s": 0.0
@@ -432,11 +432,11 @@
           "type": "function"
         },
         {
-          "file": "src/click/core.py",
-          "start": 554,
-          "end": 557,
-          "name": "Context.__enter__",
-          "type": "method"
+          "file": "src/click/decorators.py",
+          "start": 133,
+          "end": 133,
+          "name": "CmdType",
+          "type": "module"
         }
       ],
       "latency_s": 0.0
@@ -954,17 +954,17 @@
         },
         {
           "file": "fastapi/responses.py",
+          "start": 27,
+          "end": 36,
+          "name": "responses module-level code",
+          "type": "module"
+        },
+        {
+          "file": "fastapi/responses.py",
           "start": 78,
           "end": 92,
           "name": "ORJSONResponse",
           "type": "class"
-        },
-        {
-          "file": "fastapi/encoders.py",
-          "start": 129,
-          "end": 366,
-          "name": "jsonable_encoder",
-          "type": "function"
         }
       ],
       "latency_s": 0.0
@@ -997,18 +997,18 @@
           "type": "function"
         },
         {
+          "file": "fastapi/concurrency.py",
+          "start": 16,
+          "end": 16,
+          "name": "_T",
+          "type": "module"
+        },
+        {
           "file": "fastapi/routing.py",
           "start": 2412,
           "end": 2414,
           "name": "_FrontendRoute.handle",
           "type": "method"
-        },
-        {
-          "file": "fastapi/routing.py",
-          "start": 275,
-          "end": 284,
-          "name": "_DefaultLifespan",
-          "type": "class"
         }
       ],
       "latency_s": 0.0
@@ -1224,11 +1224,11 @@
           "type": "class"
         },
         {
-          "file": "fastapi/concurrency.py",
-          "start": 65,
-          "end": 80,
-          "name": "_asynccontextmanager_with_shielded_exit",
-          "type": "function"
+          "file": "fastapi/dependencies/utils.py",
+          "start": 343,
+          "end": 345,
+          "name": "_parameter_limits",
+          "type": "module"
         }
       ],
       "latency_s": 0.0
@@ -1247,31 +1247,31 @@
           "type": "function"
         },
         {
+          "file": "fastapi/encoders.py",
+          "start": 84,
+          "end": 112,
+          "name": "ENCODERS_BY_TYPE",
+          "type": "module"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 34,
+          "end": 49,
+          "name": "encoders module-level code",
+          "type": "module"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 126,
+          "end": 126,
+          "name": "encoders_by_class_tuples",
+          "type": "module"
+        },
+        {
           "file": "fastapi/routing.py",
           "start": 337,
           "end": 377,
           "name": "serialize_response",
-          "type": "function"
-        },
-        {
-          "file": "fastapi/_compat/v2.py",
-          "start": 57,
-          "end": 59,
-          "name": "GenerateJsonSchema",
-          "type": "class"
-        },
-        {
-          "file": "fastapi/_compat/v2.py",
-          "start": 215,
-          "end": 239,
-          "name": "ModelField.serialize_json",
-          "type": "method"
-        },
-        {
-          "file": "fastapi/encoders.py",
-          "start": 53,
-          "end": 54,
-          "name": "isoformat",
           "type": "function"
         }
       ],
@@ -1291,32 +1291,32 @@
           "type": "function"
         },
         {
+          "file": "fastapi/encoders.py",
+          "start": 126,
+          "end": 126,
+          "name": "encoders_by_class_tuples",
+          "type": "module"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 84,
+          "end": 112,
+          "name": "ENCODERS_BY_TYPE",
+          "type": "module"
+        },
+        {
+          "file": "fastapi/encoders.py",
+          "start": 34,
+          "end": 49,
+          "name": "encoders module-level code",
+          "type": "module"
+        },
+        {
           "file": "fastapi/routing.py",
           "start": 337,
           "end": 377,
           "name": "serialize_response",
           "type": "function"
-        },
-        {
-          "file": "fastapi/responses.py",
-          "start": 16,
-          "end": 16,
-          "name": "_UjsonModule",
-          "type": "class"
-        },
-        {
-          "file": "fastapi/responses.py",
-          "start": 17,
-          "end": 17,
-          "name": "_UjsonModule.dumps",
-          "type": "method"
-        },
-        {
-          "file": "fastapi/responses.py",
-          "start": 24,
-          "end": 24,
-          "name": "_OrjsonModule.dumps",
-          "type": "method"
         }
       ],
       "latency_s": 0.0

@@ -31,6 +31,15 @@ The final "after" numbers are in the results table in the README.
 - **Why:** `docs_src/` holds hundreds of tiny tutorial snippets. Without skipping it, they used up
   the 40-file budget before the real `fastapi/` package was reached.
 
+### Repos are stored by name, with the owner only when needed
+- **Problem:** `github.com/pallets/click` and `github.com/someone-else/click` both became `click`,
+  and the second one silently reused the first one's clone, so answers came from the wrong repo.
+- **Chose:** keep the plain name when it's free or the existing clone came from the same URL
+  (checked with `git config remote.origin.url`). Otherwise use `owner__repo`, shown as
+  `owner/repo` in the app. GitHub usernames can't contain `_`, so `__` can't be ambiguous.
+- **Why not always `owner__repo`:** renaming the existing folders changes the file paths inside
+  every chunk's embedded text, so all ~1,300 stored chunks would need embedding again.
+
 ---
 
 ## 2. Chunking: how code is cut into pieces
@@ -64,6 +73,26 @@ The final "after" numbers are in the results table in the README.
 - **Side effect:** chunk ids are a hash of this text (sha256), so the same code always gets the
   same id, wherever the project folder sits on disk. Changing the header format meant every chunk
   had to be embedded again.
+
+### Code outside functions and classes gets its own chunks
+- **Problem:** only functions, methods and classes were chunked. Settings, constants and setup code
+  at the top level of a file (`WIN = sys.platform.startswith("win")`, `app = FastAPI()`) were
+  invisible to search.
+- **Chose:** consecutive top-level statements are grouped into one "module" chunk, named after
+  the variables they set (e.g. `CYGWIN, WIN, _ansi_re`). Any function, class or import between
+  them starts a new group, and a group is cut at 60 lines. Imports, docstrings and import-only
+  blocks (`if TYPE_CHECKING: import ...`) are skipped: they would only crowd out real code.
+- **Cost:** 78 new chunks over the 3 demo repos (35 click, 3 markupsafe, 40 fastapi).
+- **Measured:** search found the gold code exactly as often as before (hybrid 97%), and Trace's
+  mode stayed at 87% correct, with cited lines up from 93% to 97%. Two answers improved and two
+  lost a detail, which is normal run-to-run variation. The median time rose from 1.6 s to 2.8 s,
+  but Gemini was returning overload errors during that run, so I can't tell how much of the rise
+  is this change; the retries themselves are excluded.
+- **The eval can't show the gain:** none of the 30 frozen questions is about module-level code.
+  Checked by hand instead: "How does click detect that it is running on Windows?" and "What
+  regular expression does click strip ANSI codes with?" are now answered correctly by the fast
+  path, citing `_compat.py` lines 14 and 19. Before, that code wasn't in the index at all.
+- Results before this change are kept in `eval/results/v2_postfix/`.
 
 ---
 

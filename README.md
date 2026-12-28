@@ -49,6 +49,9 @@ out, because a 4,000-line class "contains" almost any line):
   same answer every run. The drops above are all "correct" becoming "partly correct" because one
   detail was missing; none became wrong. The median times "before" are left out because they
   included waiting for retries.
+- **Later change:** code outside functions and classes (settings, constants) is now indexed
+  too. Re-measured: search unchanged, Trace's mode still 87% correct, cited lines 97%. None of the
+  30 questions is about such code, so its benefit is checked by hand in DECISIONS.md.
 
 ## Run it locally
 
@@ -82,8 +85,6 @@ why they exist.
   shared by everyone using the app, and a big repo can need several thousand. Files left out are
   listed in the app. Tests, docs and example folders are skipped first. The agent's tools can
   still read files that weren't indexed, but plain search won't find them.
-- **Code outside functions and classes isn't indexed yet.** Module-level settings, constants and
-  setup code (`app = FastAPI()`) are invisible to search. A fix is in progress.
 
 **Accuracy**
 - **The eval is small and optimistic.** 30 hand-checked questions over 3 repos, and several fixes
@@ -101,8 +102,6 @@ why they exist.
 **Running it for many people**
 - **Repos don't update.** A repo is cloned once and never pulled again, so answers can describe
   old code.
-- **Repos are named by repo only, not owner** (`click`, not `pallets/click`). Two different
-  repos with the same name would collide. A fix is in progress.
 - **One server, memory-based state.** The keyword index lives in memory, and conversations live
   only in your browser tab. The repo list is rebuilt from disk at startup, but this design
   doesn't spread across several servers.
